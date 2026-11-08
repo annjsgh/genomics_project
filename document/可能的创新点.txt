@@ -1,0 +1,20 @@
+1. sum改transformer
+   a. scDFM 让Transfomer 专门学习扰动导致的变化,不要只预测x_{perturbed} ,而是关注Δx=xperturbed−xcontrol
+   b. Prim 分析non-additive genetic interaction
+   c. TxPert 告诉你可以把测试拆成见过两个基因、只见过一个、两个都没见过，看 Set Transformer 到底在哪种情况下有效
+   d. 加目标基因信息、go/pathway信息、gene co-expression信息
+	​
+
+
+
+2. cell-context学习
+   a. PRIM 所以与其简单告诉模型这是 K562,不如直接给模型这是 K562 在扰动之前的基因表达状态,然后ContextEncoder(x_{K562}) = c_{K562} ,这样得到 context。利用 control cells 的 expression 来帮助预测 perturbation 之后发生多少变化，这正好支持我们之前设计的xcontrol→ContextEncoder→c
+   b. pertTF 让扰动的效果依赖当前 cellular context而不是所有细胞共享完全一样的扰动表示
+   c. Response Decomposition 显式考虑Perturbation\times Context而不是简单把两个向量相加   perturbation response 拆成四部分
+   d. TxPert 测试
+
+
+Prim Δx
+TxPert 精进 perturbation representation
+
+TxPert 确实用多个 biological knowledge graphs 改善 perturbation embeddings，并在 Norman double perturbation 上测试；PRIM 则利用 control expression 预测 perturbation-induced changes，并强调 combinatorial/non-additive interactions。

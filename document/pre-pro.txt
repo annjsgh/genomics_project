@@ -1,0 +1,14 @@
+1. What biological question will your method answer/enable answering? 
+
+2. What ML method(s)/model(s) will you try using/developing? 
+
+3. Where will you get data? 
+
+4. Reference one relevant/related paper (arXiv/bioRxiv is fine). 
+
+The pre-proposal should be between a quarter and a half page.
+
+
+GEARS 和 TxPert 都依赖 additive composition 来组合多个 perturbations。我希望研究 attention-based composition 是否能够更好地利用 biological-knowledge-informed perturbation representations，从而预测 combinatorial perturbations，尤其是 non-additive expression changes。
+
+

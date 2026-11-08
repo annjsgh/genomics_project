@@ -1,0 +1,14 @@
+Predict perturbation response
+Good starting point: Predicting transcriptional outcomes of novel multigene perturbations with GEARS | Nature Biotechnology https://www.nature.com/articles/s41587-023-01905-6
+
+Could try e.g. changing `sum` for Set Transfomer. 
+Somewhat related Kaggle competition: Predict how small molecules change gene expression in different cell types https://www.kaggle.com/competitions/open-problems-single-cell-perturbations/    
+
+NeurIPS 2023 competition track. 
+scGPT
+https://www.nature.com/articles/s41592-024-02201-0
+
+claims to be able to predict perturbations. Gene-wide perturb-seq 
+https://www.cell.com/cell/pdf/S0092-8674(22)00597-9.pdf
+
+is the first to perturb every gene in a cell type (K562). There 
