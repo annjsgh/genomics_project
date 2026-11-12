@@ -134,6 +134,7 @@ class GEARS:
                          G_coexpress = None,
                          G_coexpress_weight = None,
                          no_perturb = False,
+                         go_num_workers = 1,
                          **kwargs
                         ):
         """
@@ -171,13 +172,18 @@ class GEARS:
             co-expression graph edge weights, default None
         no_perturb: bool
             predict no perturbation condition, default False
+        go_num_workers: int
+            Number of custom GO construction processes, default 1.
 
         Returns
         -------
         None
         """
         
+        if go_num_workers < 1:
+            raise ValueError('go_num_workers must be positive')
         self.config = {'hidden_size': hidden_size,
+                       'go_num_workers': go_num_workers,
                        'num_go_gnn_layers' : num_go_gnn_layers, 
                        'num_gene_gnn_layers' : num_gene_gnn_layers,
                        'decoder_hidden_size' : decoder_hidden_size,
@@ -228,7 +234,8 @@ class GEARS:
                                                split=self.split, seed=self.seed,
                                                train_gene_set_size=self.train_gene_set_size,
                                                set2conditions=self.set2conditions,
-                                               default_pert_graph=self.default_pert_graph)
+                                               default_pert_graph=self.default_pert_graph,
+                                               go_num_workers=go_num_workers)
 
             sim_network = GeneSimNetwork(edge_list, self.pert_list, node_map = self.node_map_pert)
             self.config['G_go'] = sim_network.edge_index

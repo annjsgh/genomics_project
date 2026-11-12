@@ -4,6 +4,8 @@ import pandas as pd
 import networkx as nx
 from tqdm import tqdm
 import pickle
+import hashlib
+import heapq
 import sys, os
 import requests
 from torch_geometric.data import Data
@@ -198,18 +200,46 @@ def get_GO_edge_list(args):
     g1, gene2go = args
     edge_list = []
     for g2 in gene2go.keys():
-        score = len(gene2go[g1].intersection(gene2go[g2])) / len(
-            gene2go[g1].union(gene2go[g2]))
+        intersection = len(gene2go[g1].intersection(gene2go[g2]))
+        union = len(gene2go[g1]) + len(gene2go[g2]) - intersection
+        score = intersection / union if union else 0.0
         if score > 0.1:
             edge_list.append((g1, g2, score))
     return edge_list
         
-def make_GO(data_path, pert_list, data_name, num_workers=25, save=True):
+def _init_go_worker(gene2go, k):
+    global _go_gene2go, _go_k
+    _go_gene2go, _go_k = gene2go, k
+
+
+def _go_target_edges(target, gene2go, k):
+    # Jaccard is symmetric. Keep incoming edges in original source order so
+    # ties match groupby('target').nlargest(k + 1) in the original code.
+    edges = get_GO_edge_list((target, gene2go))
+    if k is not None:
+        edges = heapq.nlargest(k + 1, edges, key=lambda edge: edge[2])
+    return [(source, target, score) for _, source, score in edges]
+
+
+def _go_worker(target):
+    return _go_target_edges(target, _go_gene2go, _go_k)
+
+
+def make_GO(data_path, pert_list, data_name, num_workers=1, save=True, k=None):
     """
-    Creates Gene Ontology graph from a custom set of genes
+    Create a GO graph, retaining only k + 1 incoming edges when k is given.
+
+    Default to one process to avoid copying training state on Windows. Optional
+    workers receive the annotation dictionary once rather than once per gene.
     """
 
-    fname = './data/go_essential_' + data_name + '.csv'
+    if num_workers < 1 or (k is not None and k < 0):
+        raise ValueError('num_workers must be positive and k must be nonnegative')
+    pert_list = list(dict.fromkeys(pert_list))
+    signature = hashlib.sha256(pickle.dumps(pert_list)).hexdigest()[:16]
+    cache_dir = os.path.join(data_path, data_name)
+    fname = os.path.join(cache_dir, 'go_essential_' + signature +
+                         ('_all' if k is None else '_k' + str(k)) + '.csv')
     if os.path.exists(fname):
         return pd.read_csv(fname)
 
@@ -217,27 +247,35 @@ def make_GO(data_path, pert_list, data_name, num_workers=25, save=True):
         gene2go = pickle.load(f)
     gene2go = {i: gene2go[i] for i in pert_list}
 
-    print('Creating custom GO graph, this can take a few minutes')
-    with Pool(num_workers) as p:
-        all_edge_list = list(
-            tqdm(p.imap(get_GO_edge_list, ((g, gene2go) for g in gene2go.keys())),
-                      total=len(gene2go.keys())))
+    print('Creating custom GO graph: {} genes, {} worker(s), k={}'.format(
+        len(gene2go), num_workers, k), flush=True)
     edge_list = []
-    for i in all_edge_list:
-        edge_list = edge_list + i
+    if num_workers == 1:
+        for target in tqdm(gene2go):
+            edge_list.extend(_go_target_edges(target, gene2go, k))
+    else:
+        with Pool(num_workers, initializer=_init_go_worker,
+                  initargs=(gene2go, k)) as pool:
+            for edges in tqdm(pool.imap(_go_worker, gene2go, chunksize=1),
+                              total=len(gene2go)):
+                edge_list.extend(edges)
 
-    df_edge_list = pd.DataFrame(edge_list).rename(
-        columns={0: 'source', 1: 'target', 2: 'importance'})
+    df_edge_list = pd.DataFrame(edge_list,
+                               columns=['source', 'target', 'importance'])
     
     if save:
         print('Saving edge_list to file')
-        df_edge_list.to_csv(fname, index=False)
+        os.makedirs(cache_dir, exist_ok=True)
+        temporary = fname + '.tmp'
+        df_edge_list.to_csv(temporary, index=False)
+        os.replace(temporary, fname)
 
     return df_edge_list
 
 def get_similarity_network(network_type, adata, threshold, k,
                            data_path, data_name, split, seed, train_gene_set_size,
-                           set2conditions, default_pert_graph=True, pert_list=None):
+                           set2conditions, default_pert_graph=True, pert_list=None,
+                           go_num_workers=1):
     
     if network_type == 'co-express':
         df_out = get_coexpression_network_from_train(adata, threshold, k,
@@ -254,7 +292,9 @@ def get_similarity_network(network_type, adata, threshold, k,
                                      'go_essential_all/go_essential_all.csv'))
 
         else:
-            df_jaccard = make_GO(data_path, pert_list, data_name)
+            # Apply the same selection during construction to bound memory.
+            return make_GO(data_path, pert_list, data_name,
+                           num_workers=go_num_workers, k=k)
 
         df_out = df_jaccard.groupby('target').apply(lambda x: x.nlargest(k + 1,
                                     ['importance'])).reset_index(drop = True)

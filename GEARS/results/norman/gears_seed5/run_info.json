@@ -1,0 +1,19 @@
+{
+  "dataset": "norman",
+  "model": "gears",
+  "seed": 5,
+  "split": "simulation",
+  "epochs": 15,
+  "hidden_size": 64,
+  "batch_size": 32,
+  "go_num_workers": 4,
+  "default_pert_graph": false,
+  "device": "cuda:0",
+  "data_dir": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data",
+  "overall_test_metrics": {
+    "mse": 0.005155985709279776,
+    "mse_de": 0.29642969369888306,
+    "pearson": 0.9851138547196533,
+    "pearson_de": 0.8611201520828229
+  }
+}
