@@ -1,0 +1,55 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "reference_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "checks": [
+    {
+      "seed": 1,
+      "n_matched": 15,
+      "truth_check": "passed"
+    },
+    {
+      "seed": 2,
+      "n_matched": 15,
+      "truth_check": "passed"
+    },
+    {
+      "seed": 3,
+      "n_matched": 9,
+      "truth_check": "passed"
+    },
+    {
+      "seed": 4,
+      "n_matched": 12,
+      "truth_check": "passed"
+    },
+    {
+      "seed": 5,
+      "n_matched": 13,
+      "truth_check": "passed"
+    }
+  ],
+  "no_perturb_reference": {
+    "combo_seen0": 0.7487969095094337,
+    "combo_seen1": 0.6700135597732723,
+    "combo_seen2": 0.6441348119971086,
+    "unseen_single": 0.3465118449254793
+  },
+  "selection": "All Additive eligible test combinations, matched exactly in GEARS per-condition results",
+  "normalization": "Same category No-Perturb mean across reference seeds for both models",
+  "aggregation": "Equal condition weights within seed/category; equal seed weights across splits",
+  "paired_improvement": "Positive means Additive is better: GEARS-Additive for MSE, Additive-GEARS for Pearson",
+  "uncertainty": "Sample SD and 95% t intervals across seed means, undefined for one seed. Random splits may overlap; conditions/cells are not independent split replicates.",
+  "scope": "Only eligible combinations, not the complete combo_seen2 or unseen-gene groups. Missing historical training settings are not reconstructed."
+}

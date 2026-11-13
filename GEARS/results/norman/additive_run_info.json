@@ -1,0 +1,18 @@
+{
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "reference_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "normalization": "Category MSE / mean No-Perturb category MSE across reference seeds",
+  "aggregation": "Equal seed weights; unavailable categories remain NaN, not zero"
+}

@@ -1,0 +1,7 @@
+{
+  "seed": 4,
+  "formula": "mean(A) + mean(B) - mean(ctrl)",
+  "n_eligible": 12,
+  "n_test_combinations": 74,
+  "comparison_scope": "Only combinations with both single perturbations in training"
+}

@@ -1,0 +1,28 @@
+{
+  "metric": "mse_top20_de_non_dropout",
+  "seed": 1,
+  "reference_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "formula": "model subgroup MSE / category mean No-Perturb subgroup MSE across reference seeds",
+  "n_candidate_splits": 1,
+  "n_baseline_splits": 1,
+  "comparison_audit": {
+    "seed": 1,
+    "baseline_dir": "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\gears_seed1",
+    "candidate_dir": "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\set_transformer_seed1",
+    "comparison_status": "historical_unverified",
+    "missing_metadata": [
+      "train_seed",
+      "lr",
+      "weight_decay",
+      "gene_mapping.json"
+    ],
+    "n_conditions": 107
+  },
+  "interpretation": "Lower is better. Single-seed results have no across-split confidence interval. Historical missing training settings prevent a controlled architecture claim."
+}

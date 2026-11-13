@@ -1,0 +1,32 @@
+{
+  "dataset": "norman",
+  "model": "set_transformer",
+  "configuration": 1,
+  "composition": "set_transformer",
+  "seed": 1,
+  "train_seed": 0,
+  "split": "simulation",
+  "epochs": 15,
+  "hidden_size": 64,
+  "lr": 0.001,
+  "weight_decay": 0.0005,
+  "scheduler_gamma": 0.5,
+  "batch_size": 32,
+  "test_batch_size": 128,
+  "go_num_workers": 4,
+  "default_pert_graph": false,
+  "set_num_heads": 4,
+  "set_num_layers": 2,
+  "set_dropout": 0.0,
+  "device": "cuda:0",
+  "data_dir": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data",
+  "torch_version": "2.7.1+cu128",
+  "status": "complete",
+  "best_epoch": 5,
+  "overall_test_metrics": {
+    "mse": 0.004338786005973816,
+    "mse_de": 0.2085580676794052,
+    "pearson": 0.9870262318883977,
+    "pearson_de": 0.8632289211401687
+  }
+}

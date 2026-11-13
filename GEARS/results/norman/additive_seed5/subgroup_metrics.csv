@@ -1,0 +1,4 @@
+dataset,model,seed,category,n_conditions,n_test_combinations,no_perturb_mean_mse,mse,pearson,mse_de,pearson_de,pearson_delta,r2_delta,mse_top20_de_non_dropout,pearson_delta_top20_de_non_dropout,r2_delta_top20_de_non_dropout,normalized_mse
+norman,additive,5,combo_seen2,13,18,0.6441348119971086,0.0015706146442772792,0.9952249467726852,0.037690316482327194,0.9891440632858479,0.901829849680374,0.5761791576826477,0.04576273952746728,0.9701926959835532,0.8783788577240638,0.07104528225323226
+norman,additive,5,combo_seen1,0,56,0.6700135597732723,,,,,,,,,,
+norman,additive,5,combo_seen0,0,3,0.7487969095094337,,,,,,,,,,

@@ -1,0 +1,20 @@
+{
+  "runs": [
+    {
+      "seed": 1,
+      "baseline_dir": "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\gears_seed1",
+      "candidate_dir": "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\set_transformer_seed1",
+      "comparison_status": "historical_unverified",
+      "missing_metadata": [
+        "train_seed",
+        "lr",
+        "weight_decay",
+        "gene_mapping.json"
+      ],
+      "n_conditions": 107
+    }
+  ],
+  "improvement_definition": "Positive is better; baseline-candidate for MSE, candidate-baseline for Pearson.",
+  "aggregation": "Conditions equally weighted within each split/category; splits equally weighted across seeds. Sample std (ddof=1), undefined for one split.",
+  "limitations": "Matching recorded settings does not prove identical input data unless their identity was recorded. Random splits can overlap; std describes split variability, not independent-cell inference. Historical/unverified runs cannot establish a fair architecture comparison."
+}
