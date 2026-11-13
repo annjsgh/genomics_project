@@ -1,0 +1,15 @@
+Metric,Value
+Norman perturbation genes,105
+DepMap genes,18434
+Matched genes,98
+Coverage (%),93.33
+Unmatched genes,"C19orf26, C3orf72, ELMSAN1, KIAA1804, NCL, RHOXF2BB, SAMD1"
+Input dimension (cell lines),1361
+Projection (untrained),"Linear(1361, 64)"
+NaN scores (matched genes),1564
+Inf scores (matched genes),0
+All-nonfinite matched genes,0
+Imputation,Within-gene mean across cell lines; all missing -> 0
+Nonfinite scores after imputation,0
+Projection output shape,"(98, 64)"
+Intervention limitation,Norman: CRISPRa; DepMap: CRISPR knockout (report limitation)

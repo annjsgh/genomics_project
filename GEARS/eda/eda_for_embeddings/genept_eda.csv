@@ -1,0 +1,12 @@
+Metric,Value
+Norman perturbation genes,105
+GenePT genes,93800
+Matched genes,103
+Coverage (%),98.1
+Unmatched genes,"KIAA1804, RHOXF2BB"
+Input dimension,1536
+Projection (untrained),"Linear(1536, 64)"
+NaN values (matched genes),0
+Inf values (matched genes),0
+Matched genes with nonfinite values,0
+Projection output shape,"(103, 64)"
