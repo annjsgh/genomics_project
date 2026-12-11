@@ -24,7 +24,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 sys.path.insert(0, str(BASE))
 from gears.model import GEARS_Model
-from models import build_model
+from GEARS.interim_try.test_trans.models import build_model
 
 METHODS = {
     "residual_sum": "保留 GEARS 求和及 pert_fuse；增加单层 SAB 的零初始化残差，单/双基因均启用。",
@@ -342,7 +342,7 @@ def main():
                     f"变化 {(overall['mse'] / float(paired['mse'].mean()) - 1) * 100:+.2f}%"
                     "（正值为变差）。\n")
         model.cpu()
-    from compare import main as compare
+    from GEARS.interim_try.test_trans.compare import main as compare
     compare()
 
 

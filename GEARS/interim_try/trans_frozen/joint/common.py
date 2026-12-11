@@ -20,7 +20,7 @@ sys.path.insert(0, str(BASE))
 from gears import GEARS, PertData
 from gears.inference import evaluate, compute_metrics, deeper_analysis, non_dropout_analysis
 from gears.utils import loss_fct
-from backbone import JointGEARS
+from GEARS.interim_try.trans_frozen.joint.backbone import JointGEARS
 
 METHODS = {
     "baseline": "原 GEARS，同流程从头训练。",

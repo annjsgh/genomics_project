@@ -3,7 +3,7 @@ import json
 import numpy as np
 import torch
 
-from run_experiments import (HERE, GEARS_Model, build_model, load_inputs,
+from GEARS.interim_try.test_trans.run_experiments import (HERE, GEARS_Model, build_model, load_inputs,
                              make_batch, predict, METHODS)
 
 

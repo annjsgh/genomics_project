@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 sys.path.insert(0, str(BASE))
 from gears.model import GEARS_Model
-from backbone import build_model
+from GEARS.interim_try.trans_frozen.backbone import build_model
 
 METHODS = {
     "residual_sum": "原求和 + 单层 SAB 零初始化残差，冻结 GEARS。",
