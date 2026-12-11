@@ -1,0 +1,25 @@
+{
+  "split_seed": 1,
+  "adapter_init_seed": 0,
+  "planned_methods": [
+    "residual_sum",
+    "interaction_only",
+    "output_lowrank",
+    "sum_mlp"
+  ],
+  "invocation_methods": [
+    "sum_mlp"
+  ],
+  "selection": "minimum validation DE MSE, including epoch0",
+  "test_protocol": "same original saved control pairing: original pred_mean + adapter delta",
+  "args": {
+    "methods": [
+      "sum_mlp"
+    ],
+    "epochs": 80,
+    "patience": 15,
+    "lr": 0.001,
+    "penalty": 1.0,
+    "device": "cuda:0"
+  }
+}

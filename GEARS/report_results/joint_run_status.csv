@@ -1,0 +1,16 @@
+model,seed,status,included,path
+joint_gears,1,complete,True,GEARS\trans\joint\baseline\seed1
+joint_gears,2,complete,True,GEARS\trans\joint\baseline\seed2
+joint_gears,3,complete,True,GEARS\trans\joint\baseline\seed3
+joint_gears,4,complete,True,GEARS\trans\joint\baseline\seed4
+joint_gears,5,complete,True,GEARS\trans\joint\baseline\seed5
+joint_sab,1,complete,True,GEARS\trans\joint\residual_sum\seed1
+joint_sab,2,complete,True,GEARS\trans\joint\residual_sum\seed2
+joint_sab,3,complete,True,GEARS\trans\joint\residual_sum\seed3
+joint_sab,4,complete,True,GEARS\trans\joint\residual_sum\seed4
+joint_sab,5,complete,True,GEARS\trans\joint\residual_sum\seed5
+joint_mlp,1,complete,True,GEARS\trans\joint\sum_mlp\seed1
+joint_mlp,2,complete,True,GEARS\trans\joint\sum_mlp\seed2
+joint_mlp,3,complete,True,GEARS\trans\joint\sum_mlp\seed3
+joint_mlp,4,complete,True,GEARS\trans\joint\sum_mlp\seed4
+joint_mlp,5,complete,True,GEARS\trans\joint\sum_mlp\seed5

@@ -1,0 +1,30 @@
+{
+  "method": "sum_mlp",
+  "status": "complete",
+  "split_seed": 5,
+  "train_seed": 0,
+  "best_val_mse_de": 0.14450588822364807,
+  "baseline_val_mse_de": 0.1890435516834259,
+  "best_epoch": 33,
+  "epochs_run": 48,
+  "validation_improvement_pct": 23.55947244070034,
+  "elapsed_seconds": 19.13566909999645,
+  "trainable_parameters": 12608,
+  "frozen_pretrained_backbone": true,
+  "batch_size": 32,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "residual_penalty": 1.0,
+  "objective": "train-condition mean all-gene MSE + train DE MSE + residual L2",
+  "validation_protocol": "mean control; first/later mixture 1/32; validation conditions=29",
+  "test_batch_size_recovered": 32,
+  "checkpoint_sha256": "740c3cecc82a9b3ad3f0aa97a0ed6122da4919fe6b24d94295d20097cd6449cf",
+  "overall_test_metrics": {
+    "mse": 0.006330230002665621,
+    "mse_de": 0.25602875778558026,
+    "pearson": 0.9822889524237383,
+    "pearson_de": 0.8691042249138452,
+    "mse_top20_de_non_dropout": 0.29342027377082497,
+    "pearson_delta": 0.5358841334042425
+  }
+}

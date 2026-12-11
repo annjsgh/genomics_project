@@ -1,0 +1,30 @@
+{
+  "residual_sum": {
+    "passed": true,
+    "paired_delta_max_error": 3.7997961044311523e-07,
+    "permutation_max_error": 2.384185791015625e-07,
+    "frozen_backbone": true,
+    "frozen_batchnorm": true
+  },
+  "interaction_only": {
+    "passed": true,
+    "paired_delta_max_error": 2.8312206268310547e-07,
+    "permutation_max_error": 4.76837158203125e-07,
+    "frozen_backbone": true,
+    "frozen_batchnorm": true
+  },
+  "output_lowrank": {
+    "passed": true,
+    "paired_delta_max_error": 4.302710294723511e-07,
+    "permutation_max_error": 2.384185791015625e-07,
+    "frozen_backbone": true,
+    "frozen_batchnorm": true
+  },
+  "sum_mlp": {
+    "passed": true,
+    "paired_delta_max_error": 6.631016731262207e-07,
+    "permutation_max_error": 9.5367431640625e-07,
+    "frozen_backbone": true,
+    "frozen_batchnorm": true
+  }
+}

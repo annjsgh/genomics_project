@@ -1,0 +1,13 @@
+{
+  "method": "baseline",
+  "status": "complete",
+  "best_val_mse_de": 0.2233647257089615,
+  "overall_test_metrics": {
+    "mse": 0.004588858976799159,
+    "mse_de": 0.1753613838880262,
+    "pearson": 0.9872031193810014,
+    "pearson_de": 0.8750966926843252,
+    "mse_top20_de_non_dropout": 0.21363851777930684,
+    "pearson_delta": 0.5833083120170325
+  }
+}

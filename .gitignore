@@ -1,0 +1,7 @@
+/genomic_proenv
+
+.ipynb_checkpoints
+.DS_Store
+__pycache__/
+data/
+embeddings/
