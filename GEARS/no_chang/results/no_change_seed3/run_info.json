@@ -1,0 +1,29 @@
+{
+  "dataset": "norman",
+  "model": "no_change",
+  "seed": 3,
+  "split": "simulation",
+  "epochs": 0,
+  "prediction": "mean expression of all training ctrl cells",
+  "n_control_cells": 7353,
+  "split_file": "demo\\data\\norman\\splits\\norman_simulation_3_0.75.pkl",
+  "n_test_conditions": 109,
+  "truth_source": "results\\norman\\gears_seed3\\condition_means.npz",
+  "top20_list": "uns/top_non_dropout_de_20",
+  "undefined_pearson": 0.0,
+  "delta_reference": "same training-control mean",
+  "aggregation": "equal condition weights; equal split weights; sample SD",
+  "overall_test_metrics": {
+    "mse": 0.0058638803984416765,
+    "pearson": 0.9822613387953625,
+    "mse_de": 0.4522535315066863,
+    "pearson_de": 0.8036586190893497,
+    "pearson_delta": 0.0,
+    "r2_delta": -0.004101273506926177,
+    "mse_top20_de_non_dropout": 0.5345161883768482,
+    "pearson_delta_top20_de_non_dropout": 0.0,
+    "r2_delta_top20_de_non_dropout": -0.21513978737078768,
+    "pearson_delta_top20_de": 0.0,
+    "r2_delta_top20_de": -0.512293885504954
+  }
+}

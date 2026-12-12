@@ -1,0 +1,5 @@
+Evaluation Scope,Method,Top20 DE MSE,Pearson r,R²
+All test conditions,Original GEARS,0.24691802813777314,0.7195376246671501,0.34302115996228955
+All test conditions,No-change,0.561175419261555,0.0,-0.23375990740596767
+All test conditions,Additive,,,
+All test conditions,Additive + GEARS,0.20845109425087696,0.769170456753329,0.4373392923816845

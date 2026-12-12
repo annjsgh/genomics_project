@@ -1,0 +1,361 @@
+{
+  "sources": [
+    {
+      "model": "gears",
+      "seed": 1,
+      "path": "GEARS\\results\\norman\\gears_seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "no_change",
+      "seed": 1,
+      "path": "GEARS\\no_chang\\results\\no_change_seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "additive",
+      "seed": 1,
+      "path": "GEARS\\results\\norman\\additive_seed1",
+      "n_conditions": 15
+    },
+    {
+      "model": "frozen_sab",
+      "seed": 1,
+      "path": "GEARS\\trans\\residual_sum\\seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "frozen_mlp",
+      "seed": 1,
+      "path": "GEARS\\trans\\sum_mlp\\seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "gears",
+      "seed": 2,
+      "path": "GEARS\\results\\norman\\gears_seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "no_change",
+      "seed": 2,
+      "path": "GEARS\\no_chang\\results\\no_change_seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "additive",
+      "seed": 2,
+      "path": "GEARS\\results\\norman\\additive_seed2",
+      "n_conditions": 15
+    },
+    {
+      "model": "frozen_sab",
+      "seed": 2,
+      "path": "GEARS\\trans\\residual_sum\\seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "frozen_mlp",
+      "seed": 2,
+      "path": "GEARS\\trans\\sum_mlp\\seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "gears",
+      "seed": 3,
+      "path": "GEARS\\results\\norman\\gears_seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "no_change",
+      "seed": 3,
+      "path": "GEARS\\no_chang\\results\\no_change_seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "additive",
+      "seed": 3,
+      "path": "GEARS\\results\\norman\\additive_seed3",
+      "n_conditions": 9
+    },
+    {
+      "model": "frozen_sab",
+      "seed": 3,
+      "path": "GEARS\\trans\\residual_sum\\seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "frozen_mlp",
+      "seed": 3,
+      "path": "GEARS\\trans\\sum_mlp\\seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "gears",
+      "seed": 4,
+      "path": "GEARS\\results\\norman\\gears_seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "no_change",
+      "seed": 4,
+      "path": "GEARS\\no_chang\\results\\no_change_seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "additive",
+      "seed": 4,
+      "path": "GEARS\\results\\norman\\additive_seed4",
+      "n_conditions": 12
+    },
+    {
+      "model": "frozen_sab",
+      "seed": 4,
+      "path": "GEARS\\trans\\residual_sum\\seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "frozen_mlp",
+      "seed": 4,
+      "path": "GEARS\\trans\\sum_mlp\\seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "gears",
+      "seed": 5,
+      "path": "GEARS\\results\\norman\\gears_seed5",
+      "n_conditions": 117
+    },
+    {
+      "model": "no_change",
+      "seed": 5,
+      "path": "GEARS\\no_chang\\results\\no_change_seed5",
+      "n_conditions": 117
+    },
+    {
+      "model": "additive",
+      "seed": 5,
+      "path": "GEARS\\results\\norman\\additive_seed5",
+      "n_conditions": 13
+    },
+    {
+      "model": "frozen_sab",
+      "seed": 5,
+      "path": "GEARS\\trans\\residual_sum\\seed5",
+      "n_conditions": 117
+    },
+    {
+      "model": "frozen_mlp",
+      "seed": 5,
+      "path": "GEARS\\trans\\sum_mlp\\seed5",
+      "n_conditions": 117
+    },
+    {
+      "model": "replacement_sab",
+      "seed": 1,
+      "path": "GEARS\\results\\norman\\failed_set_transformer\\set_transformer_seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "joint_gears",
+      "seed": 1,
+      "path": "GEARS\\trans\\joint\\baseline\\seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "joint_gears",
+      "seed": 2,
+      "path": "GEARS\\trans\\joint\\baseline\\seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "joint_gears",
+      "seed": 3,
+      "path": "GEARS\\trans\\joint\\baseline\\seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "joint_gears",
+      "seed": 4,
+      "path": "GEARS\\trans\\joint\\baseline\\seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "joint_gears",
+      "seed": 5,
+      "path": "GEARS\\trans\\joint\\baseline\\seed5",
+      "n_conditions": 117
+    },
+    {
+      "model": "joint_sab",
+      "seed": 1,
+      "path": "GEARS\\trans\\joint\\residual_sum\\seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "joint_sab",
+      "seed": 2,
+      "path": "GEARS\\trans\\joint\\residual_sum\\seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "joint_sab",
+      "seed": 3,
+      "path": "GEARS\\trans\\joint\\residual_sum\\seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "joint_sab",
+      "seed": 4,
+      "path": "GEARS\\trans\\joint\\residual_sum\\seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "joint_sab",
+      "seed": 5,
+      "path": "GEARS\\trans\\joint\\residual_sum\\seed5",
+      "n_conditions": 117
+    },
+    {
+      "model": "joint_mlp",
+      "seed": 1,
+      "path": "GEARS\\trans\\joint\\sum_mlp\\seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "joint_mlp",
+      "seed": 2,
+      "path": "GEARS\\trans\\joint\\sum_mlp\\seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "joint_mlp",
+      "seed": 3,
+      "path": "GEARS\\trans\\joint\\sum_mlp\\seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "joint_mlp",
+      "seed": 4,
+      "path": "GEARS\\trans\\joint\\sum_mlp\\seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "joint_mlp",
+      "seed": 5,
+      "path": "GEARS\\trans\\joint\\sum_mlp\\seed5",
+      "n_conditions": 117
+    },
+    {
+      "model": "additive_gears",
+      "seed": 1,
+      "path": "GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed1",
+      "n_conditions": 107
+    },
+    {
+      "model": "additive_gears",
+      "seed": 2,
+      "path": "GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed2",
+      "n_conditions": 117
+    },
+    {
+      "model": "additive_gears",
+      "seed": 3,
+      "path": "GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed3",
+      "n_conditions": 109
+    },
+    {
+      "model": "additive_gears",
+      "seed": 4,
+      "path": "GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed4",
+      "n_conditions": 111
+    },
+    {
+      "model": "additive_gears",
+      "seed": 5,
+      "path": "GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed5",
+      "n_conditions": 117
+    }
+  ],
+  "joint_completed": {
+    "joint_gears": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "joint_sab": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "joint_mlp": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "joint_paired_seeds": {
+    "joint_sab": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "joint_mlp": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ]
+  },
+  "joint_common_seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "additive_coverage": [
+    {
+      "seed": 1,
+      "n_eligible": 15
+    },
+    {
+      "seed": 2,
+      "n_eligible": 15
+    },
+    {
+      "seed": 3,
+      "n_eligible": 9
+    },
+    {
+      "seed": 4,
+      "n_eligible": 12
+    },
+    {
+      "seed": 5,
+      "n_eligible": 13
+    }
+  ],
+  "top20_list": "uns/top_non_dropout_de_20",
+  "primary_metric": "mse_top20_de_non_dropout",
+  "delta_reference": "mean of all ctrl cells (ctrl is in training for every split)",
+  "r2_definition": "sklearn r2_score(true_delta, predicted_delta) across genes per condition; not Pearson squared",
+  "aggregation": "equal condition weights within seed, equal seed weights across splits; sample SD",
+  "normalized_mse_definition": "per-seed mean Top20 DE MSE divided by No-change on the same conditions; then mean and sample SD across seeds",
+  "input_policy": "append hybrid Additive + GEARS only; all previous results unchanged",
+  "no_change_prediction": "mean of all training ctrl cells; no random pairing",
+  "undefined_pearson": 0.0,
+  "source_report": "GEARS\\report_results",
+  "comparison_source": "GEARS\\no_chang\\report_results",
+  "new_baseline": "additive_gears",
+  "single_policy": "training mean when available; GEARS only for missing singles"
+}
