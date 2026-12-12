@@ -1,0 +1,12 @@
+{
+  "frozen_gears_checkpoint_hashes_verified": true,
+  "train_val_test_condition_disjoint": true,
+  "test_labels_in_fit_cache": false,
+  "all_fits_locked_before_testing": true,
+  "base_model": "Additive + GEARS (hybrid), not all-GEARS",
+  "pair_order_invariance": "tested for all neural models and classical features",
+  "validation_selection": "all-gene residual MSE",
+  "external_embeddings": false,
+  "matched_truth_policy": "shared original Additive+GEARS cache for every compared method",
+  "incomplete_additive_groups": "missing, never zero or a partial-group estimate"
+}

@@ -1,0 +1,3 @@
+    candidate  train_residual_mse  val_residual_mse  fit_seconds
+         zero            0.001703          0.002576          NaN
+training_mean            0.001544          0.002403     0.001351

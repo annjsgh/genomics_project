@@ -1,0 +1,15 @@
+set_transformer epoch=1 train=0.00205074 val=0.00400327 best=0.00365991@0 seconds=0.008
+set_transformer epoch=2 train=0.00157824 val=0.00372805 best=0.00365991@0 seconds=0.008
+set_transformer epoch=3 train=0.00149779 val=0.00373972 best=0.00365991@0 seconds=0.009
+set_transformer epoch=4 train=0.00142317 val=0.00376465 best=0.00365991@0 seconds=0.009
+set_transformer epoch=5 train=0.00127211 val=0.00372642 best=0.00365991@0 seconds=0.007
+set_transformer epoch=6 train=0.00114723 val=0.00370638 best=0.00365991@0 seconds=0.007
+set_transformer epoch=7 train=0.00107185 val=0.00375807 best=0.00365991@0 seconds=0.007
+set_transformer epoch=8 train=0.00100866 val=0.00385225 best=0.00365991@0 seconds=0.009
+set_transformer epoch=9 train=0.00094331 val=0.00393942 best=0.00365991@0 seconds=0.008
+set_transformer epoch=10 train=0.00088322 val=0.00399140 best=0.00365991@0 seconds=0.007
+set_transformer epoch=11 train=0.00083332 val=0.00401282 best=0.00365991@0 seconds=0.008
+set_transformer epoch=12 train=0.00079194 val=0.00402342 best=0.00365991@0 seconds=0.007
+set_transformer epoch=13 train=0.00075879 val=0.00402964 best=0.00365991@0 seconds=0.007
+set_transformer epoch=14 train=0.00072617 val=0.00402241 best=0.00365991@0 seconds=0.009
+set_transformer epoch=15 train=0.00069495 val=0.00400150 best=0.00365991@0 seconds=0.007

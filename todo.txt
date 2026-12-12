@@ -1,13 +1,15 @@
 √ 1. baseline补完  使用了使用训练集 Control 的平均表达，而不是随机选择一个 Control 细胞  加gears的  画baseline总的图和表
 
-2. 加外部残差的预测
+2. 加外部残差的预测 整理出现有结果和图表
 
-3. 排除新的里面K562，补进eda
+3. 排除新的里面的K562
 
 
 
 4. 加那两个新基因（按老师要求排除什么）
 
-5. 完善eda
+5. 完善eda，基因embeddings那里需要提一下 可能可以按照分类的协同（Synergy）和抑制（Suppression）相互作用再加一点
 
-6. 想想别的办法动那个embeddings
+6. 报告各个方法在恢复 Norman 等人分类的协同（Synergy）和抑制（Suppression）相互作用方面的效果
+
+7. 想想别的办法动那个embeddings
