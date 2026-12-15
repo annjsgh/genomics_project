@@ -1,0 +1,19 @@
+model,label,kind,fusion,method
+additive_gears,Additive + GEARS,reused_baseline,,
+residual_mean_residual,Mean Residual,reused_baseline,,
+residual_set_transformer,GEARS only / SAB + PMA,reused_gears_residual,gears_only,set_transformer
+residual_mlp,GEARS only / MLP,reused_gears_residual,gears_only,mlp
+residual_kernel_ridge,GEARS only / RBF Kernel Ridge,reused_gears_residual,gears_only,kernel_ridge
+residual_ridge,GEARS only / Ridge,reused_gears_residual,gears_only,ridge
+gears_genept_depmap__set_transformer,GEARS + GenePT + DepMap / SAB + PMA,new_fusion_residual,gears_genept_depmap,set_transformer
+gears_genept_depmap__mlp,GEARS + GenePT + DepMap / MLP,new_fusion_residual,gears_genept_depmap,mlp
+gears_genept_depmap__kernel_ridge,GEARS + GenePT + DepMap / RBF Kernel Ridge,new_fusion_residual,gears_genept_depmap,kernel_ridge
+gears_genept_depmap__ridge,GEARS + GenePT + DepMap / Ridge,new_fusion_residual,gears_genept_depmap,ridge
+gears_genept__set_transformer,GEARS + GenePT / SAB + PMA,new_fusion_residual,gears_genept,set_transformer
+gears_genept__mlp,GEARS + GenePT / MLP,new_fusion_residual,gears_genept,mlp
+gears_genept__kernel_ridge,GEARS + GenePT / RBF Kernel Ridge,new_fusion_residual,gears_genept,kernel_ridge
+gears_genept__ridge,GEARS + GenePT / Ridge,new_fusion_residual,gears_genept,ridge
+gears_depmap__set_transformer,GEARS + DepMap / SAB + PMA,new_fusion_residual,gears_depmap,set_transformer
+gears_depmap__mlp,GEARS + DepMap / MLP,new_fusion_residual,gears_depmap,mlp
+gears_depmap__kernel_ridge,GEARS + DepMap / RBF Kernel Ridge,new_fusion_residual,gears_depmap,kernel_ridge
+gears_depmap__ridge,GEARS + DepMap / Ridge,new_fusion_residual,gears_depmap,ridge

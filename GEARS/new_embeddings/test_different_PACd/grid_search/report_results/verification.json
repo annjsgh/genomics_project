@@ -1,0 +1,10 @@
+{
+  "n_trial_checkpoints_verified": 1260,
+  "n_selected_predictions_verified": 130,
+  "dimension_choices_reproduced_from_validation_only": true,
+  "all_reference_inputs_unchanged": true,
+  "baseline_metrics_unchanged": true,
+  "selected_neural_scaling_uses_training_only": true,
+  "restored_predictions_and_exchange_symmetry_verified": true,
+  "all_evaluation_condition_counts_match": true
+}

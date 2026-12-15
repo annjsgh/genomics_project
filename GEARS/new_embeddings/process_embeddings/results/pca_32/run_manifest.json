@@ -1,0 +1,58 @@
+{
+  "n_components": 32,
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "sources": {
+    "genept": {
+      "path": "D:\\columbia\\Genomics\\project_g\\GEARS\\embeddings\\GenePT_emebdding_v2\\GenePT_emebdding_v2\\GenePT_gene_embedding_ada_text.pickle",
+      "sha256": "fd297510ddd3040744033fde0b0f2cf15a40ac8b2fd2fb02f10667295e55c862"
+    },
+    "depmap": {
+      "path": "D:\\columbia\\Genomics\\project_g\\GEARS\\embeddings\\DepMap\\CRISPRGeneEffect_without_K562.csv",
+      "sha256": "0d5e3ca6d927af8c545f5a36e2daf4d35bdea83e93f5a4039c9b978d297ab916"
+    },
+    "split_seed1": {
+      "path": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_1_0.75.pkl",
+      "sha256": "c6798a8b6ad523dcbd0ffd1589cbabc7c53a39c23407ece38027cb20eff6b880"
+    },
+    "split_seed2": {
+      "path": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_2_0.75.pkl",
+      "sha256": "c4f6c5e4a6df337d0089304b20e2b8868a564fdb6557d0096d0aa703ba5221f4"
+    },
+    "split_seed3": {
+      "path": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_3_0.75.pkl",
+      "sha256": "244a3c6c54e44e5fdab46e63c2f8870820b99e5e8e15a6a01348877b6e00c81c"
+    },
+    "split_seed4": {
+      "path": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_4_0.75.pkl",
+      "sha256": "5eb1c422ec4de054b77a946a084705047709218dd63fa25352e270cb9fa0bcdc"
+    },
+    "split_seed5": {
+      "path": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_5_0.75.pkl",
+      "sha256": "67f1c320dec5fd12773f1ed72eda39a0ae741649574621c847ded119e6561f28"
+    }
+  },
+  "source_files_unchanged": true,
+  "target_gene_scope": "union of original GEARS split condition names",
+  "fit_scope": "available genes occurring in training conditions, including singles and pairs",
+  "genept_pipeline": "per-gene L2 normalization -> PCA (centered, no whitening)",
+  "depmap_pipeline": "gene-by-cell-line matrix; per-cell-line training-gene mean imputation (all-missing training column -> 0) -> StandardScaler -> PCA (no whitening)",
+  "missing_gene_policy": "zero final embedding plus available=False; never drop conditions",
+  "gene_matching": "exact symbols; strip DepMap Entrez suffix only; no inferred aliases",
+  "k562_model_id": "ACH-000551",
+  "k562_excluded": true,
+  "n_depmap_cell_lines": 1360,
+  "normalized_genept_input_dim": 1536,
+  "norman_expression_labels_read": false,
+  "models_trained": false,
+  "versions": {
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "sklearn": "1.5.1"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "k562_excluded": true,
+  "pca": false,
+  "hashes": {
+    "features\\summary.csv": "e77ab30ee0e4b722a16706e5235336c3701084163e902e01cc644a9de75ab661",
+    "features\\seed1\\depmap.npz": "4ad50a774b261ea0b1f35c02269a9a88573487b412d39d70a48f79d59fab1cfb",
+    "features\\seed1\\depmap_preprocessor.pkl": "3c3063ad7ca5236ff8e74d4df56f177b4aa7f1eaf8b6087c59363c75228b127e",
+    "features\\seed1\\genept.npz": "9bca5b08f984e8eb356137b9b06e6ba1f695026d93837954b182ad76eb00740c",
+    "features\\seed1\\genept_preprocessor.pkl": "f3432e85c06c151879f8f42a7d40b0ba219dfc060fe9ca5edde95ae37eabdc9c",
+    "features\\seed2\\depmap.npz": "fb849802a23f8f6c8ff065865fdefd0c951ae9e5c1a3509e272002973535c739",
+    "features\\seed2\\depmap_preprocessor.pkl": "4b013ac908a125fea1425ead32304d53465b0dd8a998467bbe87bac504d0a8cb",
+    "features\\seed2\\genept.npz": "1ae4385ac6951a653d35be985828a293a5496b87f599f3dc1394b027d5ab1b9b",
+    "features\\seed2\\genept_preprocessor.pkl": "e379ac9e69143927b5b715c942c99c12802070cf97b222f71a4916f12392db58",
+    "features\\seed3\\depmap.npz": "b76baf0a9bd054fd7d21c6248d20477c24dbf2e736513a5ba71f6cf701c90141",
+    "features\\seed3\\depmap_preprocessor.pkl": "a07e508f4fa61bb49a5381fb8c9150e224ab5639134f2c22ca871e796b60206e",
+    "features\\seed3\\genept.npz": "b56db6b1cca3aff40bea7b334b420721c696050ae041a223f4dabb2f55149a5b",
+    "features\\seed3\\genept_preprocessor.pkl": "b59d08b81b77fb3b0a7639dd4a343368532e70e35c447b069812f416a9420ea7",
+    "features\\seed4\\depmap.npz": "6188c0212451d51c859a8bbb957b5ff25dd935c85d335284a2fed4ffea9d3949",
+    "features\\seed4\\depmap_preprocessor.pkl": "0ecd38d400999ffd6d174202f21557042d72c856136157d952bec35db6613b3d",
+    "features\\seed4\\genept.npz": "4db8ed614b251b4ff07d60f709f2ef3015681237c5c5dec060966cc5d749ba4a",
+    "features\\seed4\\genept_preprocessor.pkl": "4242aa59fd3eb22793be1d66910878c7e6d5c64300a60b0876e2d6754a47b538",
+    "features\\seed5\\depmap.npz": "d5e9c45dc1dac7f0598b630ec3f34230820eec5ab6f364757bd8a3acee7fd6d1",
+    "features\\seed5\\depmap_preprocessor.pkl": "e86581eb741b6a96330d3567bb8cac930015f2561e431990ea55809657a414db",
+    "features\\seed5\\genept.npz": "feae501e92da2944c079da3579b0f719034d7ee786b4cd30bd99c8c88c33c5a3",
+    "features\\seed5\\genept_preprocessor.pkl": "43f86711dbcd533632d91eae99fb2ecbb3acfb0ca88807ad0f1908c8a333d595"
+  }
+}

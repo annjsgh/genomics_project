@@ -1,0 +1,14 @@
+{
+  "n_trials": 1260,
+  "n_new_fits": 1200,
+  "n_reused_fixed_32": 60,
+  "n_selected": 130,
+  "all_trials_complete_before_test": true,
+  "selection_locked_before_test": true,
+  "original_sources_and_results_unchanged": true,
+  "k562_excluded": true,
+  "pca_fitted_on_training_genes_only": true,
+  "dimension_selection_within_each_split_only": true,
+  "baseline_retrained": false,
+  "test_targets_used_for_hyperparameter_selection": false
+}

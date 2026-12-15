@@ -1,0 +1,13 @@
+{
+  "n_new_fits": 60,
+  "all_fits_locked_before_test": true,
+  "test_labels_used_during_fit": false,
+  "pca_fitted_on_training_genes_only": true,
+  "k562_excluded": true,
+  "original_inputs_checkpoints_and_results_unchanged": true,
+  "baseline_retrained": false,
+  "mean_residual_retrained": false,
+  "residual_target": "unchanged cached Additive+GEARS residual",
+  "n_components": 32,
+  "missing_genes_dropped": false
+}

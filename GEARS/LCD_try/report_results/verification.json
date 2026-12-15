@@ -1,0 +1,10 @@
+{
+  "n_trial_checkpoints_verified": 540,
+  "n_selected_predictions_verified": 30,
+  "selection_reproduced_using_validation_only": true,
+  "baseline_and_old_mlp_metrics_unchanged": true,
+  "train_only_scaling_verified": true,
+  "zero_latent_change_gives_zero_residual": true,
+  "original_inputs_unchanged": true,
+  "exchange_symmetry_and_saved_predictions_verified": true
+}

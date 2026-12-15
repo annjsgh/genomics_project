@@ -1,0 +1,43 @@
+model,label,kind,fusion,method,objective
+additive_gears,Additive + GEARS,reused_baseline,,,
+residual_mean_residual,Mean Residual,reused_baseline,,,
+residual_set_transformer,GEARS only / SAB + PMA,reused_gears_residual,gears_only,set_transformer,
+residual_mlp,GEARS only / MLP,reused_gears_residual,gears_only,mlp,
+residual_kernel_ridge,GEARS only / RBF Kernel Ridge,reused_gears_residual,gears_only,kernel_ridge,
+residual_ridge,GEARS only / Ridge,reused_gears_residual,gears_only,ridge,
+no_pca__gears_genept_depmap__set_transformer,GEARS + GenePT + DepMap / SAB + PMA / No PCA,new_fusion_residual,gears_genept_depmap,set_transformer,
+no_pca__gears_genept_depmap__mlp,GEARS + GenePT + DepMap / MLP / No PCA,new_fusion_residual,gears_genept_depmap,mlp,
+no_pca__gears_genept_depmap__kernel_ridge,GEARS + GenePT + DepMap / RBF Kernel Ridge / No PCA,new_fusion_residual,gears_genept_depmap,kernel_ridge,
+no_pca__gears_genept_depmap__ridge,GEARS + GenePT + DepMap / Ridge / No PCA,new_fusion_residual,gears_genept_depmap,ridge,
+no_pca__gears_genept__set_transformer,GEARS + GenePT / SAB + PMA / No PCA,new_fusion_residual,gears_genept,set_transformer,
+no_pca__gears_genept__mlp,GEARS + GenePT / MLP / No PCA,new_fusion_residual,gears_genept,mlp,
+no_pca__gears_genept__kernel_ridge,GEARS + GenePT / RBF Kernel Ridge / No PCA,new_fusion_residual,gears_genept,kernel_ridge,
+no_pca__gears_genept__ridge,GEARS + GenePT / Ridge / No PCA,new_fusion_residual,gears_genept,ridge,
+no_pca__gears_depmap__set_transformer,GEARS + DepMap / SAB + PMA / No PCA,new_fusion_residual,gears_depmap,set_transformer,
+no_pca__gears_depmap__mlp,GEARS + DepMap / MLP / No PCA,new_fusion_residual,gears_depmap,mlp,
+no_pca__gears_depmap__kernel_ridge,GEARS + DepMap / RBF Kernel Ridge / No PCA,new_fusion_residual,gears_depmap,kernel_ridge,
+no_pca__gears_depmap__ridge,GEARS + DepMap / Ridge / No PCA,new_fusion_residual,gears_depmap,ridge,
+fixed32__gears_genept_depmap__set_transformer,GEARS + GenePT + DepMap / SAB + PMA / Fixed32,new_fusion_residual,gears_genept_depmap,set_transformer,
+fixed32__gears_genept_depmap__mlp,GEARS + GenePT + DepMap / MLP / Fixed32,new_fusion_residual,gears_genept_depmap,mlp,
+fixed32__gears_genept_depmap__kernel_ridge,GEARS + GenePT + DepMap / RBF Kernel Ridge / Fixed32,new_fusion_residual,gears_genept_depmap,kernel_ridge,
+fixed32__gears_genept_depmap__ridge,GEARS + GenePT + DepMap / Ridge / Fixed32,new_fusion_residual,gears_genept_depmap,ridge,
+fixed32__gears_genept__set_transformer,GEARS + GenePT / SAB + PMA / Fixed32,new_fusion_residual,gears_genept,set_transformer,
+fixed32__gears_genept__mlp,GEARS + GenePT / MLP / Fixed32,new_fusion_residual,gears_genept,mlp,
+fixed32__gears_genept__kernel_ridge,GEARS + GenePT / RBF Kernel Ridge / Fixed32,new_fusion_residual,gears_genept,kernel_ridge,
+fixed32__gears_genept__ridge,GEARS + GenePT / Ridge / Fixed32,new_fusion_residual,gears_genept,ridge,
+fixed32__gears_depmap__set_transformer,GEARS + DepMap / SAB + PMA / Fixed32,new_fusion_residual,gears_depmap,set_transformer,
+fixed32__gears_depmap__mlp,GEARS + DepMap / MLP / Fixed32,new_fusion_residual,gears_depmap,mlp,
+fixed32__gears_depmap__kernel_ridge,GEARS + DepMap / RBF Kernel Ridge / Fixed32,new_fusion_residual,gears_depmap,kernel_ridge,
+fixed32__gears_depmap__ridge,GEARS + DepMap / Ridge / Fixed32,new_fusion_residual,gears_depmap,ridge,
+top20_de__gears_depmap__kernel_ridge,GEARS + DepMap / RBF Kernel Ridge / Validation-selected PCA,validation_selected,gears_depmap,kernel_ridge,top20_de
+top20_de__gears_depmap__mlp,GEARS + DepMap / MLP / Validation-selected PCA,validation_selected,gears_depmap,mlp,top20_de
+top20_de__gears_depmap__ridge,GEARS + DepMap / Ridge / Validation-selected PCA,validation_selected,gears_depmap,ridge,top20_de
+top20_de__gears_depmap__set_transformer,GEARS + DepMap / SAB + PMA / Validation-selected PCA,validation_selected,gears_depmap,set_transformer,top20_de
+top20_de__gears_genept__kernel_ridge,GEARS + GenePT / RBF Kernel Ridge / Validation-selected PCA,validation_selected,gears_genept,kernel_ridge,top20_de
+top20_de__gears_genept__mlp,GEARS + GenePT / MLP / Validation-selected PCA,validation_selected,gears_genept,mlp,top20_de
+top20_de__gears_genept__ridge,GEARS + GenePT / Ridge / Validation-selected PCA,validation_selected,gears_genept,ridge,top20_de
+top20_de__gears_genept__set_transformer,GEARS + GenePT / SAB + PMA / Validation-selected PCA,validation_selected,gears_genept,set_transformer,top20_de
+top20_de__gears_genept_depmap__kernel_ridge,GEARS + GenePT + DepMap / RBF Kernel Ridge / Validation-selected PCA,validation_selected,gears_genept_depmap,kernel_ridge,top20_de
+top20_de__gears_genept_depmap__mlp,GEARS + GenePT + DepMap / MLP / Validation-selected PCA,validation_selected,gears_genept_depmap,mlp,top20_de
+top20_de__gears_genept_depmap__ridge,GEARS + GenePT + DepMap / Ridge / Validation-selected PCA,validation_selected,gears_genept_depmap,ridge,top20_de
+top20_de__gears_genept_depmap__set_transformer,GEARS + GenePT + DepMap / SAB + PMA / Validation-selected PCA,validation_selected,gears_genept_depmap,set_transformer,top20_de

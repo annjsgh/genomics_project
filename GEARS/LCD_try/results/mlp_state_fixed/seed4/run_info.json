@@ -1,0 +1,33 @@
+{
+  "selection": {
+    "seed": 4,
+    "family": "mlp_state",
+    "latent_dim": 32,
+    "steps": 1,
+    "eta": 0.5,
+    "lambda_residual": 0.01,
+    "lr": 0.001,
+    "config_id": "z32_t1_eta0.5_reg0.01_lr0.001",
+    "val_mse": 0.0014676926735031,
+    "val_top20_de_mse": 0.0359741370325369,
+    "best_epoch": 45,
+    "epochs_run": 65,
+    "elapsed_seconds": 0.8140142999473028,
+    "checkpoint_root": "trials\\mlp_state\\z32_t1_eta0.5_reg0.01_lr0.001\\seed4",
+    "trainable_parameters": 335328,
+    "model": "mlp_state_fixed",
+    "selection": "prespecified_fixed"
+  },
+  "status": "complete",
+  "checkpoint_root": "trials\\mlp_state\\z32_t1_eta0.5_reg0.01_lr0.001\\seed4",
+  "selection_locked_before_test": true,
+  "test_labels_accessed_during_fit": false,
+  "test_metrics": {
+    "mse": 0.002911553797000893,
+    "mse_top20_de_non_dropout": 0.11492918724013466,
+    "pearson_delta": 0.7344936517101877,
+    "r2_delta": 0.3864101750093184,
+    "pearson_delta_top20_de_non_dropout": 0.8719003442956081,
+    "r2_delta_top20_de_non_dropout": 0.7219692880480384
+  }
+}

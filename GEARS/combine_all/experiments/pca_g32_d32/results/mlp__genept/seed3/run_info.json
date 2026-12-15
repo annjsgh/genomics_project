@@ -1,0 +1,32 @@
+{
+  "method": "mlp",
+  "checkpoint": "checkpoint.pt",
+  "best_val_residual_mse": 0.0034346926591036484,
+  "best_epoch": 8,
+  "epochs_run": 28,
+  "input_dim": 163,
+  "elapsed_seconds": 0.21311900002183393,
+  "trainable_parameters": 342581,
+  "selection": "validation all-gene residual MSE; zero checkpoint included",
+  "reused": false,
+  "seed": 3,
+  "model": "mlp__genept",
+  "fusion": "genept",
+  "status": "trained",
+  "source_encoder": "D:\\columbia\\Genomics\\project_g\\GEARS\\LCD_try\\trials\\mlp_state\\z32_t1_eta1_reg0.1_lr0.0003\\seed3\\checkpoint.pt",
+  "source_encoder_sha256": "f71c6a58e458f0438e8cee0ca1cf9b46699b78f24df1e15c4a2966baef9c818b",
+  "latent_dim": 32,
+  "fit_file_hashes": {
+    "train.npz": "1399d2e34ee73a2288a22fc52912a2d42fa4115bab28f773dece9975093a697b",
+    "val.npz": "005d62f17c71d04525c279ef9ffff3688f5b45301009ae5fd3802ba310c88fcb",
+    "embeddings.npz": "4eed25d983ff0d17d67e5c028619b162569237b13d03961bbf8ed8c6be53387a"
+  },
+  "n_train_pairs": 32,
+  "n_val_pairs": 22,
+  "test_labels_accessed_during_fit": false,
+  "frozen_gears": true,
+  "frozen_encoder": true,
+  "frozen_interaction_projection": true,
+  "external_fit_training_genes_only": true,
+  "checkpoint_sha256": "bf27b75e4bbff006b37d60ea46369f9413b2df8a9341f7b0cc2aa29fc8867a27"
+}

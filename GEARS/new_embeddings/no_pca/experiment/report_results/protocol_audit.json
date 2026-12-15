@@ -1,0 +1,12 @@
+{
+  "n_new_fits": 60,
+  "pca": false,
+  "genept_dim": 1536,
+  "depmap_dim": 1360,
+  "k562_excluded": true,
+  "preprocessing_fit_on_training_genes_only": true,
+  "all_fits_locked_before_test": true,
+  "test_labels_used_during_fit": false,
+  "baselines_retrained": false,
+  "original_data_models_and_results_unchanged": true
+}

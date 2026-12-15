@@ -1,0 +1,11 @@
+{
+  "n_trials": 540,
+  "n_selected": 30,
+  "selection_locked_before_test": true,
+  "test_targets_used_for_selection": false,
+  "frozen_gears": true,
+  "original_sources_unchanged": true,
+  "external_embeddings": false,
+  "baseline_retrained": false,
+  "state_uses_cached_additive_prediction_and_training_control_only": true
+}

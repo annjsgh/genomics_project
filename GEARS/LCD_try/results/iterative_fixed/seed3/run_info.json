@@ -1,0 +1,33 @@
+{
+  "selection": {
+    "seed": 3,
+    "family": "iterative_residual",
+    "latent_dim": 32,
+    "steps": 3,
+    "eta": 0.5,
+    "lambda_residual": 0.01,
+    "lr": 0.001,
+    "config_id": "z32_t3_eta0.5_reg0.01_lr0.001",
+    "val_mse": 0.0033994195995149,
+    "val_top20_de_mse": 0.1108295008282421,
+    "best_epoch": 10,
+    "epochs_run": 30,
+    "elapsed_seconds": 0.3018620000220835,
+    "checkpoint_root": "trials\\iterative_residual\\z32_t3_eta0.5_reg0.01_lr0.001\\seed3",
+    "trainable_parameters": 335328,
+    "model": "iterative_fixed",
+    "selection": "prespecified_fixed"
+  },
+  "status": "complete",
+  "checkpoint_root": "trials\\iterative_residual\\z32_t3_eta0.5_reg0.01_lr0.001\\seed3",
+  "selection_locked_before_test": true,
+  "test_labels_accessed_during_fit": false,
+  "test_metrics": {
+    "mse": 0.0034954476183070527,
+    "mse_top20_de_non_dropout": 0.17208289599009985,
+    "pearson_delta": 0.7395122993540523,
+    "r2_delta": 0.1938842980096775,
+    "pearson_delta_top20_de_non_dropout": 0.8627081184363424,
+    "r2_delta_top20_de_non_dropout": 0.6261587010903717
+  }
+}

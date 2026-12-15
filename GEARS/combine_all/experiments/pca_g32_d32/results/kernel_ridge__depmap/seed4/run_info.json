@@ -1,0 +1,32 @@
+{
+  "status": "trained",
+  "method": "kernel_ridge",
+  "best_candidate": "alpha=0.1,gamma=0.000440529",
+  "best_val_residual_mse": 0.0015482928182844668,
+  "candidates_tried": 13,
+  "input_dim": 227,
+  "checkpoint_sha256": "81043d49a1639ff056afd9ae7fdca7f804d273c121e6f521c30c1bc1ffec4938",
+  "elapsed_seconds": 0.07843310001771897,
+  "selection": "minimum validation all-gene residual MSE; zero correction included",
+  "test_labels_accessed_during_fit": false,
+  "frozen_gears": true,
+  "frozen_encoder": true,
+  "frozen_interaction_projection": true,
+  "no_encoder_retraining": true,
+  "checkpoint": "checkpoint.pkl",
+  "reused": false,
+  "seed": 4,
+  "model": "kernel_ridge__depmap",
+  "fusion": "depmap",
+  "source_encoder": "D:\\columbia\\Genomics\\project_g\\GEARS\\LCD_try\\trials\\mlp_state\\z64_t1_eta0.5_reg0.01_lr0.001\\seed4\\checkpoint.pt",
+  "source_encoder_sha256": "c6aea62933bf5d487531411056b17c2ece0c4ebc64a8af01053a027216945f42",
+  "latent_dim": 64,
+  "fit_file_hashes": {
+    "train.npz": "c4898dd01d637a50c282aa6c539316f117c84343a78c6be1b2d01fa0e1750c95",
+    "val.npz": "0919bc47d5de74e6cc3ce3f7263e603bce6698ac74139f667a6771fd72d18fb3",
+    "embeddings.npz": "fd646c7307c13d722ec3c21bcb64c705aa37f387f6044af0cf5f128b1dbe7590"
+  },
+  "n_train_pairs": 40,
+  "n_val_pairs": 14,
+  "external_fit_training_genes_only": true
+}

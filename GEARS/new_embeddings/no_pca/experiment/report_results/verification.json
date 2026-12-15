@@ -1,0 +1,8 @@
+{
+  "verified_models": 60,
+  "pca": false,
+  "native_dimensions_verified": true,
+  "restored_predictions_and_exchange_symmetry_verified": true,
+  "preprocessing_training_only": true,
+  "original_sources_unchanged": true
+}

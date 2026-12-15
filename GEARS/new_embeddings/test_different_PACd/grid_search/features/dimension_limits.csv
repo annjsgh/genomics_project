@@ -1,0 +1,11 @@
+seed,view,n_fit_genes,max_effective_pca_dim
+1,genept,68,67
+1,depmap,66,65
+2,genept,68,67
+2,depmap,64,63
+3,genept,68,67
+3,depmap,65,64
+4,genept,68,67
+4,depmap,65,64
+5,genept,68,67
+5,depmap,67,66

@@ -1,0 +1,19 @@
+model,label,kind
+additive_gears,Additive + GEARS,historical_reference
+residual_mlp,Original MLP residual,historical_reference
+residual_kernel_ridge,Original RBF residual,historical_reference
+mlp_state,Original MLP + State (joint training),historical_reference
+kernel_ridge__state_only,RBF Kernel Ridge + State | State only,reused_matched_reference
+mlp__state_only,MLP + State | State only,new_readout
+kernel_ridge__genept_depmap,RBF Kernel Ridge + State | GenePT + DepMap,new_readout
+mlp__genept_depmap,MLP + State | GenePT + DepMap,new_readout
+kernel_ridge__genept,RBF Kernel Ridge + State | GenePT,new_readout
+mlp__genept,MLP + State | GenePT,new_readout
+kernel_ridge__depmap,RBF Kernel Ridge + State | DepMap,new_readout
+mlp__depmap,MLP + State | DepMap,new_readout
+historical32__kernel_ridge__genept_depmap,Historical PCA32 RBF Kernel Ridge | GenePT + DepMap (no state),historical_reference
+historical32__mlp__genept_depmap,Historical PCA32 MLP | GenePT + DepMap (no state),historical_reference
+historical32__kernel_ridge__genept,Historical PCA32 RBF Kernel Ridge | GenePT (no state),historical_reference
+historical32__mlp__genept,Historical PCA32 MLP | GenePT (no state),historical_reference
+historical32__kernel_ridge__depmap,Historical PCA32 RBF Kernel Ridge | DepMap (no state),historical_reference
+historical32__mlp__depmap,Historical PCA32 MLP | DepMap (no state),historical_reference

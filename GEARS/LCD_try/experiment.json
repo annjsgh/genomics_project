@@ -1,0 +1,1095 @@
+{
+  "config": {
+    "seeds": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "training": {
+      "device": "cuda:0",
+      "epochs": 160,
+      "patience": 20,
+      "batch_size": 32,
+      "train_seed": 0
+    },
+    "search": [
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta0.25_reg0_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta0.25_reg0_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta0.25_reg0.01_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta0.25_reg0.01_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta0.25_reg0.1_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta0.25_reg0.1_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta0.5_reg0_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta0.5_reg0_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta0.5_reg0.01_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta0.5_reg0.01_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta0.5_reg0.1_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta0.5_reg0.1_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta1_reg0_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta1_reg0_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta1_reg0.01_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta1_reg0.01_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t1_eta1_reg0.1_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 32,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t1_eta1_reg0.1_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta0.25_reg0_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta0.25_reg0_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta0.25_reg0.01_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta0.25_reg0.01_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta0.25_reg0.1_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta0.25_reg0.1_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta0.5_reg0_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta0.5_reg0_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta0.5_reg0.01_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta0.5_reg0.01_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta0.5_reg0.1_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta0.5_reg0.1_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta1_reg0_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta1_reg0_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta1_reg0.01_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta1_reg0.01_lr0.001"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t1_eta1_reg0.1_lr0.0003"
+      },
+      {
+        "family": "mlp_state",
+        "latent_dim": 64,
+        "steps": 1,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t1_eta1_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta0.25_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta0.25_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta0.25_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta0.25_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta0.25_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta0.25_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta0.5_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta0.5_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta0.5_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta0.5_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta0.5_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta0.5_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta1_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta1_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta1_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta1_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t2_eta1_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t2_eta1_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta0.25_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta0.25_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta0.25_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta0.25_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta0.25_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta0.25_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta0.5_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta0.5_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta0.5_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta0.5_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta0.5_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta0.5_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta1_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta1_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta1_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta1_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z32_t3_eta1_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 32,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z32_t3_eta1_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta0.25_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta0.25_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta0.25_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta0.25_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta0.25_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta0.25_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta0.5_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta0.5_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta0.5_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta0.5_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta0.5_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta0.5_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta1_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta1_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta1_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta1_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t2_eta1_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 2,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t2_eta1_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta0.25_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta0.25_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta0.25_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta0.25_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta0.25_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.25,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta0.25_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta0.5_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta0.5_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta0.5_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta0.5_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta0.5_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 0.5,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta0.5_reg0.1_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta1_reg0_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.0,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta1_reg0_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta1_reg0.01_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.01,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta1_reg0.01_lr0.001"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.0003,
+        "config_id": "z64_t3_eta1_reg0.1_lr0.0003"
+      },
+      {
+        "family": "iterative_residual",
+        "latent_dim": 64,
+        "steps": 3,
+        "eta": 1.0,
+        "lambda_residual": 0.1,
+        "lr": 0.001,
+        "config_id": "z64_t3_eta1_reg0.1_lr0.001"
+      }
+    ]
+  },
+  "input_hashes": {
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed1\\embeddings.npz": "1089efed9c60657d3cf2ff01f0570b7a4e335165455cee776886974d073b8e8f",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed1\\manifest.json": "a3426ce300074ae046628ba424bdaba80da8eaf8110fd763a43b2dfd90af1595",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed1\\test.npz": "cfa51b60c52ad896891443432ec478f4ac0629c34dd14ebee49ceabbcd8ce307",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed1\\train.npz": "9b1aae89aa054dad6c7fe8f4c51328f76b64b95a8ca62725afdfb5d27b09e5eb",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed1\\val.npz": "a05062fa1ca01cd72847002a58a90b4675783b4eaf855aa61b171a2399ddc71c",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed2\\embeddings.npz": "2a0ebd0c4c51e4712855409ce3135855f82af90b32c53bf86a85540619a42f37",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed2\\manifest.json": "e51ea893e01fa3f5dc51072c2b32103530923504033310b499ddb6c860c835b1",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed2\\test.npz": "a959c3ec3504d7b7f8d44f34b8134747841751d481d3794c2db2a2ec04d522d5",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed2\\train.npz": "3cc2d8cb8ed0f4ed8aed9308fdbeb18f118225230de8a966aff66214e776281a",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed2\\val.npz": "e62ffcdc2146a300fd21b36e528601636c3d04ee584cb2638bfa5abf0cf77f89",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed3\\embeddings.npz": "4eed25d983ff0d17d67e5c028619b162569237b13d03961bbf8ed8c6be53387a",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed3\\manifest.json": "adfdf3b7ed367e417386b40f8f4768178d3033ede7bbf144e8b74e424a48c58f",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed3\\test.npz": "712ab9339a8dafbe311a2e47e178f9cce3ab61f9e9918b2017e3001c5e655a4a",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed3\\train.npz": "1399d2e34ee73a2288a22fc52912a2d42fa4115bab28f773dece9975093a697b",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed3\\val.npz": "005d62f17c71d04525c279ef9ffff3688f5b45301009ae5fd3802ba310c88fcb",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed4\\embeddings.npz": "fd646c7307c13d722ec3c21bcb64c705aa37f387f6044af0cf5f128b1dbe7590",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed4\\manifest.json": "9a1a025bd33e8622cf2cbb337a358ab934a6b6f0d1da4641232398bf021dc5ae",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed4\\test.npz": "084ed724c7160e9faca0314ad7c2c8ae8156134398f5f7a654569b2ebca0781f",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed4\\train.npz": "c4898dd01d637a50c282aa6c539316f117c84343a78c6be1b2d01fa0e1750c95",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed4\\val.npz": "0919bc47d5de74e6cc3ce3f7263e603bce6698ac74139f667a6771fd72d18fb3",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed5\\embeddings.npz": "94e3cdf557c1c6a1949a79943727b3036957e23da535f564a3b24940cdc75be4",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed5\\manifest.json": "fbe99aa829ef7e738cc51e355ee4f8f8eda5ca1917a4cc791e3796094b92cb4a",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed5\\test.npz": "08e8ef304179b36a7c406d85abc14773fd508bfcbceec9c3a41986a6a4d0137f",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed5\\train.npz": "174f89987aba9d065647eb033d6e608d04beb99135c66d348aeaf299a0b0482f",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\cache\\seed5\\val.npz": "28dd6dec1f5d7f514c2bbf767e773ae43ea4fef74f1fabd6aa47f77460f14efd",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\common.py": "d5b79b91c412c49472182263f53ece7a7216826b610c05d76cffbdc661167462",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\evaluate.py": "54abb1ce721bc1e59c57b7d73a142bc0f682d55d0cb000619680d4f4e5593201",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\models.py": "302f459ede391981fe08a22cf7b2d91f116c94c4e29d3bd5afba23d541dbc4f6",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\report_results\\comparison_each_seed.csv": "306dc100f7cee0dc485ce19603f0782828379de945ef466f856667a53d170d39",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\report_results\\per_condition_metrics.csv": "5ef43fc7580a7fc1cd3a6faa5df1b6d863aae039825cfa2f17c72c859ed70e82",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed1\\checkpoint.pt": "95775b7b267a703b015012a4c07b4b1b1b150304094ce0f528f31f50a7435d37",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed1\\condition_means.npz": "aed3e1eb27db11298eacda0d68138026c9e206a1107d7a645b7973116cd86b51",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed1\\run_info.json": "3f4d827f5e76b370a9f9ed8c21096217e4514414c034560ec129227fd8b1c167",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed2\\checkpoint.pt": "c2efcc962e2648109f92979dd460d0cb06585f0a58825055d33db31d60e55bf7",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed2\\condition_means.npz": "3338e715523ab59c08300c343eedd8004a9fa3435c242a4f4e6e464d0c039676",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed2\\run_info.json": "24e3970960afd44d9dcfabc0889662d6ef559169588369d5a5fb6583d0c0dbb9",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed3\\checkpoint.pt": "c18e8520d9b43ab92032f2ee31a044ca47da97bb77c3a80800255194f5a99a58",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed3\\condition_means.npz": "aefa2a8d7e9ff2e445741ccc163e6c1d0e94b48f819883ca5c110ab34ccbd0df",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed3\\run_info.json": "2896a149c6a867030e228ff7bc42e112927e6fe4fd85f4411dafc2f7ca0f1f69",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed4\\checkpoint.pt": "d603b89a2ec6cbd7750851791ad4422d07317fefff9eba0f5d2b76c92600096e",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed4\\condition_means.npz": "39532767a2954af30e1859bd170d99e3ef71741c2666b44b3db719d586481069",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed4\\run_info.json": "748e41a8879e8e5de3446a9448b23a3495fe926d7279af3e650d84c3e6dd9922",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed5\\checkpoint.pt": "0735b0b46cd71faeb02e906abb1b5aecab5d09c888a8bd4f9643b0e565438626",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed5\\condition_means.npz": "171aae27cc288260e3ade2f865a558102abe0fe8d67bd51f48ba455ba1fc326f",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mlp\\seed5\\run_info.json": "35d5216b7dcf8d1d78d2c6840cb757d2dfa58eae02b65bb485275a91a4520a3c",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed1\\condition_means.npz": "71c12f0c5f19331aa0e297de7f9aa8c668c8fb0b0bad1ad00effd46f70a5b4a9",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed2\\condition_means.npz": "bacc1987999e1631932865d38c44ae2b7ae9fb8cde07d15623457a4bff76902b",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed3\\condition_means.npz": "2aa37b66d3cab15e43ddc21324a00ff991ed5f1ee12b65d1dcfa695da76f8c80",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed4\\condition_means.npz": "72973a595020b8ccd5c4cfefe2a57ef5eebf642c57747221a4bb45602fa84517",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_withgreas_baseline\\results\\additive_gears_seed5\\condition_means.npz": "5a699e40c507cd7b3d6bbec72d6eb24bf537afe4e61e8c4e7fc2330baa445161",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\perturb_processed.h5ad": "23ffb0fac6a847ff927cf7509d80d85052bfefbfb97610786a2dafaaefa0b6a0",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_1_0.75.pkl": "c6798a8b6ad523dcbd0ffd1589cbabc7c53a39c23407ece38027cb20eff6b880",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_2_0.75.pkl": "c4f6c5e4a6df337d0089304b20e2b8868a564fdb6557d0096d0aa703ba5221f4",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_3_0.75.pkl": "244a3c6c54e44e5fdab46e63c2f8870820b99e5e8e15a6a01348877b6e00c81c",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_4_0.75.pkl": "5eb1c422ec4de054b77a946a084705047709218dd63fa25352e270cb9fa0bcdc",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\splits\\norman_simulation_5_0.75.pkl": "67f1c320dec5fd12773f1ed72eda39a0ae741649574621c847ded119e6561f28",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\gears_seed1\\checkpoint\\model.pt": "9f5368f8dd5d3100fc6e8f5e27bac56463c61bc4097a1724de92bf8bd0af1e66",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\gears_seed2\\checkpoint\\model.pt": "902deae37cb45b921da62e5c43956732300a69e18b0281751efa0e3e8d1ddc81",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\gears_seed3\\checkpoint\\model.pt": "76c11076f91c4194bd93c1fb43da982f16607d46a1cb6cef87bc837dc544fe5a",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\gears_seed4\\checkpoint\\model.pt": "5f84c5ce29f66dbbea927317429fb3c62f7b1a2b239481ff060f865fb2669a6b",
+    "D:\\columbia\\Genomics\\project_g\\GEARS\\results\\norman\\gears_seed5\\checkpoint\\model.pt": "740c3cecc82a9b3ad3f0aa97a0ed6122da4919fe6b24d94295d20097cd6449cf"
+  },
+  "selection_locked": true,
+  "pca": false,
+  "external_embeddings": false,
+  "baseline": "existing Additive+GEARS observed singles with GEARS fallback",
+  "checkpoint_selection": "minimum validation unregularized all-gene residual MSE; zero checkpoint included",
+  "hyperparameter_selection": "within-split validation Top20 DE MSE; all-gene alternative separately reported",
+  "n_trials": 540,
+  "selected_checkpoints": {
+    "trials\\iterative_residual\\z32_t2_eta0.5_reg0_lr0.0003\\seed1\\checkpoint.pt": "ecd790e0bd3cdf3166d383d23105f4b166d9f0cb9c762d6d16a03f0076903a12",
+    "trials\\iterative_residual\\z32_t3_eta0.5_reg0.1_lr0.001\\seed1\\checkpoint.pt": "f46002c757c4276a2605d82a3738a751faa8c51099920319bb089dec0cb18288",
+    "trials\\iterative_residual\\z32_t3_eta0.5_reg0.01_lr0.001\\seed1\\checkpoint.pt": "93e0693b6083fdeb91697c6bb069e2651913a0471d1a1deb33b57641713f95d2",
+    "trials\\mlp_state\\z32_t1_eta0.25_reg0_lr0.0003\\seed1\\checkpoint.pt": "339d7da322194946da2c405c1e51896f003f1b0e84d67633da9f09189790caea",
+    "trials\\mlp_state\\z32_t1_eta0.25_reg0_lr0.001\\seed1\\checkpoint.pt": "184c36869fb0bea0b492d78872414b341749b06d59af177182067fa212cc6f7d",
+    "trials\\mlp_state\\z32_t1_eta0.5_reg0.01_lr0.001\\seed1\\checkpoint.pt": "7336ff4eff188fff87e8dd86e38145f9d6fcc00797b8fda4d23d7aa38b658561",
+    "trials\\iterative_residual\\z64_t2_eta1_reg0_lr0.001\\seed2\\checkpoint.pt": "404d060b9ebf937e88335f273806fcf492f8dcd32186ec7ad82e7aa34999fc62",
+    "trials\\iterative_residual\\z32_t2_eta0.5_reg0_lr0.001\\seed2\\checkpoint.pt": "f83ca2ae76a6b38abf75b468c87260329f2568576d5719012dfe39b6ab03ed08",
+    "trials\\iterative_residual\\z32_t3_eta0.5_reg0.01_lr0.001\\seed2\\checkpoint.pt": "9e56c7f7509fcab007d5d6ae6591e4acf549617c0fd69f755bb6ff64dfadaab8",
+    "trials\\mlp_state\\z64_t1_eta1_reg0_lr0.001\\seed2\\checkpoint.pt": "8d5bffe67da1156db71c7fdbdc0d1613daa0fbd89037b2a36481250f0a4b94ad",
+    "trials\\mlp_state\\z32_t1_eta1_reg0_lr0.001\\seed2\\checkpoint.pt": "ab423ca4515de5684be877e0f3e74bce9f737d00482311c5f9f28b9809668791",
+    "trials\\mlp_state\\z32_t1_eta0.5_reg0.01_lr0.001\\seed2\\checkpoint.pt": "36458c9e7267e7ed1f2eb02b9bf227f2c2d22545e9acc5b82af8f818be0f2cfe",
+    "trials\\iterative_residual\\z64_t3_eta0.5_reg0.1_lr0.001\\seed3\\checkpoint.pt": "5a8f5f496867b56faeb57d95b9ca6b4c57c95862e04eeee74f8327172322ef81",
+    "trials\\iterative_residual\\z32_t3_eta1_reg0.1_lr0.001\\seed3\\checkpoint.pt": "69869efe961800a2bc2c71d8b06b4ff92af8794dd1b6510977ad4b2dc9d1c873",
+    "trials\\iterative_residual\\z32_t3_eta0.5_reg0.01_lr0.001\\seed3\\checkpoint.pt": "7dbd795a4f7d51fc1bc3b360ee4ca55a401d93267d6279448adb4a585748f796",
+    "trials\\mlp_state\\z32_t1_eta1_reg0.1_lr0.0003\\seed3\\checkpoint.pt": "f71c6a58e458f0438e8cee0ca1cf9b46699b78f24df1e15c4a2966baef9c818b",
+    "trials\\mlp_state\\z32_t1_eta1_reg0.1_lr0.001\\seed3\\checkpoint.pt": "ca245fa6ebda342c17a0b5232883393dc3eb5ac41488b4a07afc7fb0dbae6fd7",
+    "trials\\mlp_state\\z32_t1_eta0.5_reg0.01_lr0.001\\seed3\\checkpoint.pt": "b163f9ac0c4ed5c657fce8ea653cf19de71179d9dd0a21826f41d6b89fba19f2",
+    "trials\\iterative_residual\\z32_t2_eta0.25_reg0_lr0.001\\seed4\\checkpoint.pt": "2bb0718c38215c743a99ba490e616438b939a1f28d06381a224cc3aa3faf35e4",
+    "trials\\iterative_residual\\z32_t3_eta0.5_reg0.1_lr0.001\\seed4\\checkpoint.pt": "c63d028e9f13da449586d0c6c6d8f8b025d702abc5512a267a6c5ce43ba0f088",
+    "trials\\iterative_residual\\z32_t3_eta0.5_reg0.01_lr0.001\\seed4\\checkpoint.pt": "926e5f8815752468b368a94e7bf28b36f1ce40a935dd17b4ba345c595bbe9032",
+    "trials\\mlp_state\\z64_t1_eta0.5_reg0.01_lr0.001\\seed4\\checkpoint.pt": "c6aea62933bf5d487531411056b17c2ece0c4ebc64a8af01053a027216945f42",
+    "trials\\mlp_state\\z32_t1_eta0.5_reg0.01_lr0.001\\seed4\\checkpoint.pt": "0d9d663e0d1242f5fb5e98707af2ffe747875d653412477aa88bb55e9c68b29b",
+    "trials\\iterative_residual\\z64_t3_eta1_reg0.01_lr0.001\\seed5\\checkpoint.pt": "9c4f16d5fd5e10f5eab76bfc57dad57b5237b6ba3f7cef2d8aad1ba8060b6300",
+    "trials\\iterative_residual\\z64_t2_eta0.5_reg0.01_lr0.001\\seed5\\checkpoint.pt": "225ce0a2ac45555cfbe88144568c73d2fe1e08e52ae00eefbf602f18e704e9c5",
+    "trials\\iterative_residual\\z32_t3_eta0.5_reg0.01_lr0.001\\seed5\\checkpoint.pt": "c1f9a0e63162be8bf45280a6db5ed91de4daf0d280fc2b8f6d64bb1bde54bb3f",
+    "trials\\mlp_state\\z32_t1_eta1_reg0_lr0.001\\seed5\\checkpoint.pt": "05b83b0fcbb40c8f30bdb720f1238f874cc112214f1298a918a54e76eef3df36",
+    "trials\\mlp_state\\z64_t1_eta1_reg0.1_lr0.001\\seed5\\checkpoint.pt": "5376833f44e0b580dd6128dad70b43c10e6d2ed4d56e7a67241825c03154bf1d",
+    "trials\\mlp_state\\z32_t1_eta0.5_reg0.01_lr0.001\\seed5\\checkpoint.pt": "6d4083ada1445fb4f20f8540d61e097ba18be1c49255c8741d958b91411f65b1"
+  },
+  "selected_configs_sha256": "b75b8162185ad8faa6a3b791f4e59a0e7af23474c04c9c1c4533c1d918145073",
+  "validation_trials_sha256": "b33f7afe554a8795716639a8dc6a9b38d1de940846df93aa5cec0c857fb5a553"
+}

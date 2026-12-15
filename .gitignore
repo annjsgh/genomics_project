@@ -5,3 +5,7 @@
 __pycache__/
 data/
 embeddings/
+trials/
+checkpoint.pt
+checkpoint.pkl
+condition_means.npz

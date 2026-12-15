@@ -1,0 +1,28 @@
+{
+  "selection": {
+    "seed": 4,
+    "fusion": "gears_genept",
+    "method": "set_transformer",
+    "genept_dim": 48,
+    "depmap_dim": 0,
+    "external_dim": 48,
+    "input_dim": 113,
+    "checkpoint_root": "trials\\gears_genept\\g48_d0\\set_transformer\\seed4",
+    "source_kind": "trial",
+    "baseline_model": "",
+    "val_mse": 0.0016920721630624,
+    "val_top20_de_mse": 0.0417914731416303,
+    "val_mse_ratio": "0.7500423935019982",
+    "val_top20_de_mse_ratio": "0.5538188524276165",
+    "reused_fixed_32": "False",
+    "best_epoch": "7.0",
+    "best_candidate": "",
+    "elapsed_seconds": "0.35192789998836815",
+    "objective": "all_gene",
+    "selection": "per_method_dimensions",
+    "model": "all_gene__gears_genept__set_transformer"
+  },
+  "dimension_selection_used_test": false,
+  "baseline_retrained": false,
+  "test_evaluation_after_selection_lock": true
+}

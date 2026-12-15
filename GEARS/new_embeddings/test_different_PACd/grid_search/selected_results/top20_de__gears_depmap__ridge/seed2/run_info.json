@@ -1,0 +1,28 @@
+{
+  "selection": {
+    "seed": 2,
+    "fusion": "gears_depmap",
+    "method": "ridge",
+    "genept_dim": 0,
+    "depmap_dim": 63,
+    "external_dim": 63,
+    "input_dim": 128,
+    "checkpoint_root": "trials\\gears_depmap\\g0_d63\\ridge\\seed2",
+    "source_kind": "trial",
+    "baseline_model": "",
+    "val_mse": 0.004626215339131,
+    "val_top20_de_mse": 0.1732662635808145,
+    "val_mse_ratio": "0.9485914990348734",
+    "val_top20_de_mse_ratio": "0.9645454239559156",
+    "reused_fixed_32": "False",
+    "best_epoch": "",
+    "best_candidate": "alpha=1000.0",
+    "elapsed_seconds": "0.14873089996399358",
+    "objective": "top20_de",
+    "selection": "per_method_dimensions",
+    "model": "top20_de__gears_depmap__ridge"
+  },
+  "dimension_selection_used_test": false,
+  "baseline_retrained": false,
+  "test_evaluation_after_selection_lock": true
+}

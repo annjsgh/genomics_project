@@ -1,0 +1,22 @@
+{
+  "n_readouts_verified": 40,
+  "newly_fitted_readouts": 35,
+  "reused_rbf_state_checkpoints": 5,
+  "unchanged_five_original_splits": true,
+  "frozen_gears_encoder_and_projection": true,
+  "k562_excluded": true,
+  "external_pca_fitted_on_training_genes_only": true,
+  "all_model_selection_uses_validation_mse": true,
+  "all_readouts_locked_before_test": true,
+  "feature_extraction_independent_of_truth_and_gene_order": true,
+  "restored_predictions_match_saved_results": true,
+  "source_data_checkpoints_and_old_results_unchanged": true,
+  "matched_rbf_state_metrics_unchanged": true,
+  "focus_seen2_counts": [
+    19,
+    16,
+    19,
+    18,
+    18
+  ]
+}

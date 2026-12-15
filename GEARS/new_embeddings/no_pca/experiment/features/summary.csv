@@ -1,0 +1,11 @@
+seed,view,dimension,n_available,n_fit_genes,pca
+1,genept,1536,102,68,False
+1,depmap,1360,97,66,False
+2,genept,1536,102,68,False
+2,depmap,1360,97,64,False
+3,genept,1536,102,68,False
+3,depmap,1360,97,65,False
+4,genept,1536,102,68,False
+4,depmap,1360,97,65,False
+5,genept,1536,102,68,False
+5,depmap,1360,97,67,False

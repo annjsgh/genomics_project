@@ -1,0 +1,11 @@
+model,label,kind
+additive_gears,Additive + GEARS,reused_reference
+residual_mlp,Original MLP residual,reused_reference
+mlp_state,MLP + Additive State,reused_reference
+iterative_residual,Iterative residual,reused_reference
+residual_ridge,Original Ridge,reused_reference
+residual_kernel_ridge,Original RBF Kernel Ridge,reused_reference
+ridge_state,Ridge + Additive State,new_readout
+kernel_ridge_state,RBF Kernel Ridge + Additive State,new_readout
+ridge_pair,Ridge / same frozen pair only,new_readout
+kernel_ridge_pair,RBF / same frozen pair only,new_readout

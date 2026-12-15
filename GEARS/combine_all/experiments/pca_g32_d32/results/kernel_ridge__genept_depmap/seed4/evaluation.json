@@ -1,0 +1,13 @@
+{
+  "status": "complete",
+  "n_test_pairs": 74,
+  "selection_locked_before_test": true,
+  "test_metrics": {
+    "mse": 0.0027081837625202916,
+    "mse_top20_de_non_dropout": 0.10066185962382702,
+    "pearson_delta": 0.7624451388366366,
+    "r2_delta": 0.41226927968494326,
+    "pearson_delta_top20_de_non_dropout": 0.8838922432649909,
+    "r2_delta_top20_de_non_dropout": 0.7503355282301881
+  }
+}

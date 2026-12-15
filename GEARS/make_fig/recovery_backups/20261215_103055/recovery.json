@@ -1,0 +1,9 @@
+{
+  "original_git_cells": 10,
+  "recovered_cells": 18,
+  "added_code_cells": 6,
+  "recovered_code_source": "exact Python blocks from assistant conversation history",
+  "original_notebook_backup_bytes": 0,
+  "restored_sha256": "cafcc050cec018880d2323c8cae24e613b8e47b050f0d36d4624c72d5348cb5f",
+  "notes": "Original Git cells and outputs preserved; appended cells have no execution output."
+}

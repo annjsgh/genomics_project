@@ -1,0 +1,11 @@
+seed,fusion,method,genept_dim,depmap_dim,external_dim,input_dim,source_kind,baseline_model,checkpoint_root,val_mse,val_top20_de_mse
+1,baseline,additive_gears,0,0,0,0,baseline,additive_gears,,0.002575700690275667,0.17182848337819326
+1,baseline,residual_mean_residual,0,0,0,0,baseline,residual_mean_residual,D:\columbia\Genomics\project_g\GEARS\additive_residual\results\mean_residual\seed1,0.0024029865551597014,0.15352759065095778
+2,baseline,additive_gears,0,0,0,0,baseline,additive_gears,,0.004876931053923526,0.1796351517279436
+2,baseline,residual_mean_residual,0,0,0,0,baseline,residual_mean_residual,D:\columbia\Genomics\project_g\GEARS\additive_residual\results\mean_residual\seed2,0.004876931053923526,0.1796351517279436
+3,baseline,additive_gears,0,0,0,0,baseline,additive_gears,,0.003659906199725101,0.11091465911821859
+3,baseline,residual_mean_residual,0,0,0,0,baseline,residual_mean_residual,D:\columbia\Genomics\project_g\GEARS\additive_residual\results\mean_residual\seed3,0.003578145465960765,0.11134771390988261
+4,baseline,additive_gears,0,0,0,0,baseline,additive_gears,,0.002255968699531902,0.07546054627508804
+4,baseline,residual_mean_residual,0,0,0,0,baseline,residual_mean_residual,D:\columbia\Genomics\project_g\GEARS\additive_residual\results\mean_residual\seed4,0.0019252781179895173,0.06264128785657946
+5,baseline,additive_gears,0,0,0,0,baseline,additive_gears,,0.003087769326702514,0.178262993331348
+5,baseline,residual_mean_residual,0,0,0,0,baseline,residual_mean_residual,D:\columbia\Genomics\project_g\GEARS\additive_residual\results\mean_residual\seed5,0.003087769326702514,0.178262993331348

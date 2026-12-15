@@ -1,0 +1,28 @@
+{
+  "selection": {
+    "seed": 1,
+    "fusion": "baseline",
+    "method": "residual_mean_residual",
+    "genept_dim": 0,
+    "depmap_dim": 0,
+    "external_dim": 0,
+    "input_dim": 0,
+    "checkpoint_root": "D:\\columbia\\Genomics\\project_g\\GEARS\\additive_residual\\results\\mean_residual\\seed1",
+    "source_kind": "baseline",
+    "baseline_model": "residual_mean_residual",
+    "val_mse": 0.0024029865551597,
+    "val_top20_de_mse": 0.1535275906509577,
+    "val_mse_ratio": "",
+    "val_top20_de_mse_ratio": "",
+    "reused_fixed_32": "",
+    "best_epoch": "",
+    "best_candidate": "",
+    "elapsed_seconds": "",
+    "objective": "top20_de",
+    "selection": "best_model_including_baselines",
+    "model": "top20_de__validation_best"
+  },
+  "dimension_selection_used_test": false,
+  "baseline_retrained": false,
+  "test_evaluation_after_selection_lock": true
+}

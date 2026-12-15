@@ -1,0 +1,12 @@
+{
+  "n_readouts": 20,
+  "n_candidates_including_zero": 210,
+  "same_five_original_splits": true,
+  "frozen_gears": true,
+  "frozen_encoder_and_interaction_projection": true,
+  "unchanged_original_classical_parameter_grids": true,
+  "selection_uses_validation_all_gene_mse": true,
+  "seen2_test_not_used_for_selection": true,
+  "all_readouts_locked_before_test": true,
+  "original_data_checkpoints_and_results_unchanged": true
+}

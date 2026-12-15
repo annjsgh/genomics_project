@@ -4,12 +4,28 @@
 
 √ 3. 排除新的里面的K562
 
-
+√ 3.5 PCA降维到的可以是超参数调一下
+GenePT：归一化 → PCA 降维
+DepMap：缺失值填补 → 标准化 → PCA 降维
+两路低维向量拼接 → 单基因融合表示
 
 4. 加那两个新基因，训练残差
+现在融合GenePT和DepMap。分别实现GEARS + GenePT + DepMap，GEARS + GenePT和GEARS + DepMap三种，考虑的方法包括SAB + PMA， MLP，RBF Kernel Ridge，Ridge，另外Additive+GEARS和mean residual是基线，不用重新训练。所有代码放在new_embeddings文件夹下
 
-5. 完善eda，基因embeddings那里需要提一下 可能可以按照分类的协同（Synergy）和抑制（Suppression）相互作用再加一点
+5. 降维后的维度数是不是一个可以调整的超参数
 
-6. 报告各个方法在恢复 Norman 等人分类的协同（Synergy）和抑制（Suppression）相互作用方面的效果
 
-7. 想想别的办法动那个embeddings
+
+
+在 Additive + Residual 框架中，把原本一次性预测残差的 MLP，改成一个根据双基因信息反复更新低维表达状态的网络。它有一定研究意义，但并没有证据保证比你当前的 RBF Kernel Ridge 更好。
+
+Iterative Residual对2/2 seen有提升， additive+GEARS和mean 是0.083813 这个是0.069401  ，总体没有提升，可能是受到gears本身预测的影响
+
+测试Ridge + Additive State  和  RBF Kernel Ridge + Additive State  的结果，数据划分和实验配置什么的都要保持不变，重点报告2/2 seen子集的结果
+
+这里是不是MLP+两个embeddings的结果其实有了提升！
+
+
+6. 完善eda，基因embeddings那里需要提一下 可能可以按照分类的协同（Synergy）和抑制（Suppression）相互作用再加一点
+
+7. 报告各个方法在恢复 Norman 等人分类的协同（Synergy）和抑制（Suppression）相互作用方面的效果

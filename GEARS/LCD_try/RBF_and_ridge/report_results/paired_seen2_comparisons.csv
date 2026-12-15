@@ -1,0 +1,9 @@
+model,reference,mse_absolute_change,relative_reduction_percent,improved_splits,total_splits
+ridge_state,additive_gears,-0.015699425319019016,18.73157550217366,5,5
+ridge_state,mlp_state,0.0009145377781109007,-1.360946391851492,2,5
+ridge_state,ridge_pair,-0.0010843409534040907,1.5670223650101844,3,5
+ridge_state,residual_ridge,-0.0017464100464502058,2.4998851673168287,4,5
+kernel_ridge_state,additive_gears,-0.019934881604947427,23.785057880914728,5,5
+kernel_ridge_state,mlp_state,-0.0033209185078175094,4.9419413489762976,4,5
+kernel_ridge_state,kernel_ridge_pair,-0.004747103202975146,6.917469938841247,5,5
+kernel_ridge_state,residual_kernel_ridge,-0.0036055015238197303,5.342809870621956,4,5

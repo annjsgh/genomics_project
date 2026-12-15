@@ -1,0 +1,28 @@
+{
+  "selection": {
+    "seed": 5,
+    "fusion": "gears_genept_depmap",
+    "method": "set_transformer",
+    "genept_dim": 48,
+    "depmap_dim": 63,
+    "external_dim": 111,
+    "input_dim": 177,
+    "checkpoint_root": "trials\\gears_genept_depmap\\g48_d63\\set_transformer\\seed5",
+    "source_kind": "trial",
+    "baseline_model": "",
+    "val_mse": 0.0026831988418657,
+    "val_top20_de_mse": 0.1492486061258381,
+    "val_mse_ratio": "0.8689764545110087",
+    "val_top20_de_mse_ratio": "0.8372383035688225",
+    "reused_fixed_32": "False",
+    "best_epoch": "18.0",
+    "best_candidate": "",
+    "elapsed_seconds": "0.35212709999177605",
+    "objective": "top20_de",
+    "selection": "per_method_dimensions",
+    "model": "top20_de__gears_genept_depmap__set_transformer"
+  },
+  "dimension_selection_used_test": false,
+  "baseline_retrained": false,
+  "test_evaluation_after_selection_lock": true
+}

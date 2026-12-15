@@ -1,0 +1,45 @@
+model,label,kind,objective,fusion,method
+all_gene__gears_depmap__kernel_ridge,GEARS + DepMap / RBF Kernel Ridge,validation_selected,all_gene,gears_depmap,kernel_ridge
+all_gene__gears_depmap__mlp,GEARS + DepMap / MLP,validation_selected,all_gene,gears_depmap,mlp
+all_gene__gears_depmap__ridge,GEARS + DepMap / Ridge,validation_selected,all_gene,gears_depmap,ridge
+all_gene__gears_depmap__set_transformer,GEARS + DepMap / SAB + PMA,validation_selected,all_gene,gears_depmap,set_transformer
+all_gene__gears_genept__kernel_ridge,GEARS + GenePT / RBF Kernel Ridge,validation_selected,all_gene,gears_genept,kernel_ridge
+all_gene__gears_genept__mlp,GEARS + GenePT / MLP,validation_selected,all_gene,gears_genept,mlp
+all_gene__gears_genept__ridge,GEARS + GenePT / Ridge,validation_selected,all_gene,gears_genept,ridge
+all_gene__gears_genept__set_transformer,GEARS + GenePT / SAB + PMA,validation_selected,all_gene,gears_genept,set_transformer
+all_gene__gears_genept_depmap__kernel_ridge,GEARS + GenePT + DepMap / RBF Kernel Ridge,validation_selected,all_gene,gears_genept_depmap,kernel_ridge
+all_gene__gears_genept_depmap__mlp,GEARS + GenePT + DepMap / MLP,validation_selected,all_gene,gears_genept_depmap,mlp
+all_gene__gears_genept_depmap__ridge,GEARS + GenePT + DepMap / Ridge,validation_selected,all_gene,gears_genept_depmap,ridge
+all_gene__gears_genept_depmap__set_transformer,GEARS + GenePT + DepMap / SAB + PMA,validation_selected,all_gene,gears_genept_depmap,set_transformer
+all_gene__validation_best,Validation-selected best model,validation_selected,all_gene,gears_genept_depmap,mlp
+top20_de__gears_depmap__kernel_ridge,GEARS + DepMap / RBF Kernel Ridge,validation_selected,top20_de,gears_depmap,kernel_ridge
+top20_de__gears_depmap__mlp,GEARS + DepMap / MLP,validation_selected,top20_de,gears_depmap,mlp
+top20_de__gears_depmap__ridge,GEARS + DepMap / Ridge,validation_selected,top20_de,gears_depmap,ridge
+top20_de__gears_depmap__set_transformer,GEARS + DepMap / SAB + PMA,validation_selected,top20_de,gears_depmap,set_transformer
+top20_de__gears_genept__kernel_ridge,GEARS + GenePT / RBF Kernel Ridge,validation_selected,top20_de,gears_genept,kernel_ridge
+top20_de__gears_genept__mlp,GEARS + GenePT / MLP,validation_selected,top20_de,gears_genept,mlp
+top20_de__gears_genept__ridge,GEARS + GenePT / Ridge,validation_selected,top20_de,gears_genept,ridge
+top20_de__gears_genept__set_transformer,GEARS + GenePT / SAB + PMA,validation_selected,top20_de,gears_genept,set_transformer
+top20_de__gears_genept_depmap__kernel_ridge,GEARS + GenePT + DepMap / RBF Kernel Ridge,validation_selected,top20_de,gears_genept_depmap,kernel_ridge
+top20_de__gears_genept_depmap__mlp,GEARS + GenePT + DepMap / MLP,validation_selected,top20_de,gears_genept_depmap,mlp
+top20_de__gears_genept_depmap__ridge,GEARS + GenePT + DepMap / Ridge,validation_selected,top20_de,gears_genept_depmap,ridge
+top20_de__gears_genept_depmap__set_transformer,GEARS + GenePT + DepMap / SAB + PMA,validation_selected,top20_de,gears_genept_depmap,set_transformer
+top20_de__validation_best,Validation-selected best model,validation_selected,top20_de,baseline,residual_mean_residual
+additive_gears,Additive + GEARS,reused_reference,,,
+residual_mean_residual,Mean Residual,reused_reference,,,
+gears_only__set_transformer,GEARS only / SAB + PMA,reused_reference,,,
+gears_only__mlp,GEARS only / MLP,reused_reference,,,
+gears_only__kernel_ridge,GEARS only / RBF Kernel Ridge,reused_reference,,,
+gears_only__ridge,GEARS only / Ridge,reused_reference,,,
+fixed32__gears_genept_depmap__set_transformer,Fixed 32 / GEARS + GenePT + DepMap / SAB + PMA,reused_fixed_32,,gears_genept_depmap,set_transformer
+fixed32__gears_genept_depmap__mlp,Fixed 32 / GEARS + GenePT + DepMap / MLP,reused_fixed_32,,gears_genept_depmap,mlp
+fixed32__gears_genept_depmap__kernel_ridge,Fixed 32 / GEARS + GenePT + DepMap / RBF Kernel Ridge,reused_fixed_32,,gears_genept_depmap,kernel_ridge
+fixed32__gears_genept_depmap__ridge,Fixed 32 / GEARS + GenePT + DepMap / Ridge,reused_fixed_32,,gears_genept_depmap,ridge
+fixed32__gears_genept__set_transformer,Fixed 32 / GEARS + GenePT / SAB + PMA,reused_fixed_32,,gears_genept,set_transformer
+fixed32__gears_genept__mlp,Fixed 32 / GEARS + GenePT / MLP,reused_fixed_32,,gears_genept,mlp
+fixed32__gears_genept__kernel_ridge,Fixed 32 / GEARS + GenePT / RBF Kernel Ridge,reused_fixed_32,,gears_genept,kernel_ridge
+fixed32__gears_genept__ridge,Fixed 32 / GEARS + GenePT / Ridge,reused_fixed_32,,gears_genept,ridge
+fixed32__gears_depmap__set_transformer,Fixed 32 / GEARS + DepMap / SAB + PMA,reused_fixed_32,,gears_depmap,set_transformer
+fixed32__gears_depmap__mlp,Fixed 32 / GEARS + DepMap / MLP,reused_fixed_32,,gears_depmap,mlp
+fixed32__gears_depmap__kernel_ridge,Fixed 32 / GEARS + DepMap / RBF Kernel Ridge,reused_fixed_32,,gears_depmap,kernel_ridge
+fixed32__gears_depmap__ridge,Fixed 32 / GEARS + DepMap / Ridge,reused_fixed_32,,gears_depmap,ridge

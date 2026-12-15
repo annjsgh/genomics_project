@@ -1,0 +1,17 @@
+{
+  "n_readouts_verified": 20,
+  "n_candidates_including_zero": 210,
+  "frozen_features_identical_to_mlp_state_inputs": true,
+  "gene_exchange_invariance_verified": true,
+  "readout_scaler_fitted_on_training_only": true,
+  "selection_reproduced_from_validation_mse": true,
+  "original_data_checkpoints_and_results_unchanged": true,
+  "all_reused_metrics_unchanged": true,
+  "focus_seen2_counts": [
+    19,
+    16,
+    19,
+    18,
+    18
+  ]
+}

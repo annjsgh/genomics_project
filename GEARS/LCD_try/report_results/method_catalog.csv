@@ -1,0 +1,9 @@
+model,label,kind,main
+additive_gears,Additive + GEARS,reused_reference,True
+residual_mlp,Existing MLP residual,reused_reference,True
+mlp_state,MLP + additive state (val Top20),new_residual,True
+iterative_residual,Iterative residual (val Top20),new_residual,True
+mlp_state_allgene,MLP + additive state (val all-gene),new_residual,False
+iterative_allgene,Iterative residual (val all-gene),new_residual,False
+mlp_state_fixed,MLP + additive state (fixed),new_residual,False
+iterative_fixed,Iterative residual (fixed),new_residual,False

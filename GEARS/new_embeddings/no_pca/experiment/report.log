@@ -1,0 +1,19 @@
+                                     label  mse_top20_de_non_dropout_mean  mse_mean
+                          Additive + GEARS                       0.190718  0.003909
+         GEARS + DepMap / RBF Kernel Ridge                       0.189705  0.003737
+                      GEARS + DepMap / MLP                       0.190118  0.004019
+                    GEARS + DepMap / Ridge                       0.188831  0.003938
+                GEARS + DepMap / SAB + PMA                       0.191086  0.003955
+         GEARS + GenePT / RBF Kernel Ridge                       0.189861  0.003697
+                      GEARS + GenePT / MLP                       0.192972  0.003841
+                    GEARS + GenePT / Ridge                       0.189154  0.003712
+                GEARS + GenePT / SAB + PMA                       0.194428  0.004123
+GEARS + GenePT + DepMap / RBF Kernel Ridge                       0.189816  0.003695
+             GEARS + GenePT + DepMap / MLP                       0.192266  0.003925
+           GEARS + GenePT + DepMap / Ridge                       0.189244  0.003807
+       GEARS + GenePT + DepMap / SAB + PMA                       0.197885  0.004040
+             GEARS only / RBF Kernel Ridge                       0.182298  0.003708
+                             Mean Residual                       0.187426  0.003832
+                          GEARS only / MLP                       0.188715  0.003683
+                        GEARS only / Ridge                       0.185001  0.003691
+                    GEARS only / SAB + PMA                       0.203720  0.004128
