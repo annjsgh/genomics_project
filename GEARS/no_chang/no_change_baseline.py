@@ -13,7 +13,7 @@ HERE = Path(__file__).resolve().parent
 BASE = HERE.parent
 sys.path.insert(0, str(BASE))
 from additive.additive_baseline import evaluate_means
-from report_results.build_results import METRICS, load_run, metadata
+from GEARS.interim_try.report_results.build_results import METRICS, load_run, metadata
 
 DATA = BASE / "demo/data/norman"
 SOURCE = BASE / "report_results"

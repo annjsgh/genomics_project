@@ -1,0 +1,35 @@
+{
+  "result_files": {
+    "GEARS-only RBF": "additive_residual/results/kernel_ridge/seed{seed}/condition_means.npz",
+    "MLP + State + GP + DM": "combine_all/experiments/pca_g32_d32/results/mlp__genept_depmap/seed{seed}/condition_means.npz"
+  },
+  "npz_keys": {
+    "condition": "conditions",
+    "gene": "gene_names",
+    "prediction": "pred_mean",
+    "truth": "truth_mean",
+    "control": "control_mean",
+    "baseline": "base_prediction"
+  },
+  "data_file": "D:\\columbia\\Genomics\\project_g\\GEARS\\demo\\data\\norman\\perturb_processed.h5ad",
+  "split_file": "demo/data/norman/splits/norman_simulation_{seed}_0.75.pkl",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scope": "all_test_pairs",
+  "top_k": 10,
+  "interaction_genes": 20,
+  "theil_sen": {
+    "fit_intercept": false,
+    "max_subpopulation": 2048,
+    "max_iter": 1000,
+    "random_state": 1000
+  },
+  "annotation_source": "https://github.com/yhr91/GEARS_misc/blob/f88211870dfa89c38a2eedbd69ca1abd28a25f3c/gears/inference.py",
+  "single_reference": "observed evaluation-only",
+  "ranking_candidates": "annotated held-out doubles; unannotated excluded"
+}

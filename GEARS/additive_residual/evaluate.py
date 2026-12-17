@@ -14,7 +14,7 @@ from common import BASE, DATA, HERE, HYBRID, METHODS, column, digest, dump, load
 from models import neural_residual, pair_features
 
 sys.path.append(str(BASE))
-from report_results.build_results import correlation
+from GEARS.interim_try.report_results.build_results import correlation
 
 SCORES = ["mse", "mse_top20_de_non_dropout", "pearson_delta", "r2_delta",
           "pearson_delta_top20_de_non_dropout", "r2_delta_top20_de_non_dropout"]

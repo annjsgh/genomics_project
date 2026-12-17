@@ -14,18 +14,46 @@ DepMap：缺失值填补 → 标准化 → PCA 降维
 
 5. 降维后的维度数是不是一个可以调整的超参数
 
-
-
-
 在 Additive + Residual 框架中，把原本一次性预测残差的 MLP，改成一个根据双基因信息反复更新低维表达状态的网络。它有一定研究意义，但并没有证据保证比你当前的 RBF Kernel Ridge 更好。
 
 Iterative Residual对2/2 seen有提升， additive+GEARS和mean 是0.083813 这个是0.069401  ，总体没有提升，可能是受到gears本身预测的影响
 
 测试Ridge + Additive State  和  RBF Kernel Ridge + Additive State  的结果，数据划分和实验配置什么的都要保持不变，重点报告2/2 seen子集的结果
 
+
+6. 完善eda，可能可以按照分类的协同（Synergy）和抑制（Suppression）相互作用再加一点
+
+
+
+7. 报告各个方法在恢复 Norman 等人分类的协同（Synergy）和抑制（Suppression）相互作用方面的效果: explore results
+
+
+
+基因embeddings那里需要提一下处理和更改
+
 这里是不是MLP+两个embeddings的结果其实有了提升！
 
+出于好奇，这里还加了一个所有基因都单独用gears预测然后相加，希望和原始的greas比较一下，结果发现前者结果较好，是不是某种程度上说明了greas对双基因预测不太好
 
-6. 完善eda，基因embeddings那里需要提一下 可能可以按照分类的协同（Synergy）和抑制（Suppression）相互作用再加一点
+有些方法虽然全局20 mse表现不太好，但是2/2 Seen上表现很好，是不是某种程度上说明了gears本身预测的不足对双基因预测有限制（如果加了新embeddings效果变好了是不是更能说明）
 
-7. 报告各个方法在恢复 Norman 等人分类的协同（Synergy）和抑制（Suppression）相互作用方面的效果
+比较复杂的方法，例如mlp如果在加了新embeddings后效果更好了，是不是能说明之前的限制可能来源于数据太少，然后那个LCD同理，多次迭代效果不好可能也是这个原因
+
+数据eda记得补充一下，baseline应该也要介绍
+
+结果分析方面可以补充类似各个方法在恢复 Norman 等人分类的协同（Synergy）和抑制（Suppression）相互作用方面的效果和在所有类别上面的mse表现。如果加性太多的话，是不是可以关注一下排除了加性的类别上的表现。
+
+注意确认例如是不是都是top 20，保持数据比较范围一致
+
+然后或许针对结果的分析主要分析RBF Kernel Ridge 残差	0.18230	0.06748这个就行，因为这个算是主结果
+
+（1）只有残差最好的：RBF Kernel Ridge 残差	0.18230	0.06748
+ 直接加embeddings且PCA：
+    （2）加固定PCA32维后无提升，其中最好的是：GenePT / RBF Kernel Ridge	0.18373	0.06602
+        但是2/2 Seen有提升。另外观察到一个现象是两个都加都是表现居中，最好结果一般出现在只加一个上，但是是哪个不固定
+    （3）PCA维度搜索后 GenePT + DepMap / RBF Kernel Ridge（0.18435，0.06580）和 GenePT / RBF Kernel Ridge（0.18219，0.06621）有微量提升，但感觉基本没用。只加embeddings应该没啥用
+    （4）取消PCA后结果也无改善
+Additive State 与迭代残差：
+（5）MLP下，原来（0.18871	0.07280，Additive State 与迭代残差后基本无提升且还下降了
+（6）冻结 State 后使用 Ridge / RBF，比MLP好但还是没只有残差的好
+（7）State + GenePT / DepMap，MLP加外部特征后效果变好，而且加得越多越好，但RBF加了变差。

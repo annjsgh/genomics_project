@@ -21,7 +21,7 @@ from additive_withgreas_baseline.additive_withgears_baseline import (
 )
 from gears.model import GEARS_Model
 from no_chang.no_change_baseline import save_json, summarize
-from report_results.build_results import METRICS, correlation, load_run, metadata
+from GEARS.interim_try.report_results.build_results import METRICS, correlation, load_run, metadata
 
 DATA = BASE / "demo/data/norman"
 SOURCE = BASE / "additive_withgreas_baseline/report_results"
