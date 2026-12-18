@@ -133,24 +133,24 @@ def main():
     overall_best = min(all_candidates, key=lambda row: row["best_val_mse_de"]) if all_candidates else None
     base_row = next(row for row in rows if row["method"] == baseline["name"])
     ablation = next((row for row in rows if row["method"] == "sum_mlp"), None)
-    lines = ["# Set Transformer 探索结果", "",
-             "仅使用 Norman simulation seed1；结果用于方法探索，不能据此认定跨划分稳定提升。",
-             "在 residual_sum、interaction_only、output_lowrank 三个 Set Transformer 方法中，仅按最低验证 DE MSE 推荐方法；测试指标不参与选择。",
-             "Saved GEARS (paired) 使用原 checkpoint 保存的测试条件均值作为配对参照，并非本次重新训练；其指标按当前代码重新计算。",
-             "三个新方法及 sum_mlp 均冻结原 GEARS，在训练条件均值上拟合残差，目标包含全基因 MSE、训练 DE MSE 和残差惩罚；不同于原模型的单细胞训练目标。",
-             "主指标为各条件等权的 Top-20 non-dropout DE MSE，越低越好。", ""]
+    lines = ["# Exploratory Set Transformer results", "",
+             "Use Norman simulation seed1 only. These exploratory results do not establish consistent gains across splits.",
+             "Recommend among residual_sum, interaction_only, and output_lowrank only by minimum validation DE MSE, without using test metrics.",
+             "Saved GEARS (paired) uses saved test-condition means from the original checkpoint as a matched reference without retraining; metrics are recomputed by the current code.",
+             "The three new methods and sum_mlp freeze original GEARS and fit residuals on training condition means using all-gene MSE, training DE MSE, and a residual penalty, unlike the original single-cell target.",
+             "The primary metric is equally condition-weighted Top-20 non-dropout DE MSE; lower is better.", ""]
     if chosen:
         fullgene_change = 100 * (chosen["mse"] - base_row["mse"]) / base_row["mse"]
-        lines += [f"推荐 **{chosen['method']}**：验证 DE MSE 为 {chosen['best_val_mse_de']:.6f}；"
-                  f"测试主指标为 {chosen[METRIC]:.6f}，较配对基线改善 {chosen['paired_primary_improvement_pct']:.2f}%。"]
+        lines += [f"Recommend **{chosen['method']}**：validation DE MSE is {chosen['best_val_mse_de']:.6f}；"
+                  f"Test primary metric is {chosen[METRIC]:.6f}，improvement relative to the matched baseline is {chosen['paired_primary_improvement_pct']:.2f}%。"]
         if fullgene_change > 0:
-            lines += [f"存在权衡：全基因测试 MSE 从 {base_row['mse']:.6f} 增至 {chosen['mse']:.6f}"
-                      f"（升高 {fullgene_change:.2f}%），因此不能表述为所有指标均提升。"]
+            lines += [f"There is a tradeoff: all-gene test MSE increases from {base_row['mse']:.6f} to {chosen['mse']:.6f}"
+                      f"（increase {fullgene_change:.2f}%），so not all metrics improve."]
         lines += [""]
     if overall_best:
-        lines += [f"若将无注意力消融也纳入候选，按验证集选择的整体最佳方法为 **{overall_best['method']}**"
-                  f"（验证 DE MSE {overall_best['best_val_mse_de']:.6f}）。", ""]
-    lines += ["| 方法 | 验证 DE MSE | 测试 DE MSE | 测试 non-dropout DE MSE | 测试全基因 MSE | 主指标改善 |",
+        lines += [f"Including the no-attention ablation, the overall validation-selected best method is **{overall_best['method']}**"
+                  f"（Validation DE MSE {overall_best['best_val_mse_de']:.6f}）。", ""]
+    lines += ["| Method | Validation DE MSE | Test DE MSE | Test non-dropout DE MSE | Test all-gene MSE | Primary-metric improvement |",
               "|---|---:|---:|---:|---:|---:|"]
     def fmt(value):
         return f"{value:.6f}" if pd.notna(value) else "—"
@@ -160,18 +160,18 @@ def main():
         lines.append(f"| {row['method']} | {fmt(row['best_val_mse_de'])} | "
                      f"{fmt(row.get('mse_de', np.nan))} | {fmt(row.get(METRIC, np.nan))} | "
                      f"{fmt(row.get('mse', np.nan))} | {pct} |")
-    lines += ["", "`sum_mlp` 是无注意力消融，保留相同冻结骨干及条件均值目标，用于区分注意力结构与训练目标改变的作用。"]
+    lines += ["", "`sum_mlp` is a no-attention ablation with the same frozen backbone and condition-mean target, separating attention from target changes."]
     if chosen and ablation:
-        lines += [f"无注意力消融验证 DE MSE 为 {ablation['best_val_mse_de']:.6f}，"
-                  f"测试主指标为 {ablation.get(METRIC, np.nan):.6f}。"]
+        lines += [f"No-attention ablation validation DE MSE is {ablation['best_val_mse_de']:.6f}，"
+                  f"Test primary metric is {ablation.get(METRIC, np.nan):.6f}。"]
         if ablation["best_val_mse_de"] <= chosen["best_val_mse_de"]:
-            lines += ["无注意力消融的验证表现不差于推荐 Set Transformer；当前结果不能证明注意力本身带来额外收益。"]
+            lines += ["The no-attention ablation performs at least as well on validation as the recommended Set Transformer, so these results do not establish an additional attention benefit."]
         else:
-            lines += ["推荐 Set Transformer 的验证表现优于此消融，但单次划分不足以确认注意力收益稳定。"]
-    lines += ["相对原模型的改善同时涉及冻结预训练 checkpoint 和改变残差学习目标，不能全部归因于 Set Transformer。"]
-    lines += ["", f"改善率以 **{baseline['name']}** 为参照，在双方共同测试条件上计算；正值表示 MSE 降低。",
-              "汇总：`comparison.csv`；分组：`subgroup_comparison.csv`；对比图：`comparison.png`。",
-              "各方法的训练配置、方法说明和逐轮结果见对应实验目录及实验日志。", ""]
+            lines += ["The recommended Set Transformer outperforms this ablation on validation, but one split cannot establish consistent attention gains."]
+    lines += ["Improvements over the original model combine frozen pretrained checkpoints and changed residual targets, and cannot all be attributed to Set Transformer."]
+    lines += ["", f"Improvement uses **{baseline['name']}** as the reference，computed on shared test conditions; positive values indicate lower MSE.",
+              "Summary：`comparison.csv`；Groups：`subgroup_comparison.csv`；Comparison plot：`comparison.png`。",
+              "See each experiment directory and log for training settings, method descriptions, and per-epoch results.", ""]
     (HERE / "RESULTS.md").write_text("\n".join(lines), encoding="utf-8")
     print(comparison.to_string(index=False))
 

@@ -403,10 +403,10 @@ def report(seeds, summary, ratios, info):
                                "improvement_pct"].mean())
 
     def evaluation_table(number, title, models):
-        lines.extend(["", f"**表{number} {title}：MSE 与 Top20 DE 基因表达变化的 Pearson 相关系数、决定系数 $R^2$**", "",
-            "| 评价范围 | 方法 | 全基因 MSE ↓ | Top20 DE MSE ↓ | Pearson 相关系数 $r$ ↑ | 决定系数 $R^2$ ↑ |",
+        lines.extend(["", f"**Table{number} {title}：MSE, Pearson correlation, and coefficient of determination $R^2$ for Top20 DE expression changes**", "",
+            "| Evaluation scope | Method | All-gene MSE ↓ | Top20 DE MSE ↓ | Pearson correlation coefficient $r$ ↑ | Coefficient of determination $R^2$ ↑ |",
             "|---|---|---:|---:|---:|---:|"])
-        for scope, label in [("full_test", "全部测试条件"), ("matched_baselines", "Additive 可用子集")]:
+        for scope, label in [("full_test", "All test conditions"), ("matched_baselines", "Additive-eligible subset")]:
             for model, name in models:
                 lines.append(f"| {label} | {name} | {mean(scope, model, 'mse'):.5f} | "
                              f"{mean(scope, model, primary):.4f} | {mean(scope, model, pearson):.4f} | "
@@ -416,21 +416,21 @@ def report(seeds, summary, ratios, info):
                for m in ["joint_gears", "joint_sab", "joint_mlp"]):
         raise ValueError("This complete-results report requires all five joint splits")
 
-    lines = ["# 初步结果分析", "",
-        "使用 Norman 的现有 simulation 划分。基线、联合训练与冻结适配均采用 seed1–5。"
-        "指标先按条件平均表达计算，再对条件、划分依次等权平均。Top20 DE 使用数据中的 top_non_dropout_de_20 列表。"
-        "对这20个基因，以扰动平均表达减去训练对照均值得到表达变化，计算 **Pearson 相关系数 $r$** 和 **决定系数 $R^2$**；"
-        "$R^2$ 不是 Pearson 的平方。表格均保留原始 MSE，归一化仅用于图1。", "",
-        "## 1. 三种基线的表现", "",
-        f"在全部测试条件上，Original GEARS 的平均 Top20 DE MSE 为 **{full('gears', primary):.4f}**，"
-        f"低于 No-change 的 **{full('no_change', primary):.4f}**，说明扰动信息有助于减少关键基因的预测误差。", "",
-        "Additive 仅适用于训练集中同时存在两个对应单扰动的测试组合，五个划分的可用组合数为 "
+    lines = ["# Preliminary results analysis", "",
+        "Use existing Norman simulation splits. Baselines, joint training, and frozen adaptation all use seeds 1–5."
+        "Compute metrics on condition-mean expression, then average equally over conditions and splits. Top20 DE uses the dataset's top_non_dropout_de_20 list."
+        "For these 20 genes, subtract the training Control mean from perturbation means to compute expression changes and calculate **Pearson correlation coefficient $r$** and **Coefficient of determination $R^2$**；"
+        "$R^2$ is not squared Pearson. Tables retain raw MSE; normalization is used only in Figure 1.", "",
+        "## 1. Performance of the three baselines", "",
+        f"On all test conditions, Original GEARS mean Top20 DE MSE is **{full('gears', primary):.4f}**，"
+        f"lower than No-change at **{full('no_change', primary):.4f}**，Perturbation information therefore helps reduce prediction error for key genes.", "",
+        "Additive applies only to test pairs with both corresponding singles in training. Eligible pair counts across five splits are "
         + "、".join(str(x["n_eligible"]) for x in info["additive_coverage"])
-        + "。表1同时展示完整测试集与这一可用子集；Additive 无法覆盖完整测试集，相关单元格留空。", "",
-        "**表1 三种基线：Top20 DE MSE、表达变化的 Pearson 相关系数与决定系数 $R^2$**", "",
-        "| 评价范围 | 方法 | Top20 DE MSE ↓ | Pearson 相关系数 $r$ ↑ | 决定系数 $R^2$ ↑ |",
+        + "。Table 1 shows both the full test set and eligible subset. Additive lacks full-test coverage, so those cells remain blank.", "",
+        "**Table1 Three baselines: Top20 DE MSE, expression-change Pearson correlation, and coefficient of determination $R^2$**", "",
+        "| Evaluation scope | Method | Top20 DE MSE ↓ | Pearson correlation coefficient $r$ ↑ | Coefficient of determination $R^2$ ↑ |",
         "|---|---|---:|---:|---:|"]
-    for scope, label in [("full_test", "全部测试条件"), ("matched_baselines", "Additive 可用子集")]:
+    for scope, label in [("full_test", "All test conditions"), ("matched_baselines", "Additive-eligible subset")]:
         for model, name in [("gears", "Original GEARS"), ("no_change", "No-change"), ("additive", "Additive")]:
             if scope == "full_test" and model == "additive":
                 lines.append(f"| {label} | {name} |  |  |  |")
@@ -438,68 +438,68 @@ def report(seeds, summary, ratios, info):
                 lines.append(f"| {label} | {name} | {mean(scope, model, primary):.4f} | "
                              f"{mean(scope, model, pearson):.4f} | {mean(scope, model, r2):.4f} |")
     lines += ["",
-        "在相同可用子集上，Additive 的 MSE 最低，Pearson 相关系数和 $R^2$ 最高。"
-        "这说明部分已见单扰动的组合可以用加性效应较好地预测，但结论不能推广到缺少训练单扰动的测试条件。", "",
-        "## 2. 新方法及与基线的比较", "",
-        "图1参照所给 GEARS Fig.2 的点图形式，将 Top20 DE MSE 除以 **同一 seed、同一评价范围的 No-change MSE**，"
-        "再计算划分间的均值与样本标准差。No-change 的归一化值固定为1，越低越好：", "",
+        "On the matched eligible subset, Additive has the lowest MSE and highest Pearson correlation and $R^2$."
+        "Some combinations of observed singles are well predicted by additive effects, but this does not generalize to test conditions missing training singles.", "",
+        "## 2. New methods and baseline comparisons", "",
+        "Figure 1 follows the GEARS Fig.2 dot-plot format, dividing Top20 DE MSE by **No-change MSE from the same seed and evaluation scope**,"
+        "then computing the mean and sample SD across splits. Normalized No-change equals 1; lower is better:", "",
         r"\[",
         r"\widetilde{\mathrm{MSE}}_{s,c}^{(m)}"
         r"=\frac{\mathrm{MSE}_{s,c}^{(m)}}{\mathrm{MSE}_{s,c}^{(\mathrm{No\text{-}change})}}.",
         r"\]", "",
-        "图1A–B沿用代码的 combo_seen2、combo_seen1、combo_seen0 分类，分别对应双扰动中0、1、2个未见基因；"
-        "图1C–D使用相同的 Additive 可用子集，分别比较残差方法与基线。Additive 不覆盖完整类别，故不在图1A–B中绘制。", "",
-        "### 2.1 用 Set Transformer 替代求和", "",
-        "以两层 SAB 和 PMA 替代扰动 embedding 的直接求和，保留 GEARS 后续结构并联合训练。"
-        f"在已有实验中，Top20 DE MSE 从 Original GEARS 的 {seed_value('gears', 1, primary):.4f} "
-        f"升至 {seed_value('replacement_sab', 1, primary):.4f}，Pearson 相关系数从 "
-        f"{seed_value('gears', 1, pearson):.4f} 降至 {seed_value('replacement_sab', 1, pearson):.4f}，"
-        f"$R^2$ 从 {seed_value('gears', 1, r2):.4f} 降至 {seed_value('replacement_sab', 1, r2):.4f}。"
-        f"全基因 MSE 虽从 {seed_value('gears', 1, 'mse'):.5f} 降至 {seed_value('replacement_sab', 1, 'mse'):.5f}，"
-        "主要 DE 指标仍变差。", "",
-        "### 2.2 保留求和的残差联合训练（不冻结）", "",
-        "保留原求和，加上单层 SAB 的求和池化残差；MLP 对照对各基因独立变换后求和，不使用 attention。"
-        "GEARS 主体与新增模块从随机初始化共同训练，三组均训练15轮并使用原 GEARS 单细胞损失。"
-        "以 GEARS（同流程对照）检验新增结构的作用；表2和图1A、C展示结果。"]
-    evaluation_table(2, "联合训练", [("joint_gears", "GEARS（同流程对照）"),
-                                   ("joint_sab", "联合 SAB 残差"), ("joint_mlp", "联合 MLP 残差")])
+        "Figure 1A–B uses combo_seen2, combo_seen1, and combo_seen0, corresponding to 0, 1, and 2 unseen genes in double perturbations;"
+        "Figure 1C–D compares residual methods and baselines on the same Additive-eligible subset. Additive lacks complete group coverage and is therefore omitted from Figure 1A–B.", "",
+        "### 2.1 Replace summation with Set Transformer", "",
+        "Replace direct perturbation-embedding summation with two SAB layers and PMA, retaining downstream GEARS and training jointly."
+        f"In the existing experiment, Top20 DE MSE changes from Original GEARS at {seed_value('gears', 1, primary):.4f} "
+        f"to {seed_value('replacement_sab', 1, primary):.4f}，Pearson correlation changes from "
+        f"{seed_value('gears', 1, pearson):.4f} to {seed_value('replacement_sab', 1, pearson):.4f}，"
+        f"$R^2$ changes from {seed_value('gears', 1, r2):.4f} to {seed_value('replacement_sab', 1, r2):.4f}。"
+        f"Although all-gene MSE changes from {seed_value('gears', 1, 'mse'):.5f} to {seed_value('replacement_sab', 1, 'mse'):.5f}，"
+        "the primary DE metrics worsen.", "",
+        "### 2.2 Joint residual training with summation retained (unfrozen)", "",
+        "Retain original summation and add a sum-pooled single-layer SAB residual. The MLP control independently transforms each gene then sums, without attention."
+        "Train the GEARS backbone and added modules jointly from random initialization. All three groups use 15 epochs and the original GEARS single-cell loss."
+        "Use matched-protocol GEARS to assess the added architecture. Table 2 and Figure 1A,C show the results."]
+    evaluation_table(2, "Joint training", [("joint_gears", "GEARS (matched protocol)"),
+                                   ("joint_sab", "Joint SAB residual"), ("joint_mlp", "Joint MLP residual")])
     sab_pairs = ratios[(ratios.model == "joint_sab") & (ratios.metric == primary)]
     mlp_pairs = ratios[(ratios.model == "joint_mlp") & (ratios.metric == primary)]
     lines += ["",
-        f"按各划分相对 GEARS（同流程对照）的变化率再平均，SAB 和 MLP 的 DE MSE 分别升高 "
-        f"**{abs(improvement('joint_sab')):.1f}%** 和 **{abs(improvement('joint_mlp')):.1f}%**，"
-        f"仅 {int(sab_pairs.improvement_pct.gt(0).sum())}/5 和 {int(mlp_pairs.improvement_pct.gt(0).sum())}/5 个划分改善。"
-        "SAB 仅在 combo_seen2 类别上略有改善；MLP 的 Pearson 相关系数提高，但 DE MSE 和 $R^2$ 变差。"
-        "在 Additive 可用子集上，两者的 DE MSE 均低于 No-change，但高于 GEARS（同流程对照）和 Additive。"
-        "联合训练没有带来稳定的 DE 误差改善。", "",
-        "### 2.3 冻结 GEARS 的残差适配", "",
-        "沿用求和加 SAB 或 MLP 残差结构，固定已有 GEARS，仅训练新增模块。"
-        "与联合训练不同，此处拟合条件平均表达，并使用全基因 MSE、DE MSE 和残差惩罚组成的损失。"
-        "表3和图1B、D展示与基线的比较。"]
-    evaluation_table(3, "冻结适配", [("gears", "Original GEARS"),
-                                   ("frozen_sab", "冻结 SAB 残差"), ("frozen_mlp", "冻结 MLP 残差")])
+        f"Averaging per-split relative changes against matched-protocol GEARS, SAB and MLP DE MSE increase respectively by "
+        f"**{abs(improvement('joint_sab')):.1f}%** and **{abs(improvement('joint_mlp')):.1f}%**，"
+        f"only {int(sab_pairs.improvement_pct.gt(0).sum())}/5 and {int(mlp_pairs.improvement_pct.gt(0).sum())}/5 splits improve。"
+        "SAB improves slightly only in combo_seen2. MLP improves Pearson correlation but worsens DE MSE and $R^2$."
+        "On the Additive-eligible subset, both have lower DE MSE than No-change but higher DE MSE than matched-protocol GEARS and Additive."
+        "Joint training does not consistently improve DE prediction error.", "",
+        "### 2.3 Residual adaptation with frozen GEARS", "",
+        "Retain summation plus SAB or MLP residuals, freeze existing GEARS, and train only added modules."
+        "Unlike joint training, this fits condition-mean expression with all-gene MSE, DE MSE, and a residual penalty."
+        "Table 3 and Figure 1B,D show baseline comparisons."]
+    evaluation_table(3, "Frozen adaptation", [("gears", "Original GEARS"),
+                                   ("frozen_sab", "Frozen SAB residual"), ("frozen_mlp", "Frozen MLP residual")])
     lines += ["",
-        f"按各划分相对 Original GEARS 的改善率再平均，SAB 和 MLP 的 DE MSE 分别降低 "
-        f"**{improvement('frozen_sab'):.1f}%** 和 **{improvement('frozen_mlp'):.1f}%**。"
-        "在 Additive 可用子集上，两者的 DE MSE 低于 Original GEARS 和 No-change，但仍高于 Additive。"
-        "MLP 的 DE MSE 略好，SAB 没有表现出一致优势。两者的 $R^2$ 略升，Pearson 相关系数未提高，"
-        "全基因 MSE 反而增大，因此不能称为整体性能全面提升。由于拟合目标与损失也有变化，收益不能全部归因于新增结构。", "",
-        "![图1：残差方法与基线的归一化 Top20 DE MSE 比较](GEARS/report_results/preliminary_results_combined.png)", "",
-        "**图1使用图片：GEARS/report_results/preliminary_results_combined.png。** "
-        "**A、C：残差联合训练；B、D：冻结残差适配。** "
-        "A–B使用完整的三类双扰动测试条件，横轴0/1/2 unseen分别对应 combo_seen2/1/0；单基因条件不混入。"
-        "C–D只使用 Additive 可用子集，该子集仅是 combo_seen2 的一部分。"
-        "各面板均使用 seed1–5，点为均值，误差线为样本标准差。"
-        "蓝色虚线为 No-change = 1。图中 GEARS 指 GEARS（同流程对照），Original GEARS 指原复现结果。"
-        "完整测试集表格包含单基因条件，因此其数值与图1A–B的双扰动分组不同。"
-        "Pearson 相关系数及 $R^2$ 见表1–3；首次替代实验的这两项指标见2.1节。", "",
-        "目前没有一致证据表明 attention 优于简单 MLP；上述实验尚未接入 DepMap 或 GenePT，外部表示能否改善结果仍待验证。", "",
-        "计算依据：[逐条件指标](GEARS/report_results/recomputed_per_condition.csv)、"
-        "[各划分原始指标](GEARS/report_results/metrics_by_seed.csv)、"
-        "[各划分归一化指标](GEARS/report_results/normalized_mse_by_seed.csv)、"
-        "[归一化均值与标准差](GEARS/report_results/normalized_mse_summary.csv)。"
-        "原始结果路径见[输入记录](GEARS/report_results/report_inputs.json)；"
-        "计算与绘图脚本为[build_results.py](GEARS/report_results/build_results.py)。", ""]
+        f"Averaging per-split relative improvements against Original GEARS, SAB and MLP DE MSE decrease respectively by "
+        f"**{improvement('frozen_sab'):.1f}%** and **{improvement('frozen_mlp'):.1f}%**。"
+        "On the Additive-eligible subset, both have lower DE MSE than Original GEARS and No-change, but higher DE MSE than Additive."
+        "MLP has slightly better DE MSE; SAB shows no consistent advantage. Both slightly improve $R^2$ without improving Pearson correlation,"
+        "while all-gene MSE increases, so performance does not improve across all metrics. Since targets and losses also change, gains cannot be attributed solely to the added architecture.", "",
+        "![Figure1：Normalized Top20 DE MSE for residual methods and baselines](GEARS/report_results/preliminary_results_combined.png)", "",
+        "**Figure 1 image: GEARS/report_results/preliminary_results_combined.png。** "
+        "**A、C：Joint residual training；B、D：Frozen residual adaptation。** "
+        "A–B use complete test-double groups. The x-axis labels 0/1/2 unseen correspond to combo_seen2/1/0, excluding singles."
+        "C–D use only the Additive-eligible subset, which is part of combo_seen2."
+        "All panels use seeds 1–5. Points show means and error bars show sample SD."
+        "The blue dashed line marks No-change = 1. GEARS denotes the matched-protocol control; Original GEARS denotes the original reproduction."
+        "Full-test tables include single-gene conditions, so their values differ from the double-only groups in Figure 1A–B."
+        "Tables 1–3 report Pearson correlation and $R^2$. Section 2.1 reports these metrics for the initial replacement experiment.", "",
+        "There is no consistent evidence that attention outperforms a simple MLP. These experiments do not yet use DepMap or GenePT; potential gains from external representations remain untested here.", "",
+        "Calculated from: [Per-condition metrics](GEARS/report_results/recomputed_per_condition.csv)、"
+        "[Raw metrics by split](GEARS/report_results/metrics_by_seed.csv)、"
+        "[Normalized metrics by split](GEARS/report_results/normalized_mse_by_seed.csv)、"
+        "[Normalized means and SDs](GEARS/report_results/normalized_mse_summary.csv)。"
+        "Original result paths are recorded in[Input records](GEARS/report_results/report_inputs.json)；"
+        "Calculation and plotting script: [build_results.py](GEARS/report_results/build_results.py)。", ""]
     # Retain the complete-category raw-MSE export; Additive remains missing.
     category_summary = pd.read_csv(HERE / "category_metrics_summary.csv").set_index(["model", "category"])
     display_rows = []

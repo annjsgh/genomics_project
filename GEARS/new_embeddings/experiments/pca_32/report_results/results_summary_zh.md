@@ -1,13 +1,13 @@
-# GenePT / DepMap 融合残差实验
+# GenePT / DepMap fusion residual experiments
 
-三种融合 × 四种方法 × 五个划分；基础预测为已有 Additive + GEARS。
-Additive + GEARS、Mean Residual 及四种 GEARS-only 残差方法均复用旧结果，未重新训练。
-表格为各划分条件均值的平均值 ± 样本标准差；Pearson / R² 基于相对训练 Control 均值的变化。
-PCA 维度固定为每路 32，不按本次测试结果调参。
+Three fusions × four methods × five splits, using existing Additive + GEARS as the base.
+Reuse Additive + GEARS, Mean Residual, and four GEARS-only residual methods without retraining.
+Tables show mean ± sample SD across split-level condition averages. Pearson / R² use changes from training Control means.
+PCA dimensions are fixed per view at 32，No tuning uses these test results.
 
-## 全部测试双扰动
+## All test doubles
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | Additive + GEARS | 0.19072 ± 0.06456 | 0.00391 ± 0.00071 | 0.85441 ± 0.01666 | 0.59337 ± 0.09378 |
 | Mean Residual | 0.18743 ± 0.06585 | 0.00383 ± 0.00068 | 0.85650 ± 0.01656 | 0.60179 ± 0.09544 |
@@ -28,9 +28,9 @@ PCA 维度固定为每路 32，不按本次测试结果调参。
 | GEARS + DepMap / RBF Kernel Ridge | 0.19063 ± 0.07990 | 0.00375 ± 0.00058 | 0.85449 ± 0.02434 | 0.60853 ± 0.10862 |
 | GEARS + DepMap / Ridge | 0.18865 ± 0.07479 | 0.00372 ± 0.00047 | 0.85622 ± 0.02112 | 0.60699 ± 0.09807 |
 
-## Additive 可用子集
+## Additive-eligible subset
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | Additive + GEARS | 0.05060 ± 0.01091 | 0.00173 ± 0.00053 | 0.97729 ± 0.00663 | 0.89679 ± 0.01393 |
 | Mean Residual | 0.04706 ± 0.00858 | 0.00172 ± 0.00046 | 0.97813 ± 0.00615 | 0.90360 ± 0.01833 |
@@ -51,6 +51,6 @@ PCA 维度固定为每路 32，不按本次测试结果调参。
 | GEARS + DepMap / RBF Kernel Ridge | 0.03104 ± 0.01007 | 0.00135 ± 0.00052 | 0.98357 ± 0.00296 | 0.94066 ± 0.00524 |
 | GEARS + DepMap / Ridge | 0.03207 ± 0.01275 | 0.00136 ± 0.00048 | 0.98213 ± 0.00309 | 0.93926 ± 0.00815 |
 
-全部 Seen 分组、全基因 Pearson/R²、逐划分和逐条件数据见同目录 CSV。
-缺失外部 embedding 的基因保留零向量及可用性标记，不缩小评价范围。
-缺失训练单基因观测的组合中，预测残差也可能修正基础单基因预测误差。
+CSV files in this directory contain all Seen groups, all-gene Pearson/R², and per-split/condition data.
+Genes missing external embeddings retain zero vectors and availability flags without reducing evaluation coverage.
+For pairs missing training singles, predicted residuals may also correct base single-gene prediction errors.

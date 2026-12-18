@@ -1,35 +1,26 @@
-# 两组残差适配实验
+# Frozen residual adaptation
 
-- `residual_sum/`：原求和 + 单层 SAB（Set Transformer）零初始化残差。
-- `sum_mlp/`：原求和 + 逐 token MLP、求和池化的零初始化残差，无 attention。
-- `backbone.py`、`common.py`：两组共用的冻结 GEARS、数据加载、训练与评价，独立于 `test_trans`。
+- `residual_sum/`: original summation plus a zero-initialized single-layer SAB residual.
+- `sum_mlp/`: original summation plus a zero-initialized, sum-pooled per-token MLP residual without attention.
+- `backbone.py` and `common.py`: shared frozen GEARS, data loading, training, and evaluation, independent of `test_trans`.
 
-在项目根目录连续运行 seed1–5，两种方法依次执行：
-
-```powershell
-.\genomic_proenv\Scripts\python.exe GEARS/trans/run_all.py
-```
-
-单独运行某组某个划分：
+Run both methods sequentially for seeds 1–5 from the project root:
 
 ```powershell
-.\genomic_proenv\Scripts\python.exe GEARS/trans/residual_sum/train.py --seed 1
-.\genomic_proenv\Scripts\python.exe GEARS/trans/sum_mlp/train.py --seed 1
+.\genomic_proenv\Scripts\python.exe GEARS/interim_try/trans_frozen/run_all.py
+.\genomic_proenv\Scripts\python.exe GEARS/interim_try/trans_frozen/residual_sum/train.py --seed 1
+.\genomic_proenv\Scripts\python.exe GEARS/interim_try/trans_frozen/sum_mlp/train.py --seed 1
 ```
 
-每组读取对应 `results/norman/gears_seed{seed}` checkpoint 和现有 simulation 划分，不复用 seed1 权重训练其他划分。GEARS 参数及 BatchNorm 冻结；适配器初始化 seed0。训练条件等权均值目标为：全基因 MSE + 训练 DE MSE + 残差 L2。AdamW lr=0.001、weight_decay=0.01、cosine schedule 最多80 epochs，至少15轮后 patience=15；epoch0 也参与验证 DE MSE 最优选择。与原 GEARS 从头训练的单细胞目标不同。
+Each split reads its corresponding `results/norman/gears_seed{seed}` checkpoint and simulation split; seed1 weights are not reused for other splits. Freeze GEARS and BatchNorm; initialize adapters with seed0. Fit equally weighted training condition means using all-gene MSE + training DE MSE + residual L2. Use AdamW lr=0.001, weight_decay=0.01, cosine scheduling, at most 80 epochs, and patience=15 after at least 15 epochs. Select by validation DE MSE, including epoch0. This differs from original GEARS single-cell training.
 
-测试采用原 GEARS 保存的控制细胞配对；按原 batch 首位/后续位置比例重建适配器差值，保留此前验证过的比较方式。原数据、GEARS 源码、历史结果均不修改。
+Preserve saved GEARS Control-cell pairings and reconstruct adapter differences using original batch-position proportions. Original data and historical results remain unchanged.
 
-每组 `seed1/` 至 `seed5/` 保存 checkpoint、训练历史、日志、逐条件/分组指标及条件预测均值。全部跑完自动生成：
+Each method's `seed1/` to `seed5/` folders contain checkpoints, training histories, logs, condition/group metrics, and mean predictions. Completed runs generate `comparison_each_seed.csv` and `comparison_summary.csv`, with equal split weights and sample SD.
 
-- `comparison_each_seed.csv`：GEARS 和两组方法的各 seed 整体/分组指标。
-- `comparison_summary.csv`：五个划分的等权均值和样本标准差。
+Metrics include all-gene MSE/Pearson, Top20 DE MSE/Pearson, expression-change Pearson, and Top20 non-dropout DE MSE/change Pearson. Conditions are equally weighted. Positive primary-metric improvement means lower MSE than the corresponding GEARS seed.
 
-比较指标：全基因 MSE/Pearson、Top20 DE MSE/Pearson、表达变化 Pearson、Top20 non-dropout DE MSE/表达变化 Pearson；按扰动条件等权。主指标改善率正值表示相对对应 seed 的 GEARS MSE 降低。
-
-
-
+```text
  seed        model category  n_conditions      mse  pearson   mse_de  pearson_de  pearson_delta  mse_top20_de_non_dropout  pearson_delta_top20_de_non_dropout  non_dropout_mse_improvement_pct
     1        gears      all           107 0.004589 0.987203 0.175361    0.875097       0.583308                  0.213639    0.757294                         0.000000
     1 residual_sum      all           107 0.005019 0.986129 0.154014    0.879924       0.590739                  0.189243    0.750655                        11.419068
@@ -46,3 +37,4 @@
     5        gears      all           117 0.005156 0.985114 0.296430    0.861120       0.526831                  0.342636    0.708126                         0.000000
     5 residual_sum      all           117 0.006207 0.982573 0.249992    0.867942       0.540738                  0.290177    0.706981                        15.310469
     5      sum_mlp      all           117 0.006330 0.982289 0.256029    0.869104       0.535884                  0.293420    0.706246                        14.363821
+```

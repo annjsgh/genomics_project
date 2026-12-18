@@ -1,12 +1,12 @@
 # interaction_only
 
-同样保留原路径，但 SAB 残差只用于双基因扰动，单基因预测严格不变。
+Retain the original path but apply SAB residuals only to double perturbations; single-gene predictions remain unchanged.
 
-- 划分 seed1；适配器初始化 seed0；冻结原 GEARS seed1 checkpoint。
-- 训练条件均值拟合；全基因 MSE + 训练 DE MSE + 1.0 × 残差 L2。与原 GEARS 单细胞四次误差训练不同，不能单独归因于结构。
-- 可训练参数 29,376；最多 80 epochs，patience=15；实际 61 epochs。
-- 初始预测通过与原 GEARS 数值一致性检查；epoch0 也参与选择。
-- 验证 DE MSE：0.22336473 → 0.19803093（改善 11.34%），最佳 epoch 46。
-- 耗时 16.5 秒。
-- 未使用测试集选择方法、epoch、权重或超参数。
-- 测试 DE MSE：0.16105188；Top20 non-dropout DE MSE：0.19540842。
+- split seed1；adapter initialization seed0；frozen original GEARS seed1 checkpoint。
+- Fit training condition means；All-gene MSE + training DE MSE + 1.0 × residual L2。This differs from original GEARS single-cell quartic-error training, so effects cannot be attributed to architecture alone.
+- Trainable parameters 29,376；at most 80 epochs，patience=15；actual 61 epochs。
+- Initial predictions match original GEARS numerically; epoch0 is also a selection candidate.
+- Validation DE MSE：0.22336473 → 0.19803093（improvement 11.34%），best epoch 46。
+- Elapsed 16.5 seconds。
+- No test data select methods, epochs, weights, or hyperparameters.
+- Test DE MSE：0.16105188；Top20 non-dropout DE MSE：0.19540842。

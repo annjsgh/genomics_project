@@ -1,10 +1,10 @@
-"""GEARS Figure 2 本地实验脚本（仅支持 Norman 数据集）。
+"""GEARS Figure 2 local experiment script (Norman only).
 
-基于作者 GEARS_misc/paper/fig2_train.py 的训练设置扩展：
-- 支持 GEARS / No-Perturb 两种模式；
-- 不使用 W&B，模型权重及测试指标保存在本地；
-- 相同 seed 对应相同的 simulation 数据划分；
-- 额外保存按扰动条件和按 subgroup 汇总的结果，便于后续绘图。
+Extends the authors' training settings in GEARS_misc/paper/fig2_train.py:
+- Supports GEARS and No-Perturb modes.
+- Saves weights and test metrics locally without W&B.
+- Uses the same simulation split for a given seed.
+- Also saves condition-level and subgroup summaries for plotting.
 """
 
 import argparse
@@ -22,7 +22,7 @@ from gears.inference import (
 )
 
 # --------------------------------------------------
-# 1. 固定数据集和路径
+# 1. Set dataset and paths
 # --------------------------------------------------
 DATASET = 'norman'
 DATA_PATH = Path('D:/columbia/Genomics/project_g/GEARS/demo/data')
@@ -30,7 +30,7 @@ BASE_DIR = Path(__file__).resolve().parent
 OUTPUT_PATH = BASE_DIR / 'results'
 
 # --------------------------------------------------
-# 2. 解析实验参数（seed / GPU / 模型类型 / batch size）
+# 2. Parse experiment arguments (seed / GPU / model / batch size)
 # --------------------------------------------------
 # python train.py --model gears --seed 1 --go_num_workers 4
 
@@ -47,23 +47,23 @@ def main():
     if args.go_num_workers < 1:
         parser.error('--go_num_workers must be positive')
 
-    # 防止数据目录写错后静默使用其他位置。
+    # Reject incorrect data paths rather than silently using another location.
     if not DATA_PATH.is_dir():
-        raise FileNotFoundError(f'Norman 数据目录不存在：{DATA_PATH}')
+        raise FileNotFoundError(f'Norman data directory does not exist: {DATA_PATH}')
 
-    # 不同 seed / 不同模型分开保存，避免覆盖已有结果。
+    # Save each seed/model separately to avoid overwriting results.
     run_dir = OUTPUT_PATH / DATASET / f'{args.model}_seed{args.seed}'
     run_dir.mkdir(parents=True, exist_ok=True)
 
-    # GEARS 使用论文 Figure 2 中的 15 epochs；No-Perturb 无需训练。
+    # GEARS uses 15 epochs as in paper Figure 2; No-Perturb requires no training.
     epochs = 0 if args.model == 'no_perturb' else 15
     no_perturb = args.model == 'no_perturb'
     device = f'cuda:{args.device}'
 
     # --------------------------------------------------
-    # 3. 加载 Norman 数据并生成指定随机划分
+    # 3. Load Norman and generate the requested split
     # --------------------------------------------------
-    # 与作者 Figure 2 脚本保持一致：Norman 的 default_pert_graph=False。
+    # Match the authors' Figure 2 script: default_pert_graph=False for Norman.
     pert_data = PertData(str(DATA_PATH), default_pert_graph=False)
     pert_data.load(data_name=DATASET)
     pert_data.prepare_split(split='simulation', seed=args.seed)
@@ -71,9 +71,9 @@ def main():
                              test_batch_size=args.test_batch_size)
 
     # --------------------------------------------------
-    # 4. 初始化并运行模型
+    # 4. Initialize and run the model
     # --------------------------------------------------
-    # weight_bias_track=False：关闭 W&B，完全在本地运行。
+    # weight_bias_track=False：Disable W&B and run locally.
     gears_model = GEARS(
         pert_data,
         device=device,
@@ -84,18 +84,18 @@ def main():
     gears_model.train(epochs=epochs)
 
     # --------------------------------------------------
-    # 5. 保存 GEARS 训练权重
+    # 5. Save trained GEARS weights
     # --------------------------------------------------
-    # No-Perturb 没有学习到的扰动预测参数，因此不保存 checkpoint。
+    # No-Perturb has no learned perturbation parameters, so no checkpoint is saved.
     if not no_perturb:
         checkpoint_dir = run_dir / 'checkpoint'
         gears_model.save_model(str(checkpoint_dir))
 
     # --------------------------------------------------
-    # 6. 在测试集上重新调用官方评价函数，并保存指标
+    # 6. Run official test evaluation and save metrics
     # --------------------------------------------------
-    # train() 会打印测试指标；这里再执行一次评估，将结果保存到本地文件。
-    # 注意使用验证集选出的 best_model，而不是最后一个 epoch 的模型。
+    # train() prints test metrics; evaluate again here to save them locally.
+    # Use the validation-selected best_model rather than the final-epoch model.
     test_res = evaluate(
         gears_model.dataloader['test_loader'],
         gears_model.best_model,
@@ -106,7 +106,7 @@ def main():
     deep = deeper_analysis(gears_model.adata, test_res)
     non_dropout = non_dropout_analysis(gears_model.adata, test_res)
 
-    # 将每个测试扰动条件映射到其泛化类别（combo_seen0/1/2 等）。
+    # Map each test condition to its generalization group (combo_seen0/1/2, etc.).
     subgroups = gears_model.subgroup['test_subgroup']
     category_of = {
         pert: category
@@ -128,22 +128,22 @@ def main():
         record.update(non_dropout.get(pert, {}))
         records.append(record)
 
-    # 每一行对应一个测试扰动条件，并保留它的全部官方评价指标。
+    # Each row contains one test condition and all its official evaluation metrics.
     per_condition_df = pd.DataFrame.from_records(records)
     per_condition_df.to_csv(run_dir / 'per_condition_metrics.csv', index=False)
 
     # --------------------------------------------------
-    # 7. 按 subgroup 汇总测试指标
+    # 7. Aggregate test metrics by subgroup
     # --------------------------------------------------
-    # 按扰动条件等权平均，与官方 train() 中 subgroup 汇总方式一致；
-    # 不是将全部单细胞直接混合后计算一次整体 MSE。
+    # Weight perturbation conditions equally, matching official train() subgroup aggregation.
+    # Do not pool all single cells into one overall MSE calculation.
     metric_names = [
         'mse', 'pearson', 'mse_de', 'pearson_de',
         'pearson_delta',
         'frac_opposite_direction_top20_non_dropout',
         'frac_sigma_below_1_non_dropout',
         'mse_top20_de_non_dropout',
-        # 额外保存 Top 20 DE 的表达变化 Pearson，供后续研究使用（非 Figure 2f 主指标）：
+        # Also save Top20 DE expression-change Pearson for later analysis (not the Figure 2f primary metric):
         'pearson_delta_top20_de_non_dropout',
     ]
     summary_rows = []
@@ -163,15 +163,15 @@ def main():
                 row[metric] = float(np.mean(subset[metric].to_numpy(dtype=float)))
         summary_rows.append(row)
 
-    # 重点关注 mse_top20_de_non_dropout：Figure 2f 采用的 MSE 指标。
+    # Focus on mse_top20_de_non_dropout, the MSE metric used in Figure 2f.
     summary_df = pd.DataFrame(summary_rows)
     summary_df.to_csv(run_dir / 'subgroup_metrics.csv', index=False)
 
     # --------------------------------------------------
-    # 8. 保存每个扰动条件的平均预测和真实表达向量
+    # 8. Save mean predicted and observed expression per perturbation condition
     # --------------------------------------------------
-    # 后续可用来绘制表达变化图、计算额外指标，减少重复推理。
-    # 注意这里只保存各条件的均值，并非所有单细胞级别的预测。
+    # Reuse these means for expression plots and additional metrics without repeated inference.
+    # Save condition means only, not all single-cell predictions.
     conditions = np.unique(test_res['pert_cat'])
     pred_mean = np.stack([
         test_res['pred'][test_res['pert_cat'] == p].mean(axis=0)
@@ -190,7 +190,7 @@ def main():
     )
 
     # --------------------------------------------------
-    # 9. 记录实验参数，方便核对不同 seed 的可比性
+    # 9. Record settings to check comparability across seeds
     # --------------------------------------------------
     with open(run_dir / 'run_info.json', 'w', encoding='utf-8') as f:
         json.dump({
@@ -208,8 +208,8 @@ def main():
             'overall_test_metrics': {k: float(v) for k, v in overall.items()},
         }, f, indent=2)
 
-    print('\n本地结果已保存至:', run_dir)
-    print('\n各测试类别的 Top 20 DE MSE:')
+    print('\nLocal results saved to:', run_dir)
+    print('\nTop20 DE MSE by test group:')
     print(summary_df[['category', 'n_conditions',
                       'mse_top20_de_non_dropout']].to_string(index=False))
 

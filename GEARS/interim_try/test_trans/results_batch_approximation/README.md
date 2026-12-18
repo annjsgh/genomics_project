@@ -1,5 +1,5 @@
-# 首轮近似批处理记录（不纳入最终结论）
+# Archived batch approximation
 
-本轮按普通条件均值批处理训练并计算差值。复核发现原 GEARS 的 coexpression 图存在 batch 首位与后续位置的区别，所以这轮差值比较有近似误差。
+This initial run fitted ordinary condition-mean batches. Later checks identified different GEARS graph contexts for first and later batch positions, making these prediction differences approximate. Retain this directory as an exploration record, not final evidence.
 
-保留本目录作为尝试日志。正式结果已重新训练，并分别计算首位/后续位后按原测试 batch 的实际频率加权，见 `../results/`。最终报告及图片只使用修正后的结果。
+Corrected runs were retrained and evaluated with exact position-frequency weighting in `../results/`. Final reports and figures use only those corrected results.

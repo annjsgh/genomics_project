@@ -130,18 +130,18 @@ def evaluate_and_report(run):
 def write_summary(run, summary, catalog, selected):
     record = fusion.read_json(run / "search.json")
     config = record["config"]
-    text = ["# PCA 维度搜索结果", "",
-        f"GenePT 维度：{config['genept_dims']}；DepMap 维度：{config['depmap_dims']}。",
-        f"共 {record['n_trials']} 个组合/方法/划分试验，其中 {record['n_reused_fixed_32']} 个复用已有 32 维模型。",
-        "模型训练、早停及 Ridge/RBF 正则选择继续使用验证集全基因残差 MSE。",
-        "在每个划分内部，另分别按验证集全基因 MSE 和 Top20 DE MSE 选择 PCA 维度；两种预先定义的规则分别报告。",
-        "验证最优模型还允许选择 Additive + GEARS 或 Mean Residual；两条基线均未重新训练。",
-        "所有维度/模型选择锁定后才评估测试集，不按测试结果挑选维度或继续追加搜索。",
-        "DepMap 中 seed2 的可用训练基因数为 64，因此中心化 PCA 的有效上限为 63；未填充虚假的第 64 维。",
-        "表中均为五个划分的均值 ± 样本标准差，Pearson/R² 基于相对训练 Control 均值的变化。", ""]
-    for objective, title in [("all_gene", "按验证集全基因 MSE 选择维度"), ("top20_de", "按验证集 Top20 DE MSE 选择维度")]:
-        text += [f"## {title}：全部测试双扰动", "",
-                 "| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |",
+    text = ["# PCA dimension search results", "",
+        f"GenePT dimensions：{config['genept_dims']}；DepMap dimensions：{config['depmap_dims']}。",
+        f"Total {record['n_trials']} fusion/method/split trials, including {record['n_reused_fixed_32']} reused existing 32-dimensional models.",
+        "Training, early stopping, and Ridge/RBF regularization selection continue to use validation all-gene residual MSE.",
+        "Within each split, select PCA dimensions separately by validation all-gene MSE and Top20 DE MSE, reporting both prespecified rules.",
+        "Validation-best selection also allows Additive + GEARS and Mean Residual; neither baseline is retrained.",
+        "Evaluate tests only after locking all dimension/model choices. Do not use test results to select dimensions or extend the search.",
+        "DepMap has 64 available training genes in seed2, limiting centered PCA to 63 effective dimensions. No artificial 64th component is added.",
+        "Tables show mean ± sample SD across five splits. Pearson/R² use changes from training Control means.", ""]
+    for objective, title in [("all_gene", "Dimensions selected by validation all-gene MSE"), ("top20_de", "Dimensions selected by validation Top20 DE MSE")]:
+        text += [f"## {title}：All test doubles", "",
+                 "| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |",
                  "|---|---:|---:|---:|---:|"]
         models = catalog.loc[catalog.kind.eq("reused_reference") | catalog.objective.eq(objective), "model"]
         frame = summary.loc[summary.scope.eq("all_test_pairs")].set_index("model").loc[models]
@@ -150,8 +150,8 @@ def write_summary(run, summary, catalog, selected):
                       for m in [SCORES[1], SCORES[0], SCORES[4], SCORES[5]]]
             text.append("| " + " | ".join([row.label] + values) + " |")
         text.append("")
-    text += ["## 各划分选中的维度", "", "GenePT / DepMap；0 表示未使用该路，基线为 0/0。", "",
-             "| 验证选择规则 | 融合/方法 | seed1 | seed2 | seed3 | seed4 | seed5 |",
+    text += ["## Selected dimensions by split", "", "GenePT / DepMap；0 means the view is unused; baselines use 0/0。", "",
+             "| Validation selection rule | Fusion/method | seed1 | seed2 | seed3 | seed4 | seed5 |",
              "|---|---|---|---|---|---|---|"]
     for (objective, model), frame in selected.groupby(["objective", "model"], sort=False):
         name = catalog.set_index("model").loc[model, "label"]
@@ -159,10 +159,10 @@ def write_summary(run, summary, catalog, selected):
         values = [f"{int(dims.loc[s, 'genept_dim'])}/{int(dims.loc[s, 'depmap_dim'])}" if s in dims.index else "—"
                   for s in [1, 2, 3, 4, 5]]
         text.append("| " + " | ".join([objective, name] + values) + " |")
-    text += ["", "Additive 子集、三种 Seen 分组、固定 32 维对照及全部逐划分指标见 comparison_summary.csv / comparison_each_seed.csv。",
-             "validation_landscape.csv 是描述性的验证集搜索面，不用于跨划分共享最优维度。",
-             "实际拼接 token 还包含冻结 GEARS 的 64 维及每路 1 个可用性标记。",
-             "输入、预处理、训练配置和模型结构保持与已有融合实验一致；PCA 始终仅在对应划分训练基因上拟合。"]
+    text += ["", "See comparison_summary.csv / comparison_each_seed.csv for the Additive subset, three Seen groups, fixed32 controls, and all per-split metrics.",
+             "validation_landscape.csv describes the validation search surface and does not share optimal dimensions across splits.",
+             "Concatenated tokens also include frozen 64-dimensional GEARS embeddings and one availability flag per external view.",
+             "Inputs, preprocessing, training settings, and architectures match existing fusion experiments. PCA is always fitted only on training genes from the corresponding split."]
     (run / "report_results/results_summary_zh.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     shown = summary.loc[summary.scope.eq("all_test_pairs") & summary.objective.eq("top20_de"),
                         ["label", "mse_top20_de_non_dropout_mean", "mse_mean"]]

@@ -23,8 +23,8 @@ from gears.model import GEARS_Model
 from GEARS.interim_try.trans_frozen.backbone import build_model
 
 METHODS = {
-    "residual_sum": "原求和 + 单层 SAB 零初始化残差，冻结 GEARS。",
-    "sum_mlp": "原求和 + 逐 token MLP 求和残差，冻结 GEARS；不使用 attention。",
+    "residual_sum": "Original summation + zero-initialized single-layer SAB residual, with frozen GEARS.",
+    "sum_mlp": "Original summation + summed per-token MLP residual, with frozen GEARS and no attention.",
 }
 DATA = BASE / "demo/data"
 
@@ -240,19 +240,19 @@ def fit(method, adapter_class, config, state, data, train_idx, val_idx, baseline
     dump(run_dir / "run_info.json", info)
     (run_dir / "LOG.md").write_text(
         f"# {method}\n\n{METHODS[method]}\n\n"
-        f"- 划分 seed{data['seed']}；适配器初始化 seed0；冻结对应 seed 的 GEARS checkpoint。\n"
-        f"- 训练条件均值拟合；全基因 MSE + 训练 DE MSE + {args.penalty} × 残差 L2。"
-        "与原 GEARS 单细胞四次误差训练不同，不能单独归因于结构。\n"
-        f"- 可训练参数 {info['trainable_parameters']:,}；最多 {args.epochs} epochs，"
-        f"patience={args.patience}；实际 {epoch} epochs。\n"
-        f"- 初始预测通过与原 GEARS 数值一致性检查；epoch0 也参与选择。\n"
-        f"- 验证 DE MSE：{baseline_val:.8f} → {best_val:.8f}"
-        f"（改善 {improvement:.2f}%），最佳 epoch {best_epoch}。\n"
-        f"- 耗时 {info['elapsed_seconds']:.1f} 秒。\n"
-        "- 未使用测试集选择方法、epoch、权重或超参数。\n", encoding="utf-8")
+        f"- split seed{data['seed']}；adapter initialization seed0；frozen GEARS checkpoint from the corresponding seed。\n"
+        f"- Fit training condition means；All-gene MSE + training DE MSE + {args.penalty} × residual L2。"
+        "This differs from original GEARS single-cell quartic-error training, so effects cannot be attributed to architecture alone.\n"
+        f"- Trainable parameters {info['trainable_parameters']:,}；at most {args.epochs} epochs，"
+        f"patience={args.patience}；actual {epoch} epochs。\n"
+        f"- Initial predictions match original GEARS numerically; epoch0 is also a selection candidate.\n"
+        f"- Validation DE MSE：{baseline_val:.8f} → {best_val:.8f}"
+        f"（improvement {improvement:.2f}%），best epoch {best_epoch}。\n"
+        f"- Elapsed {info['elapsed_seconds']:.1f} seconds。\n"
+        "- No test data select methods, epochs, weights, or hyperparameters.\n", encoding="utf-8")
     with (run_dir / "LOG.md").open("a", encoding="utf-8") as f:
-        f.write("- batch 位置校正：训练以 dummy control 前缀统一后续位置；验证混合首位/后续位；"
-                "测试依据原条件顺序、细胞数及实际 GEARS batch_size 精确加权残差。\n")
+        f.write("- Batch-position correction: prefix training batches with dummy control to use later positions; mix first/later positions during validation;"
+                "Weight test residuals exactly by original condition order, cell counts, and actual GEARS batch_size.\n")
     return model.eval(), info, run_dir
 
 

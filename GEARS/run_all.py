@@ -3,15 +3,15 @@ import subprocess
 import sys
 from pathlib import Path
 
-# 当前脚本所在目录
+# Directory containing this script
 BASE_DIR = Path(__file__).resolve().parent
 TRAIN_SCRIPT = BASE_DIR / "train.py"
 
-# 要运行的随机划分
+# Split seeds to run
 # SEEDS = [1, 2, 3]
 SEEDS = [4, 5]
 
-# 要运行的模型
+# Models to run
 MODELS = ["gears", "no_perturb"]
 
 def main():
@@ -31,16 +31,16 @@ def main():
                 "--go_num_workers", "4",
             ]
 
-            # 每次启动一个独立的 Python 进程。
-            # 必须等本次实验结束后，才开始下一次。
-            # 当前实验报错时立即停止，避免继续产生无效结果。
+            # Launch each experiment in a separate Python process.
+            # Wait for completion before starting the next experiment.
+            # Stop immediately on failure to avoid producing invalid subsequent results.
             subprocess.run(
                 command,
                 cwd=BASE_DIR,
                 check=True
             )
 
-    print("\n所有实验已完成！")
+    print("\nAll experiments completed!")
 
 if __name__ == "__main__":
     main()

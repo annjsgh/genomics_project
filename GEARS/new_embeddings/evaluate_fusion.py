@@ -129,24 +129,24 @@ def report(experiment):
     models.to_csv(output / "method_catalog.csv", index=False)
     pd.DataFrame(counts).to_csv(output / "split_counts.csv", index=False)
     pd.DataFrame(selections).to_csv(output / "selection_summary.csv", index=False)
-    text = ["# GenePT / DepMap 融合残差实验", "",
-        "三种融合 × 四种方法 × 五个划分；基础预测为已有 Additive + GEARS。",
-        "Additive + GEARS、Mean Residual 及四种 GEARS-only 残差方法均复用旧结果，未重新训练。",
-        "表格为各划分条件均值的平均值 ± 样本标准差；Pearson / R² 基于相对训练 Control 均值的变化。",
-        f"PCA 维度固定为每路 {config['n_components']}，不按本次测试结果调参。", ""]
+    text = ["# GenePT / DepMap fusion residual experiments", "",
+        "Three fusions × four methods × five splits, using existing Additive + GEARS as the base.",
+        "Reuse Additive + GEARS, Mean Residual, and four GEARS-only residual methods without retraining.",
+        "Tables show mean ± sample SD across split-level condition averages. Pearson / R² use changes from training Control means.",
+        f"PCA dimensions are fixed per view at {config['n_components']}，No tuning uses these test results.", ""]
     ordered = models.model.tolist()
-    for scope, title in [("all_test_pairs", "全部测试双扰动"), ("additive_subset", "Additive 可用子集")]:
+    for scope, title in [("all_test_pairs", "All test doubles"), ("additive_subset", "Additive-eligible subset")]:
         frame = summary.loc[summary.scope.eq(scope)].set_index("model").loc[ordered]
-        text += [f"## {title}", "", "| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |",
+        text += [f"## {title}", "", "| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |",
                  "|---|---:|---:|---:|---:|"]
         for _, row in frame.iterrows():
             values = [f"{row[m + '_mean']:.5f} ± {row[m + '_std']:.5f}"
                       for m in [SCORES[1], SCORES[0], SCORES[4], SCORES[5]]]
             text.append("| " + " | ".join([row.label] + values) + " |")
         text.append("")
-    text += ["全部 Seen 分组、全基因 Pearson/R²、逐划分和逐条件数据见同目录 CSV。",
-             "缺失外部 embedding 的基因保留零向量及可用性标记，不缩小评价范围。",
-             "缺失训练单基因观测的组合中，预测残差也可能修正基础单基因预测误差。"]
+    text += ["CSV files in this directory contain all Seen groups, all-gene Pearson/R², and per-split/condition data.",
+             "Genes missing external embeddings retain zero vectors and availability flags without reducing evaluation coverage.",
+             "For pairs missing training singles, predicted residuals may also correct base single-gene prediction errors."]
     (output / "results_summary_zh.md").write_text("\n".join(text) + "\n", encoding="utf-8")
     print(summary.loc[summary.scope.eq("all_test_pairs"),
           ["label", "mse_top20_de_non_dropout_mean", "mse_mean"]].to_string(index=False), flush=True)

@@ -9,3 +9,4 @@ trials/
 checkpoint.pt
 checkpoint.pkl
 condition_means.npz
+/processed_data

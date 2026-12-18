@@ -170,9 +170,9 @@ def display_table(summary, scope):
     for model, row in selected.iterrows():
         if pd.isna(row.n_seeds_available):
             continue
-        output = {"方法": NAMES[model], "完整划分数": int(row.n_seeds)}
-        for m, label, precision in [("mse_top20_de_non_dropout", "Top20 DE MSE", 4), ("mse", "全基因 MSE", 5),
-            ("pearson_delta", "全基因 Δ Pearson", 4), ("r2_delta", "全基因 Δ R²", 4),
+        output = {"Method": NAMES[model], "Complete splits": int(row.n_seeds)}
+        for m, label, precision in [("mse_top20_de_non_dropout", "Top20 DE MSE", 4), ("mse", "All-gene MSE", 5),
+            ("pearson_delta", "All-gene Δ Pearson", 4), ("r2_delta", "All-gene Δ R²", 4),
             ("pearson_delta_top20_de_non_dropout", "DE Δ Pearson", 4),
             ("r2_delta_top20_de_non_dropout", "DE Δ R²", 4)]:
             value, sd = row[m + "_mean"], row[m + "_std"]
@@ -185,40 +185,40 @@ def write_report(summary, selections, counts, catalog_rows):
     values = summary.set_index(["scope", "model"])
     def de(scope, model):
         return values.loc[(scope, model), "mse_top20_de_non_dropout_mean"]
-    lines = ["# Additive + GEARS 上的非加性残差实验", "",
-        "全部新模型使用冻结 GEARS 的求和前 perturbation embeddings；不使用 GenePT/DepMap。训练标签为真实双扰动均值减去缓存的 Additive + GEARS 预测。", "",
-        "所有新模型、正则化候选和 epoch 0 均通过验证残差 MSE 选择；测试标签在全部拟合完成之后才读取。没有根据测试结果调整超参数或删除失败方法。", "",
-        "## 主要观察", "",
-        f"- 全部测试双扰动上，混合加性基线的 Top20 DE MSE 为 {de('all_test_pairs', 'additive_gears'):.4f}；"
-        f"RBF Kernel Ridge 为 {de('all_test_pairs', 'residual_kernel_ridge'):.4f}，Ridge 为 {de('all_test_pairs', 'residual_ridge'):.4f}。", "",
-        f"- 原 Additive 可用子集上，原 Additive 为 {de('additive_subset', 'additive'):.4f}；"
-        f"RBF Kernel Ridge 残差修正后为 {de('additive_subset', 'residual_kernel_ridge'):.4f}。", "",
-        f"- SAB/PMA 在全部测试双扰动上的 DE MSE 为 {de('all_test_pairs', 'residual_set_transformer'):.4f}，"
-        "未优于混合加性基线；不能据此声称 attention 优于简单模型。", "",
-        "- 各 Seen 类别的收益不同，尤其 0/2 Seen 每个划分只有 3–12 个测试组合。下表是描述性均值与标准差，不代表显著性检验。", "",
-        "## 评价口径", "",
-        "以下只比较双基因扰动，排除 unseen_single，不能直接与旧报告含单扰动的 full_test 均值比较。所有方法重新使用相同双扰动真值、训练 Control 参考和 DE 列表计算指标；旧文件未修改。", "",
-        "Top20 DE 为 top_non_dropout_de_20。Pearson 与 R² 都计算相对训练 Control 的变化，R² 不是 Pearson 的平方。每个条件计算一次，再对条件和划分依次等权平均；± 为划分间样本标准差。", "",
-        "2/2 Seen、1/2 Seen、0/2 Seen 使用原官方 combo_seen2/1/0 分组，不等同于最终训练单扰动可用数。原 Additive 仅覆盖其严格可用子集，覆盖不完整的总体/类别指标记为 -，不会用部分条件均值冒充整组结果。", "",
-        "历史替换、interaction-only、output-lowrank 仅有 seed1；表中注明完整划分数，不把它们解释成五划分结论。早期重复方法在 method_catalog.csv 中列为别名；归档的错误 batch 近似不纳入有效性能比较。", "",
-        "## 新模型的训练、验证、测试双扰动数", "", markdown(counts), "",
-        "## 所有有效方法：全部测试双扰动", "", markdown(display_table(summary, "all_test_pairs")), ""]
+    lines = ["# Non-additive residual experiments on Additive + GEARS", "",
+        "All new models use frozen pre-sum GEARS perturbation embeddings without GenePT/DepMap. Targets are observed double-perturbation means minus cached Additive + GEARS predictions.", "",
+        "All models, regularization candidates, and epoch 0 are selected by validation residual MSE. Test labels are accessed only after all fitting. Hyperparameters and included methods are not changed based on test results.", "",
+        "## Main observations", "",
+        f"- On all test doubles, hybrid additive baseline Top20 DE MSE is {de('all_test_pairs', 'additive_gears'):.4f}；"
+        f"RBF Kernel Ridge is {de('all_test_pairs', 'residual_kernel_ridge'):.4f}，Ridge is {de('all_test_pairs', 'residual_ridge'):.4f}。", "",
+        f"- On the original Additive-eligible subset, Additive scores {de('additive_subset', 'additive'):.4f}；"
+        f"RBF Kernel Ridge after residual correction scores {de('additive_subset', 'residual_kernel_ridge'):.4f}。", "",
+        f"- SAB/PMA DE MSE on all test doubles is {de('all_test_pairs', 'residual_set_transformer'):.4f}，"
+        "It does not outperform the hybrid additive baseline; this does not establish an advantage of attention over simpler models.", "",
+        "- Gains differ across Seen groups. In particular, 0/2 Seen has only 3–12 test pairs per split. The means and SDs below are descriptive, not significance tests.", "",
+        "## Evaluation protocol", "",
+        "These comparisons use double perturbations only, excluding unseen_single. They cannot be directly compared with older full_test averages that include singles. All methods use matched double-perturbation truth, training Control, and DE lists; older files are unchanged.", "",
+        "Top20 DE uses top_non_dropout_de_20. Pearson and R² measure changes from training Control; R² is not squared Pearson. Compute each condition separately, then average equally over conditions and splits. ± denotes sample SD across splits.", "",
+        "2/2 Seen, 1/2 Seen, and 0/2 Seen use official combo_seen2/1/0 groups, not counts of available training singles. Original Additive covers only its strict eligible subset. Incomplete overall/group scores are marked -, never replaced by partial-cohort means.", "",
+        "Historical replacement, interaction-only, and output-lowrank runs have seed1 only. Complete split counts are shown without implying five-split conclusions. Duplicate early methods are aliases in method_catalog.csv. Archived incorrect batch approximations are excluded from valid comparisons.", "",
+        "## Training, validation, and test double-pair counts for new models", "", markdown(counts), "",
+        "## All valid methods: all test doubles", "", markdown(display_table(summary, "all_test_pairs")), ""]
     for scope, title in [("combo_seen2", "2/2 Seen"), ("combo_seen1", "1/2 Seen"),
-                         ("combo_seen0", "0/2 Seen"), ("additive_subset", "原 Additive 可用子集")]:
+                         ("combo_seen0", "0/2 Seen"), ("additive_subset", "Original Additive-eligible subset")]:
         lines.extend([f"## {title}", "", markdown(display_table(summary, scope)), ""])
     zero = selections.groupby("method").zero_selected.sum().to_dict()
-    lines.extend(["## 验证选择与局限", "",
-        "零残差被选中的划分数：" + "；".join(f"{m}: {int(zero[m])}/5" for m in METHODS) + "。", "",
-        "每个划分只有 32–40 个训练组合。未在验证集胜出的修正允许回退到纯 Additive + GEARS；这些回退及所有尝试过的候选均保留在训练历史中。历史隐藏表示残差与本次表达残差的训练目标不同，表中的差异不应单独归因于 attention。", "",
-        "对缺少训练单扰动的组合，残差还包含 GEARS 单基因预测误差。因此本次目标严格说是相对 Additive + GEARS 的表达修正；只有观测单扰动齐全时才直接对应生物学非加性残差。", "",
-        "## 产物", "", "- comparison_each_seed.csv：各划分、类别、覆盖数和所有六项指标。",
-        "- comparison_summary.csv：划分均值、标准差和有效划分数。",
-        "- per_condition_metrics.csv：所有有效方法的逐双扰动评价。",
-        "- selection_summary.csv / split_counts.csv / method_catalog.csv：选择、样本量及来源记录。",
-        "- protocol_audit.json：冻结权重、缓存和测试隔离检查。", ""])
+    lines.extend(["## Validation selection and limitations", "",
+        "Splits selecting zero residual: " + "；".join(f"{m}: {int(zero[m])}/5" for m in METHODS) + "。", "",
+        "Each split has only 32–40 training pairs. Corrections that fail validation may fall back to Additive + GEARS. All fallbacks and candidates remain in training histories. Historical latent residuals and current expression residuals have different targets, so differences cannot be attributed solely to attention.", "",
+        "For pairs lacking training singles, residuals also contain GEARS single-gene prediction error. The target is therefore an expression correction relative to Additive + GEARS, directly corresponding to biological non-additivity only when both singles are observed.", "",
+        "## Outputs", "", "- comparison_each_seed.csv：Per-split/group coverage and all six metrics.",
+        "- comparison_summary.csv：Split means, SDs, and valid split counts.",
+        "- per_condition_metrics.csv：Per-double-perturbation evaluation for all valid methods.",
+        "- selection_summary.csv / split_counts.csv / method_catalog.csv：Selection, sample counts, and source records.",
+        "- protocol_audit.json：Frozen-weight, cache, and test-isolation checks.", ""])
     missing = catalog_rows.loc[catalog_rows.status.eq("missing")]
     if not missing.empty:
-        lines.extend(["## 缺失的历史输入", "", markdown(missing[["model", "seed", "path"]]), ""])
+        lines.extend(["## Missing historical inputs", "", markdown(missing[["model", "seed", "path"]]), ""])
     (HERE / "results_summary_zh.md").write_text("\n".join(lines), encoding="utf-8")
 
 

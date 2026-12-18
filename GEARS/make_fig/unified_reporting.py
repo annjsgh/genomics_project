@@ -522,11 +522,11 @@ def load_report(force=False):
 
 def write_markdown(report):
     """Render every displayed MSE from the same serialized canonical summary."""
-    lines = ["# 统一口径的实验汇总", "", "## 1. 统计口径与基线", "",
-             "下表的 MSE 全部指 **归一化 Top20 DE MSE（nMSE，越低越好）**，以五个数据划分的均值 ± 样本标准差表示。No-change 在每个非空评价范围内为 1。原始 Top20 MSE 仅保留在[统一统计表](GEARS/make_fig/unified_results/metrics_summary.csv)的明确命名字段中，不与 nMSE 混列。", "",
-             "仅使用官方测试集中的双基因条件。全部测试双基因数量依次为 71、80、74、74、77；2/2 Seen 为 19、16、19、18、18，来自官方子组文件。严格 Additive 可用测试子集为 15、15、9、12、13，不替代 2/2 Seen。", "",
-             "每个组合使用同一份 `top_non_dropout_de_20` 的 20 个基因计算原始 MSE。先在同一划分、同一范围内对组合等权平均，再除以该范围 No-change 的平均原始 MSE，最后对划分等权平均并计算标准差。不是逐组合比值的平均，也不是两个跨划分均值之比。", "",
-             "两个报告 Notebook 和本文件共用同一份已保存预测、公共真值和统一统计结果。PCA 的验证选择规则保持原样，所有下表最终评价均为测试 Top20 nMSE，没有重新训练或按测试结果重选配置。", ""]
+    lines = ["# Experiments under a unified evaluation protocol", "", "## 1. Evaluation protocol and baselines", "",
+             "All MSE values below are **normalized Top20 DE MSE (nMSE; lower is better)**, reported as mean ± sample SD across five splits. No-change equals 1 in every nonempty evaluation cohort. Raw Top20 MSE is retained only in explicitly named fields of the [unified statistics](GEARS/make_fig/unified_results/metrics_summary.csv).", "",
+             "Only official held-out double perturbations are evaluated. Test-double counts are 71, 80, 74, 74, 77. Official 2/2 Seen counts are 19, 16, 19, 18, 18. Strict Additive-eligible subset counts are 15, 15, 9, 12, 13; this subset does not replace 2/2 Seen.", "",
+             "Raw MSE uses the same 20 genes from `top_non_dropout_de_20` for each pair. Average equally over pairs within each split and scope, divide by the matched No-change mean raw MSE, then average equally across splits and compute sample SD. This is neither the mean of per-pair ratios nor a ratio of cross-split means.", "",
+             "Both report notebooks and this document share saved predictions, common ground truth, and unified statistics. Original validation-based PCA selection is preserved. All final scores below use test Top20 nMSE, without retraining or test-based configuration selection.", ""]
 
     def value(model, scope):
         r = report.row(model, scope)
@@ -535,7 +535,7 @@ def write_markdown(report):
         return f"{r[NMSE + '_mean']:.5f} ± {r[NMSE + '_std']:.5f}"
 
     def table(rows, additive=False):
-        lines.append("| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE |" + (" Additive 可用子集 nMSE |" if additive else ""))
+        lines.append("| Method | All test doubles nMSE | 2/2 Seen nMSE |" + (" Additive-eligible subset nMSE |" if additive else ""))
         lines.append("|---|---:|---:|" + ("---:|" if additive else ""))
         for label, model in rows:
             row = f"| {label.replace(chr(124), chr(92)+chr(124))} | {value(model, 'all_test_pairs')} | {value(model, 'combo_seen2')} |"
@@ -552,43 +552,43 @@ def write_markdown(report):
 
     table([(EXPERIMENTS[m].label, m) for m in
            ("gears", "no_change", "additive", "additive_gears", "allgears_additive")], additive=True)
-    lines += ["Additive 只在两个训练单扰动都实测的子集有完整覆盖。其缺失总体值保留为“—”，不以部分样例冒充完整测试范围。", "",
-              "## 2. GEARS-only 表达残差", "",
-              "冻结 GEARS，在 Additive + GEARS 基础上学习表达修正。", ""]
-    table([(HEAD_LABELS[h] + " 残差" if h != "mean_residual" else "Mean Residual", "residual_"+h)
+    lines += ["Observed Additive has complete coverage only where both single perturbations were measured in training. Missing overall scores remain “—”; partial coverage is not reported as a full-cohort result.", "",
+              "## 2. GEARS-only expression residuals", "",
+              "Freeze GEARS and learn expression corrections to Additive + GEARS predictions.", ""]
+    table([(HEAD_LABELS[h] + " residual" if h != "mean_residual" else "Mean Residual", "residual_"+h)
            for h in ("set_transformer", "mlp", "ridge", "bilinear", "kernel_ridge", "mean_residual")])
-    lines += [f"RBF 残差相对公共加性基线的整体 nMSE 降低约 **{improvement('residual_kernel_ridge', 'additive_gears'):.2f}%**。这里的百分比由归一化均值计算，不沿用原始 MSE 的改善率。", "",
-              "## 3. 固定 PCA 32 维外部表征", "",
-              "保留 GEARS 表征，比较 GenePT、DepMap 和双路特征，各路固定 32 维。", ""]
+    lines += [f"RBF residual learning reduces overall nMSE relative to the common additive baseline by approximately **{improvement('residual_kernel_ridge', 'additive_gears'):.2f}%**。Percentages use normalized means rather than improvements in raw MSE.", "",
+              "## 3. External representations with fixed PCA32", "",
+              "Retain GEARS representations and compare GenePT, DepMap, and both, using 32 dimensions per external view.", ""]
     table([(FUSION_LABELS[f]+" / "+HEAD_LABELS[h], f"{f}__{h}") for f in FUSIONS for h in HEADS])
-    lines += ["## 4. 验证选择 PCA 维度", "",
-              "两种列名指验证选维度的规则。最终评价统一为测试 Top20 nMSE，并非测试全基因 MSE。跨方法验证选择作为单独方法保留。", "",
-              "| 方法 | 验证 Top20 选择：全部测试双基因 | 验证 Top20 选择：2/2 Seen | 验证全基因选择：全部测试双基因 | 验证全基因选择：2/2 Seen |",
+    lines += ["## 4. Validation-selected PCA dimensions", "",
+              "The two column groups denote validation-based dimension selection rules. Final evaluation always uses test Top20 nMSE, not all-gene test MSE. Across-method validation selection is retained as a separate method.", "",
+              "| Method | Validation Top20 selection: all test doubles | Validation Top20 selection: 2/2 Seen | Validation all-gene selection: all test doubles | Validation all-gene selection: 2/2 Seen |",
               "|---|---:|---:|---:|---:|"]
     combinations = [(FUSION_LABELS[f]+" / "+HEAD_LABELS[h], f"{f}__{h}") for f in FUSIONS for h in HEADS]
-    combinations.append(("跨维度／融合／方法验证选择", "validation_best"))
+    combinations.append(("Validation selection across dimensions, fusions, and methods", "validation_best"))
     for label, suffix in combinations:
         lines.append("| "+label+" | "+" | ".join(value(f"{obj}__{suffix}", scope)
                      for obj in ("top20_de", "all_gene") for scope in ("all_test_pairs", "combo_seen2"))+" |")
-    lines += ["", f"验证 Top20 选择维度的双路 Ridge，相对 GEARS-only RBF 的整体 nMSE 均值低约 {improvement('top20_de__gears_genept_depmap__ridge', 'residual_kernel_ridge'):.3f}%。这是已列方法均值的描述，不等同于跨方法自动选择流程，也不作显著性结论。", "",
-              "## 5. 不使用 PCA", "",
-              "GenePT 使用 1536 维，DepMap 使用排除 K562 后的 1360 维，其他评价规则不变。", ""]
+    lines += ["", f"Dual-view Ridge with validation-Top20-selected dimensions has a lower overall mean nMSE than GEARS-only RBF by approximately {improvement('top20_de__gears_genept_depmap__ridge', 'residual_kernel_ridge'):.3f}%。This describes the listed method means, not an across-method automatic selection procedure or a significance claim.", "",
+              "## 5. No PCA", "",
+              "GenePT uses 1536 dimensions and DepMap uses 1360 dimensions after excluding K562. Evaluation rules are unchanged.", ""]
     table([(FUSION_LABELS[f]+" / "+HEAD_LABELS[h], f"no_pca__{f}__{h}") for f in FUSIONS for h in HEADS])
-    lines += ["## 6. Additive State 与迭代残差", "",
-              "比较一步状态模型、共享参数迭代与固定配置，保留原来的验证选择。", ""]
+    lines += ["## 6. Additive State and Iterative Residual", "",
+              "Compare a one-step state model, shared-parameter iteration, and fixed configurations while preserving original validation selection.", ""]
     table([(EXPERIMENTS["lcd__"+m].label, "lcd__"+m) for m in
            ("mlp_state", "iterative_residual", "mlp_state_allgene", "iterative_allgene", "mlp_state_fixed", "iterative_fixed")])
-    lines += ["State 与迭代的局部收益和整体结果分别解释。跨阶段训练、输入与选择范围不同，不以这张表单独作组件因果归因。", "",
-              "## 7. 冻结 State 后使用 Ridge / RBF", ""]
+    lines += ["Interpret subgroup gains and overall results separately. Training, inputs, and selection differ across stages, so this table alone cannot establish component-level causal effects.", "",
+              "## 7. Ridge / RBF with frozen State", ""]
     table([(EXPERIMENTS["frozen__"+m].label, "frozen__"+m) for m in
            ("ridge_pair", "ridge_state", "kernel_ridge_pair", "kernel_ridge_state")])
-    lines += [f"RBF + State 在严格 Additive 可用子集的 nMSE 为 {value('frozen__kernel_ridge_state', 'additive_subset')}，对应 Additive 为 {value('additive', 'additive_subset')}。这是子集结果，不与全部测试或整个 2/2 Seen 混用。", "",
+    lines += [f"RBF + State on the strict Additive-eligible subset has nMSE {value('frozen__kernel_ridge_state', 'additive_subset')}，with corresponding Additive nMSE {value('additive', 'additive_subset')}。These subset results should not be mixed with all-test or complete 2/2 Seen results.", "",
               "## 8. State + GenePT / DepMap", "",
-              "每路外部特征为 32 维，使用同结构的无外部输入对照。RBF 无外部输入配置复用第 7 节同一个已冻结模型，数值共用而非重复训练。", ""]
+              "Each external view has 32 dimensions and is compared with a matched model without external inputs. The RBF state-only configuration reuses the frozen model from Section 7, sharing its scores without retraining.", ""]
     table([(EXPERIMENTS[f"state_fusion__{h}__{f}"].label, f"state_fusion__{h}__{f}")
            for f in ("state_only", "genept_depmap", "genept", "depmap") for h in ("kernel_ridge", "mlp")])
-    lines += [f"双路外部特征相对同结构、无外部输入 State MLP 的整体 nMSE 降低约 **{improvement('state_fusion__mlp__genept_depmap', 'state_fusion__mlp__state_only'):.2f}%**。同一统计定义用于上面所有比较，2/2 Seen 的变化单独看对应列。", "",
-              "分类别 MSE 也仅从官方测试双基因中筛选。各类别在每个划分内使用自身同一组合集合的 No-change 分母，空类别保留缺失值，不填零。协同／抑制幅度恢复是另一个独立指标，不套用 MSE 归一化。", ""]
+    lines += [f"Dual external features reduce overall nMSE relative to the matched state-only MLP by approximately **{improvement('state_fusion__mlp__genept_depmap', 'state_fusion__mlp__state_only'):.2f}%**。All comparisons use the same statistical definition. See the separate column for changes in 2/2 Seen.", "",
+              "Class-specific MSE also uses official test doubles only. Each class uses the matched No-change denominator within each split. Empty classes remain missing rather than zero. Synergy/suppression amplitude recovery is a separate metric without MSE normalization.", ""]
     target = ROOT.parent / "all_experiment.md"
     content = "\n".join(lines)
     if not target.exists() or target.read_text(encoding="utf-8") != content:

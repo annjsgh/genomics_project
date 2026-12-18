@@ -23,9 +23,9 @@ from gears.utils import loss_fct
 from GEARS.interim_try.trans_frozen.joint.backbone import JointGEARS
 
 METHODS = {
-    "baseline": "原 GEARS，同流程从头训练。",
-    "residual_sum": "原求和 + 单层 SAB 残差；GEARS 与新增模块共同训练。",
-    "sum_mlp": "原求和 + 逐 token MLP 求和残差；GEARS 与新增模块共同训练。",
+    "baseline": "Original GEARS trained from scratch under the matched protocol.",
+    "residual_sum": "Original summation + single-layer SAB residual; train GEARS and the added module jointly.",
+    "sum_mlp": "Original summation + summed per-token MLP residual; train GEARS and the added module jointly.",
 }
 METRICS = ["mse", "pearson", "mse_de", "pearson_de", "pearson_delta",
            "mse_top20_de_non_dropout", "pearson_delta_top20_de_non_dropout",
@@ -214,11 +214,11 @@ def run(method, adapter_class, args):
     write_info(run_dir / "run_info.json", info)
     (run_dir / "LOG.md").write_text(
         f"# {method} / seed{args.seed}\n\n{METHODS[method]}\n\n"
-        "- 随机初始化 seed0；读取当前 seed 的 simulation 划分、缓存细胞/对照配对和图。\n"
-        "- 不加载预训练权重，不冻结任何参数；BatchNorm 正常训练。\n"
-        f"- 原 GEARS 单细胞损失；Adam lr=0.001、weight_decay=0.0005；每轮学习率减半；"
-        f"训练 {args.epochs} 轮，按验证 DE MSE 选最佳模型。\n"
-        f"- 最佳 epoch={best_epoch}，验证 DE MSE={best_val:.8f}。\n"
+        "- Initialize with seed0; read the current simulation split, cached cell/control pairings, and graphs.\n"
+        "- Do not load pretrained weights or freeze parameters; train BatchNorm normally.\n"
+        f"- Original GEARS single-cell loss; Adam lr=0.001, weight_decay=0.0005; halve the learning rate each epoch;"
+        f"training {args.epochs} epochs, selecting the best model by validation DE MSE.\n"
+        f"- best epoch={best_epoch}，Validation DE MSE={best_val:.8f}。\n"
         + "\n".join(f"- Test {m}: {v:.8f}" for m, v in overall.items()) + "\n",
         encoding="utf-8")
     print(pd.Series(overall).to_string(), flush=True)

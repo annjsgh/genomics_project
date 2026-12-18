@@ -140,10 +140,10 @@ def report(experiment):
     per_condition[["model", "seed", "condition", "category"] + METRICS].to_csv(
         output / "per_condition_metrics.csv", index=False)
     frame = summary.loc[summary.scope.eq("all_test_pairs")].set_index("model")
-    lines = ["# 不使用 PCA 的融合残差实验", "", "GenePT 保留 1536 维并做 L2 归一化；DepMap 排除 K562 后保留 1360 维，填补与标准化仅在训练基因上拟合。",
-        "冻结 GEARS，沿用原有基础预测、残差目标、五个划分、损失、模型和验证选择设置。两条基线直接复用。神经分支仍使用原有可训练64维输入投影。",
-        "PCA 搜索对照使用按验证集 Top20 DE MSE 选择的维度。表格统一评价测试双扰动；Pearson/R² 为 Top20 DE 基因相对训练 Control 均值的表达变化指标。",
-        "数值为五个划分的均值 +/- 样本标准差。模型选择不使用测试真值或测试指标。", "",
+    lines = ["# Fusion residual experiments without PCA", "", "GenePT retains 1536 dimensions with L2 normalization. DepMap retains 1360 dimensions after excluding K562, with imputation and standardization fitted on training genes only.",
+        "Freeze GEARS and retain the existing base predictions, residual targets, five splits, losses, models, and validation selection. Reuse both baselines. Neural branches keep the trainable 64-dimensional input projection.",
+        "PCA-search controls use validation-Top20-DE-selected dimensions. Tables evaluate test doubles consistently. Pearson/R² use Top20 DE changes from training Control means.",
+        "Values are mean +/- sample SD across five splits. Model selection uses neither test truth nor test metrics.", "",
         "| Features / Method | No PCA Top20 DE MSE | Fixed32 MSE | Searched PCA MSE | No PCA Pearson | No PCA R2 |",
         "|---|---:|---:|---:|---:|---:|"]
     def value(model, metric):

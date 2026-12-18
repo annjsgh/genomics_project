@@ -1,30 +1,30 @@
-# 迭代式潜在交互残差实验
+# Iterative latent-interaction residual experiments
 
-## 结果概览
+## Results overview
 
-两种新增结构的整体 Top20 DE MSE 均未优于加性基础预测，也未超过原有 MLP residual。 全部测试双扰动的 Top20 DE MSE：Additive + GEARS 为 0.190718，原有 MLP residual 为 0.188715，MLP + additive state 为 0.194745，Iterative residual 为 0.193265。
-全基因 MSE 分别为 0.003909、0.003683、0.003766、0.003751；新增结构虽低于加性基础预测，仍未超过原有 MLP。
+Neither new architecture improves overall Top20 DE MSE over the additive base or the existing MLP residual. Top20 DE MSE on all test doubles: Additive + GEARS 0.190718，existing MLP residual 0.188715，MLP + additive state 0.194745，Iterative residual 0.193265。
+All-gene MSE values are respectively 0.003909、0.003683、0.003766、0.003751；The new architectures improve on the additive base but not the existing MLP.
 
-改善主要出现在已见基因或单扰动观测齐全的组合：2/2 Seen 的基础预测、原 MLP、state MLP、迭代模型的 Top20 DE MSE 分别为 0.083813、0.072799、0.067199、0.069401。Additive 可用子集上对应为 0.050596、0.037872、0.031008、0.032544。
-未见基因组合的表现下降：1/2 Seen 中迭代模型为 0.207626，基础预测为 0.204004；0/2 Seen 中为 0.455390 对 0.395087。这些结果体现了已见与未见基因之间的效果差异，局部子集改善没有转化为整体提升。
+Gains mainly occur for seen genes or pairs with both singles observed. On 2/2 Seen, Top20 DE MSE for the base, existing MLP, state MLP, and iterative model are respectively 0.083813、0.072799、0.067199、0.069401。On the Additive-eligible subset, corresponding scores are 0.050596、0.037872、0.031008、0.032544。
+Performance declines for unseen genes: on 1/2 Seen, the iterative model scores 0.207626，the base scores 0.204004；on 0/2 Seen the scores are 0.455390 vs 0.395087。These results show different behavior for seen and unseen genes; subset gains do not translate into overall improvement.
 
-迭代模型的整体 Top20 DE MSE 略低于无迭代 state MLP（0.193265 对 0.194745）。预设固定配置中，迭代与无迭代对应 0.194115 和 0.202801。固定 eta 下由一次更新改为三次更新，也同时改变了有效更新时长，因此这组对照尚不足以单独确认迭代机制的增益。以上为已锁定方案的描述性测试比较，没有据此作统计显著性或因果证明。
+Overall Top20 DE MSE is slightly lower for the iterative model than the noniterative state MLP（0.193265 vs 0.194745）。Under prespecified fixed configurations, iterative and noniterative scores are 0.194115 and 0.202801。At fixed eta, changing one update to three also changes effective update duration. This control therefore does not isolate the benefit of iteration itself. These are descriptive test comparisons of locked configurations, not statistical significance or causal claims.
 
-## 实验与评价设置
+## Experiment and evaluation settings
 
-基础预测为已有 Additive + GEARS，GEARS 参数冻结，不使用 GenePT 或 DepMap。
-Additive + GEARS 与 Existing MLP residual 直接复用已有结果。
-主方法的候选 checkpoint 按验证集全基因残差 MSE 早停，再在各划分内部按验证 Top20 DE MSE 选择配置。
-`val all-gene` 行使用同一候选池按验证全基因 MSE 选配置；`fixed` 行是预先定义的配对消融。
-所有模型和超参数仅依赖本划分训练/验证数据，测试结果只用于最终评价。
-本模型是 LCD 启发的确定性迭代潜在交互网络；不包含扩散加噪、去噪训练或因果识别保证。
-表中数值是 5 个划分的均值 ± 样本标准差；每个划分内先对扰动条件等权平均。
-Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全基因版本全部保存在 CSV。
-归一化 Top20 MSE 为同一划分、同一双扰动范围的模型 MSE / No-change MSE，后者使用训练 Control 平均表达。
+The base is existing Additive + GEARS with frozen GEARS parameters and no GenePT or DepMap.
+Reuse existing Additive + GEARS and Existing MLP residual results.
+Candidate checkpoints use validation all-gene residual MSE for early stopping. Select main configurations within each split by validation Top20 DE MSE.
+The `val all-gene` rows select from the same pool by validation all-gene MSE; `fixed` rows are prespecified paired ablations.
+Models and hyperparameters use only the split's training/validation data. Test results are for final evaluation only.
+This is an LCD-inspired deterministic iterative latent-interaction network, without diffusion noise, denoising training, or causal-identification guarantees.
+Table values summarize 5 splits, reported as mean ± sample SD after equal averaging over conditions within each split.
+Pearson and R² use changes from training Control means. Both DE and all-gene versions are retained in CSV files.
+Normalized Top20 MSE is model MSE / No-change MSE for the same split and double-perturbation scope, with No-change using training Control mean expression.
 
 ## All test doubles
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | Additive + GEARS | 0.19072 ± 0.06456 | 0.00391 ± 0.00071 | 0.85441 ± 0.01666 | 0.59337 ± 0.09378 |
 | Existing MLP residual | 0.18871 ± 0.06781 | 0.00368 ± 0.00055 | 0.85702 ± 0.01740 | 0.60779 ± 0.08993 |
@@ -37,7 +37,7 @@ Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全�
 
 ## Additive-eligible test doubles
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | Additive + GEARS | 0.05060 ± 0.01091 | 0.00173 ± 0.00053 | 0.97729 ± 0.00663 | 0.89679 ± 0.01393 |
 | Existing MLP residual | 0.03787 ± 0.01325 | 0.00152 ± 0.00058 | 0.97915 ± 0.00647 | 0.92745 ± 0.01449 |
@@ -50,7 +50,7 @@ Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全�
 
 ## 2/2 Seen
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | Additive + GEARS | 0.08381 ± 0.02558 | 0.00234 ± 0.00071 | 0.94561 ± 0.03006 | 0.78447 ± 0.12319 |
 | Existing MLP residual | 0.07280 ± 0.02920 | 0.00209 ± 0.00081 | 0.94899 ± 0.03321 | 0.81941 ± 0.12209 |
@@ -63,7 +63,7 @@ Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全�
 
 ## 1/2 Seen
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | Additive + GEARS | 0.20400 ± 0.07806 | 0.00418 ± 0.00089 | 0.83325 ± 0.02891 | 0.56208 ± 0.12563 |
 | Existing MLP residual | 0.20336 ± 0.07852 | 0.00393 ± 0.00063 | 0.83621 ± 0.02861 | 0.57297 ± 0.12338 |
@@ -76,7 +76,7 @@ Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全�
 
 ## 0/2 Seen
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | Additive + GEARS | 0.39509 ± 0.22950 | 0.00662 ± 0.00335 | 0.78861 ± 0.12775 | 0.36019 ± 0.27858 |
 | Existing MLP residual | 0.41170 ± 0.25996 | 0.00658 ± 0.00352 | 0.77306 ± 0.11850 | 0.34328 ± 0.28496 |
@@ -87,11 +87,11 @@ Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全�
 | MLP + additive state (fixed) | 0.48238 ± 0.34265 | 0.00753 ± 0.00543 | 0.66503 ± 0.22830 | 0.25725 ± 0.27835 |
 | Iterative residual (fixed) | 0.45224 ± 0.30407 | 0.00706 ± 0.00440 | 0.71257 ± 0.17850 | 0.30242 ± 0.26732 |
 
-## 相对加性基础预测的 Top20 DE 变化
+## Top20 DE changes relative to the additive base
 
-下表描述已锁定模型的测试结果，不据此重新选超参数。改善比例为 1 − 方法均值 / 基础预测均值。
+The table describes test results for locked models without reselecting hyperparameters. Relative improvement is 1 − method mean / base mean.
 
-| 方法 | Top20 DE MSE 相对改善 |
+| Method | Relative Top20 DE MSE improvement |
 |---|---:|
 | Existing MLP residual | 1.05% |
 | MLP + additive state (val Top20) | -2.11% |
@@ -101,7 +101,7 @@ Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全�
 | MLP + additive state (fixed) | -6.34% |
 | Iterative residual (fixed) | -1.78% |
 
-## 划分与测试条件数
+## Split and test-condition counts
 
 | seed | Train pairs | Validation pairs | Test pairs | Additive subset | 2/2 Seen | 1/2 Seen | 0/2 Seen |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -111,7 +111,7 @@ Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全�
 | 4 | 40 | 14 | 74 | 12 | 18 | 52 | 4 |
 | 5 | 32 | 19 | 77 | 13 | 18 | 56 | 3 |
 
-Seen 分类沿用 GEARS 官方划分；2/2 Seen 不等同于两个训练单扰动观测都齐全。
-在缺少单扰动观测时，残差也可能修正 GEARS 单基因基础预测误差，不能全部解释为真实生物学非加性。
-`comparison_each_seed.csv` 与 `comparison_summary.csv` 保留全基因 MSE/Pearson/R² 及 Top20 DE 指标；`selection_summary.csv` 记录每个划分的验证选择。
-主图只显示四种主方法；全部选择规则与配对固定消融均保留在表格及 CSV 中。
+Seen groups follow official GEARS splits. 2/2 Seen does not imply both single perturbations were measured in training.
+When singles are missing, residuals may also correct GEARS single-gene prediction errors and cannot all be interpreted as biological non-additivity.
+`comparison_each_seed.csv` and `comparison_summary.csv` retain all-gene MSE/Pearson/R² and Top20 DE metrics; `selection_summary.csv` records validation selection for each split.
+Main plots show four primary methods. Tables and CSV files retain all selection rules and paired fixed ablations.

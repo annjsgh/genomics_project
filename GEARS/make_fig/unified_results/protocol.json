@@ -770,8 +770,8 @@
     },
     {
       "path": "make_fig\\unified_reporting.py",
-      "size": 36580,
-      "mtime_ns": 1797555598355635100
+      "size": 37064,
+      "mtime_ns": 1797571644137154400
     },
     {
       "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\kernel_ridge\\seed1\\condition_means.npz",
@@ -2140,5 +2140,13 @@
     "source_audit.csv": "39752d937cfb4a1a5c8f3dff8fd98cdc7af854e54c462b24be86d0dbc2edb37f",
     "alias_audit.csv": "314cb8f417d39b2f77d9195623ddc6ab079fcf60b69886fd25c1dbebd55ca969",
     "methods.csv": "7b7a83d72feda974073c928d70d4dea29507c6082c986b1504c8a116cd6db93b"
+  },
+  "language_update": {
+    "language": "English",
+    "numeric_outputs_unchanged": true,
+    "source": "make_fig/unified_reporting.py",
+    "previous_sha256": "767f643c95f7621046ccfe77e9359e76282282ee0fed2ee95fe6cf4aeef71c6a",
+    "current_sha256": "36b1b84bd9f75098d46b06715ef0399d6bd20bd03f8fec861f37388861fe7692",
+    "validation": "Non-text AST and cached table values unchanged"
   }
 }

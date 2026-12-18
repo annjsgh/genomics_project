@@ -1,17 +1,17 @@
-# PCA 维度搜索结果
+# PCA dimension search results
 
-GenePT 维度：[4, 8, 16, 24, 32, 48, 64]；DepMap 维度：[4, 8, 16, 24, 32, 48, 63]。
-共 1260 个组合/方法/划分试验，其中 60 个复用已有 32 维模型。
-模型训练、早停及 Ridge/RBF 正则选择继续使用验证集全基因残差 MSE。
-在每个划分内部，另分别按验证集全基因 MSE 和 Top20 DE MSE 选择 PCA 维度；两种预先定义的规则分别报告。
-验证最优模型还允许选择 Additive + GEARS 或 Mean Residual；两条基线均未重新训练。
-所有维度/模型选择锁定后才评估测试集，不按测试结果挑选维度或继续追加搜索。
-DepMap 中 seed2 的可用训练基因数为 64，因此中心化 PCA 的有效上限为 63；未填充虚假的第 64 维。
-表中均为五个划分的均值 ± 样本标准差，Pearson/R² 基于相对训练 Control 均值的变化。
+GenePT dimensions：[4, 8, 16, 24, 32, 48, 64]；DepMap dimensions：[4, 8, 16, 24, 32, 48, 63]。
+Total 1260 fusion/method/split trials, including 60 reused existing 32-dimensional models.
+Training, early stopping, and Ridge/RBF regularization selection continue to use validation all-gene residual MSE.
+Within each split, select PCA dimensions separately by validation all-gene MSE and Top20 DE MSE, reporting both prespecified rules.
+Validation-best selection also allows Additive + GEARS and Mean Residual; neither baseline is retrained.
+Evaluate tests only after locking all dimension/model choices. Do not use test results to select dimensions or extend the search.
+DepMap has 64 available training genes in seed2, limiting centered PCA to 63 effective dimensions. No artificial 64th component is added.
+Tables show mean ± sample SD across five splits. Pearson/R² use changes from training Control means.
 
-## 按验证集全基因 MSE 选择维度：全部测试双扰动
+## Dimensions selected by validation all-gene MSE：All test doubles
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | GEARS + DepMap / RBF Kernel Ridge | 0.18495 ± 0.07150 | 0.00369 ± 0.00057 | 0.85662 ± 0.01995 | 0.61724 ± 0.09532 |
 | GEARS + DepMap / MLP | 0.18692 ± 0.06922 | 0.00362 ± 0.00056 | 0.85822 ± 0.01690 | 0.61269 ± 0.09242 |
@@ -33,9 +33,9 @@ DepMap 中 seed2 的可用训练基因数为 64，因此中心化 PCA 的有效�
 | GEARS only / RBF Kernel Ridge | 0.18230 ± 0.06916 | 0.00371 ± 0.00055 | 0.85883 ± 0.01706 | 0.62200 ± 0.09176 |
 | GEARS only / Ridge | 0.18500 ± 0.06926 | 0.00369 ± 0.00054 | 0.85904 ± 0.01527 | 0.61793 ± 0.09106 |
 
-## 按验证集 Top20 DE MSE 选择维度：全部测试双扰动
+## Dimensions selected by validation Top20 DE MSE：All test doubles
 
-| 方法 | Top20 DE MSE | 全基因 MSE | Top20 DE Pearson | Top20 DE R² |
+| Method | Top20 DE MSE | All-gene MSE | Top20 DE Pearson | Top20 DE R² |
 |---|---:|---:|---:|---:|
 | GEARS + DepMap / RBF Kernel Ridge | 0.18506 ± 0.07153 | 0.00372 ± 0.00058 | 0.85782 ± 0.01885 | 0.61867 ± 0.09555 |
 | GEARS + DepMap / MLP | 0.18684 ± 0.06924 | 0.00366 ± 0.00061 | 0.85848 ± 0.01677 | 0.61388 ± 0.09202 |
@@ -57,11 +57,11 @@ DepMap 中 seed2 的可用训练基因数为 64，因此中心化 PCA 的有效�
 | GEARS only / RBF Kernel Ridge | 0.18230 ± 0.06916 | 0.00371 ± 0.00055 | 0.85883 ± 0.01706 | 0.62200 ± 0.09176 |
 | GEARS only / Ridge | 0.18500 ± 0.06926 | 0.00369 ± 0.00054 | 0.85904 ± 0.01527 | 0.61793 ± 0.09106 |
 
-## 各划分选中的维度
+## Selected dimensions by split
 
-GenePT / DepMap；0 表示未使用该路，基线为 0/0。
+GenePT / DepMap；0 means the view is unused; baselines use 0/0。
 
-| 验证选择规则 | 融合/方法 | seed1 | seed2 | seed3 | seed4 | seed5 |
+| Validation selection rule | Fusion/method | seed1 | seed2 | seed3 | seed4 | seed5 |
 |---|---|---|---|---|---|---|
 | all_gene | GEARS + DepMap / RBF Kernel Ridge | 0/16 | 0/63 | 0/4 | 0/63 | 0/63 |
 | all_gene | GEARS + DepMap / MLP | 0/16 | 0/48 | 0/32 | 0/16 | 0/63 |
@@ -90,7 +90,7 @@ GenePT / DepMap；0 表示未使用该路，基线为 0/0。
 | top20_de | GEARS + GenePT + DepMap / SAB + PMA | 24/63 | 4/48 | 48/63 | 32/63 | 48/63 |
 | top20_de | Validation-selected best model | 0/0 | 4/48 | 4/8 | 16/48 | 24/4 |
 
-Additive 子集、三种 Seen 分组、固定 32 维对照及全部逐划分指标见 comparison_summary.csv / comparison_each_seed.csv。
-validation_landscape.csv 是描述性的验证集搜索面，不用于跨划分共享最优维度。
-实际拼接 token 还包含冻结 GEARS 的 64 维及每路 1 个可用性标记。
-输入、预处理、训练配置和模型结构保持与已有融合实验一致；PCA 始终仅在对应划分训练基因上拟合。
+See comparison_summary.csv / comparison_each_seed.csv for the Additive subset, three Seen groups, fixed32 controls, and all per-split metrics.
+validation_landscape.csv describes the validation search surface and does not share optimal dimensions across splits.
+Concatenated tokens also include frozen 64-dimensional GEARS embeddings and one availability flag per external view.
+Inputs, preprocessing, training settings, and architectures match existing fusion experiments. PCA is always fitted only on training genes from the corresponding split.

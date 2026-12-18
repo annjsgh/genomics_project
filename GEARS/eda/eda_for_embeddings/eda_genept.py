@@ -10,7 +10,7 @@ import torch
 BASE = Path(__file__).resolve().parents[2]
 OUT = Path(__file__).resolve().parent
 
-# 只统计实际出现的扰动基因，排除 ctrl。
+# Count observed perturbation targets only, excluding ctrl.
 with h5py.File(BASE / "demo/data/norman/perturb_processed.h5ad", "r") as f:
     codes = np.unique(f["obs/condition"][:])
     conditions = f["obs/__categories/condition"].asstr()[:][codes[codes >= 0]]
@@ -30,7 +30,7 @@ if len(dimensions) != 1:
 x = np.asarray([embeddings[g] for g in matched], dtype=np.float32)
 invalid = ~np.isfinite(x)
 
-# 检查通过后才允许输入 projection；不把缺失向量伪装成已匹配基因。
+# Validate before projection; do not treat missing vectors as matched genes.
 output_shape = "Skipped: nonfinite input"
 if not invalid.any():
     torch.manual_seed(0)

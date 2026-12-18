@@ -48,8 +48,8 @@ Epoch 1 Step 1401 Train Loss: 0.4190
 Epoch 1 Step 1451 Train Loss: 0.4858
 Epoch 1 Step 1501 Train Loss: 0.6000
 Epoch 1 Step 1551 Train Loss: 0.4254
-Epoch 1: Train Overall MSE: 0.0073 Validation Overall MSE: 0.0081. 
-Train Top 20 DE MSE: 0.2816 Validation Top 20 DE MSE: 0.3037. 
+Epoch 1: Train Overall MSE: 0.0073 Validation Overall MSE: 0.0081.
+Train Top 20 DE MSE: 0.2816 Validation Top 20 DE MSE: 0.3037.
 Epoch 2 Step 1 Train Loss: 0.4448
 Epoch 2 Step 51 Train Loss: 0.4888
 Epoch 2 Step 101 Train Loss: 0.5029
@@ -82,8 +82,8 @@ Epoch 2 Step 1401 Train Loss: 0.4881
 Epoch 2 Step 1451 Train Loss: 0.4517
 Epoch 2 Step 1501 Train Loss: 0.4281
 Epoch 2 Step 1551 Train Loss: 0.5009
-Epoch 2: Train Overall MSE: 0.0025 Validation Overall MSE: 0.0033. 
-Train Top 20 DE MSE: 0.1237 Validation Top 20 DE MSE: 0.2630. 
+Epoch 2: Train Overall MSE: 0.0025 Validation Overall MSE: 0.0033.
+Train Top 20 DE MSE: 0.1237 Validation Top 20 DE MSE: 0.2630.
 Epoch 3 Step 1 Train Loss: 0.4852
 Epoch 3 Step 51 Train Loss: 0.4833
 Epoch 3 Step 101 Train Loss: 0.5267
@@ -116,8 +116,8 @@ Epoch 3 Step 1401 Train Loss: 0.5349
 Epoch 3 Step 1451 Train Loss: 0.4548
 Epoch 3 Step 1501 Train Loss: 0.5328
 Epoch 3 Step 1551 Train Loss: 0.4982
-Epoch 3: Train Overall MSE: 0.0027 Validation Overall MSE: 0.0033. 
-Train Top 20 DE MSE: 0.1396 Validation Top 20 DE MSE: 0.2876. 
+Epoch 3: Train Overall MSE: 0.0027 Validation Overall MSE: 0.0033.
+Train Top 20 DE MSE: 0.1396 Validation Top 20 DE MSE: 0.2876.
 Epoch 4 Step 1 Train Loss: 0.4735
 Epoch 4 Step 51 Train Loss: 0.5219
 Epoch 4 Step 101 Train Loss: 0.4517
@@ -150,8 +150,8 @@ Epoch 4 Step 1401 Train Loss: 0.5715
 Epoch 4 Step 1451 Train Loss: 0.4645
 Epoch 4 Step 1501 Train Loss: 0.5092
 Epoch 4 Step 1551 Train Loss: 0.5362
-Epoch 4: Train Overall MSE: 0.0023 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1261 Validation Top 20 DE MSE: 0.2519. 
+Epoch 4: Train Overall MSE: 0.0023 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1261 Validation Top 20 DE MSE: 0.2519.
 Epoch 5 Step 1 Train Loss: 0.4829
 Epoch 5 Step 51 Train Loss: 0.6368
 Epoch 5 Step 101 Train Loss: 0.5042
@@ -184,8 +184,8 @@ Epoch 5 Step 1401 Train Loss: 0.4826
 Epoch 5 Step 1451 Train Loss: 0.4909
 Epoch 5 Step 1501 Train Loss: 0.5029
 Epoch 5 Step 1551 Train Loss: 0.5203
-Epoch 5: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1113 Validation Top 20 DE MSE: 0.2369. 
+Epoch 5: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1113 Validation Top 20 DE MSE: 0.2369.
 Epoch 6 Step 1 Train Loss: 0.4745
 Epoch 6 Step 51 Train Loss: 0.5011
 Epoch 6 Step 101 Train Loss: 0.5541
@@ -218,8 +218,8 @@ Epoch 6 Step 1401 Train Loss: 0.4841
 Epoch 6 Step 1451 Train Loss: 0.5586
 Epoch 6 Step 1501 Train Loss: 0.4250
 Epoch 6 Step 1551 Train Loss: 0.5129
-Epoch 6: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1199 Validation Top 20 DE MSE: 0.2598. 
+Epoch 6: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1199 Validation Top 20 DE MSE: 0.2598.
 Epoch 7 Step 1 Train Loss: 0.5104
 Epoch 7 Step 51 Train Loss: 0.5261
 Epoch 7 Step 101 Train Loss: 0.5202
@@ -252,8 +252,8 @@ Epoch 7 Step 1401 Train Loss: 0.5722
 Epoch 7 Step 1451 Train Loss: 0.4938
 Epoch 7 Step 1501 Train Loss: 0.4677
 Epoch 7 Step 1551 Train Loss: 0.4880
-Epoch 7: Train Overall MSE: 0.0023 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1247 Validation Top 20 DE MSE: 0.2592. 
+Epoch 7: Train Overall MSE: 0.0023 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1247 Validation Top 20 DE MSE: 0.2592.
 Epoch 8 Step 1 Train Loss: 0.6115
 Epoch 8 Step 51 Train Loss: 0.4847
 Epoch 8 Step 101 Train Loss: 0.5205
@@ -286,8 +286,8 @@ Epoch 8 Step 1401 Train Loss: 0.5035
 Epoch 8 Step 1451 Train Loss: 0.5421
 Epoch 8 Step 1501 Train Loss: 0.4981
 Epoch 8 Step 1551 Train Loss: 0.4451
-Epoch 8: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0031. 
-Train Top 20 DE MSE: 0.1295 Validation Top 20 DE MSE: 0.2792. 
+Epoch 8: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0031.
+Train Top 20 DE MSE: 0.1295 Validation Top 20 DE MSE: 0.2792.
 Epoch 9 Step 1 Train Loss: 0.4853
 Epoch 9 Step 51 Train Loss: 0.4687
 Epoch 9 Step 101 Train Loss: 0.5331
@@ -320,8 +320,8 @@ Epoch 9 Step 1401 Train Loss: 0.6218
 Epoch 9 Step 1451 Train Loss: 0.5134
 Epoch 9 Step 1501 Train Loss: 0.5508
 Epoch 9 Step 1551 Train Loss: 0.5059
-Epoch 9: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1216 Validation Top 20 DE MSE: 0.2629. 
+Epoch 9: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1216 Validation Top 20 DE MSE: 0.2629.
 Epoch 10 Step 1 Train Loss: 0.4906
 Epoch 10 Step 51 Train Loss: 0.5265
 Epoch 10 Step 101 Train Loss: 0.5024
@@ -354,8 +354,8 @@ Epoch 10 Step 1401 Train Loss: 0.5646
 Epoch 10 Step 1451 Train Loss: 0.5548
 Epoch 10 Step 1501 Train Loss: 0.5467
 Epoch 10 Step 1551 Train Loss: 0.5190
-Epoch 10: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1032 Validation Top 20 DE MSE: 0.2406. 
+Epoch 10: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1032 Validation Top 20 DE MSE: 0.2406.
 Epoch 11 Step 1 Train Loss: 0.4518
 Epoch 11 Step 51 Train Loss: 0.4346
 Epoch 11 Step 101 Train Loss: 0.4544
@@ -388,8 +388,8 @@ Epoch 11 Step 1401 Train Loss: 0.5241
 Epoch 11 Step 1451 Train Loss: 0.4653
 Epoch 11 Step 1501 Train Loss: 0.4195
 Epoch 11 Step 1551 Train Loss: 0.4850
-Epoch 11: Train Overall MSE: 0.0023 Validation Overall MSE: 0.0031. 
-Train Top 20 DE MSE: 0.1387 Validation Top 20 DE MSE: 0.2775. 
+Epoch 11: Train Overall MSE: 0.0023 Validation Overall MSE: 0.0031.
+Train Top 20 DE MSE: 0.1387 Validation Top 20 DE MSE: 0.2775.
 Epoch 12 Step 1 Train Loss: 0.5286
 Epoch 12 Step 51 Train Loss: 0.5947
 Epoch 12 Step 101 Train Loss: 0.5909
@@ -422,8 +422,8 @@ Epoch 12 Step 1401 Train Loss: 0.5329
 Epoch 12 Step 1451 Train Loss: 0.4689
 Epoch 12 Step 1501 Train Loss: 0.5541
 Epoch 12 Step 1551 Train Loss: 0.5044
-Epoch 12: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1121 Validation Top 20 DE MSE: 0.2496. 
+Epoch 12: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1121 Validation Top 20 DE MSE: 0.2496.
 Epoch 13 Step 1 Train Loss: 0.4942
 Epoch 13 Step 51 Train Loss: 0.5796
 Epoch 13 Step 101 Train Loss: 0.5269
@@ -456,8 +456,8 @@ Epoch 13 Step 1401 Train Loss: 0.4769
 Epoch 13 Step 1451 Train Loss: 0.5225
 Epoch 13 Step 1501 Train Loss: 0.5494
 Epoch 13 Step 1551 Train Loss: 0.5390
-Epoch 13: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1197 Validation Top 20 DE MSE: 0.2553. 
+Epoch 13: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1197 Validation Top 20 DE MSE: 0.2553.
 Epoch 14 Step 1 Train Loss: 0.4251
 Epoch 14 Step 51 Train Loss: 0.5989
 Epoch 14 Step 101 Train Loss: 0.7029
@@ -490,8 +490,8 @@ Epoch 14 Step 1401 Train Loss: 0.4810
 Epoch 14 Step 1451 Train Loss: 0.4639
 Epoch 14 Step 1501 Train Loss: 0.4956
 Epoch 14 Step 1551 Train Loss: 0.4615
-Epoch 14: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0031. 
-Train Top 20 DE MSE: 0.1089 Validation Top 20 DE MSE: 0.2611. 
+Epoch 14: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0031.
+Train Top 20 DE MSE: 0.1089 Validation Top 20 DE MSE: 0.2611.
 Epoch 15 Step 1 Train Loss: 0.4401
 Epoch 15 Step 51 Train Loss: 0.4696
 Epoch 15 Step 101 Train Loss: 0.6165
@@ -524,8 +524,8 @@ Epoch 15 Step 1401 Train Loss: 0.4994
 Epoch 15 Step 1451 Train Loss: 0.4917
 Epoch 15 Step 1501 Train Loss: 0.5616
 Epoch 15 Step 1551 Train Loss: 0.5659
-Epoch 15: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030. 
-Train Top 20 DE MSE: 0.1220 Validation Top 20 DE MSE: 0.2501. 
+Epoch 15: Train Overall MSE: 0.0022 Validation Overall MSE: 0.0030.
+Train Top 20 DE MSE: 0.1220 Validation Top 20 DE MSE: 0.2501.
 Done!
 Start Testing...
 Best performing model: Test Top 20 DE MSE: 0.2086
@@ -564,9 +564,9 @@ test_unseen_single_frac_sigma_below_1_non_dropout: 0.8527777777777777
 test_unseen_single_mse_top20_de_non_dropout: 0.24474454
 Done!
 
-本地结果已保存至: D:\columbia\Genomics\project_g\GEARS\results\norman\set_transformer_seed1
+Local results saved to: D:\columbia\Genomics\project_g\GEARS\results\norman\set_transformer_seed1
 
-各测试类别的 Top 20 DE MSE:
+Top20 DE MSE by test group:
      category  n_conditions  mse_top20_de_non_dropout
   combo_seen0             9                  0.236501
   combo_seen1            43                  0.292503

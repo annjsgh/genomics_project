@@ -1,7 +1,7 @@
-"""从本地 GEARS + No-Perturb 实验结果复现 Figure 2f 风格的图。
+"""Reproduce Figure 2f-style plots from local GEARS + No-Perturb results.
 
-将文件放在 GEARS/demo/ 目录，运行：python plot_fig2f_local.py
-需要的 CSV：results/norman/{gears,no_perturb}_seed{1,2,3}/subgroup_metrics.csv
+Place the file in GEARS/demo/ and run: python plot_fig2f_local.py
+Required CSV: results/norman/{gears,no_perturb}_seed{1,2,3}/subgroup_metrics.csv
 """
 from pathlib import Path
 import matplotlib.pyplot as plt
@@ -21,37 +21,37 @@ DISPLAY_NAMES = {'combo_seen2': '2/2 Seen',
 
 
 def main():
-    # 1. 读取subgroup_metrics.csv
+    # 1. Read subgroup_metrics.csv
     frames = []
     for seed in SEEDS:
         for model in MODELS:
             path = RESULTS_DIR / f'{model}_seed{seed}' / 'subgroup_metrics.csv'
             if not path.is_file():
-                raise FileNotFoundError(f'缺少结果文件：{path}')
+                raise FileNotFoundError(f'Missing result file: {path}')
             df = pd.read_csv(path)
             if not {'category', METRIC}.issubset(df.columns):
-                raise ValueError(f'{path} 缺少 category 或 {METRIC} 列')
+                raise ValueError(f'{path} is missing category or {METRIC} column')
             df = df.loc[df['category'].isin(CATEGORIES), ['category', METRIC]].copy()
             if len(df) != len(CATEGORIES) or df['category'].duplicated().any():
-                raise ValueError(f'{path} 中三类双基因结果缺失或重复')
+                raise ValueError(f'{path} has missing or duplicate results for the three double-perturbation groups')
             if not np.isfinite(df[METRIC].to_numpy(dtype=float)).all():
-                raise ValueError(f'{path} 中的 MSE 存在 NaN 或无穷大')
+                raise ValueError(f'{path} has NaN or infinite MSE values')
             df['seed'] = seed
             df['model'] = model
             frames.append(df)
     raw = pd.concat(frames, ignore_index=True)
 
-    # 2. 与原论文 Fig2f.ipynb 一致：每个类别共享 No-Perturb 跨 seed 平均 MSE
+    # 2. Match original Fig2f.ipynb: each group shares the cross-seed mean No-Perturb MSE.
     no_change_mean = (raw.loc[raw['model'] == 'no_perturb']
                         .groupby('category')[METRIC].mean())
     if (no_change_mean <= 0).any():
-        raise ValueError('No-Perturb MSE 必须为正，才能计算归一化误差')
+        raise ValueError('No-Perturb MSE must be positive for normalization')
     raw['no_perturb_mean_mse'] = raw['category'].map(no_change_mean)
     raw['normalized_mse'] = raw[METRIC] / raw['no_perturb_mean_mse']
     raw = raw.sort_values(['category', 'model', 'seed'])
     raw.to_csv(RESULTS_DIR / 'fig2f_normalized_each_seed.csv', index=False)
 
-    # 3. 汇总 3 个 GEARS split 的均值、标准差及 95% t 置信区间
+    # 3. Summarize means, SDs, and 95% t confidence intervals across 3 GEARS splits.
     gears = raw.loc[raw['model'] == 'gears']
     rows = []
     for category in CATEGORIES:
@@ -68,7 +68,7 @@ def main():
     summary = pd.DataFrame(rows)
     summary.to_csv(RESULTS_DIR / 'fig2f_summary.csv', index=False)
 
-    # 4. Figure 2f 风格的简化图：GEARS 均值±95%CI、各 seed 点、No-Perturb=1
+    # 4. Simplified Figure 2f-style plot: GEARS mean±95%CI, individual seeds, and No-Perturb=1.
     fig, ax = plt.subplots(figsize=(8, 5))
     x = np.arange(len(CATEGORIES))
     y = summary['normalized_mse_mean'].to_numpy()
@@ -78,11 +78,11 @@ def main():
         - summary['normalized_mse_mean']
     ).to_numpy()
 
-    # 统一颜色
-    GEARS_COLOR = "#C53E50"      # 橙色：GEARS
-    BASELINE_COLOR = '#377EB8'   # 蓝色：No-Perturb
+    # Shared colors
+    GEARS_COLOR = "#C53E50"      # Orange: GEARS
+    BASELINE_COLOR = '#377EB8'   # Blue: No-Perturb
 
-    # GEARS：均值和 95% 置信区间
+    # GEARS：Mean and 95% confidence interval
     ax.errorbar(
         x, y,
         yerr=yerr,
@@ -95,7 +95,7 @@ def main():
         label='GEARS (mean ± 95% CI)'
     )
 
-    # Individual splits：与 GEARS 使用相同颜色
+    # Individual splits：Use the same color as GEARS.
     for i, category in enumerate(CATEGORIES):
         values = gears.loc[
             gears['category'] == category,
@@ -111,7 +111,7 @@ def main():
             label='Individual splits' if i == 0 else None
         )
 
-    # No-Perturb：蓝色虚线
+    # No-Perturb：Blue dashed line
     ax.axhline(
         1,
         color=BASELINE_COLOR,
@@ -120,7 +120,7 @@ def main():
         label='No-Perturb (reference)'
     )
 
-    # 坐标轴
+    # Axes
     ax.set_xticks(
         x,
         [DISPLAY_NAMES[c] for c in CATEGORIES]
@@ -132,7 +132,7 @@ def main():
 
     ax.spines[['top', 'right']].set_visible(False)
 
-    # 将图例放到整个图形的下方，避免遮挡数据
+    # Place the legend below the full figure without covering data.
     ax.legend(
         loc='upper center',
         bbox_to_anchor=(0.5, -0.16),
@@ -140,10 +140,10 @@ def main():
         frameon=False
     )
 
-    # 为底部图例留出空间
+    # Reserve space for the bottom legend.
     fig.subplots_adjust(bottom=0.25)
 
-    # 保存
+    # Save
     fig.savefig(
         RESULTS_DIR / 'fig2f_gears_only.png',
         dpi=300,
@@ -158,9 +158,9 @@ def main():
     plt.show()
 
 
-    print('\n按类别的最终结果（GEARS）：')
+    print('\nFinal GEARS results by group:')
     print(summary.to_string(index=False, float_format=lambda v: f'{v:.4f}'))
-    print(f'\n图及 CSV 已保存到：{RESULTS_DIR}')
+    print(f'\nFigure and CSV saved to: {RESULTS_DIR}')
 
 
 if __name__ == '__main__':

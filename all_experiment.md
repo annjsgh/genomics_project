@@ -1,16 +1,16 @@
-# 统一口径的实验汇总
+# Experiments under a unified evaluation protocol
 
-## 1. 统计口径与基线
+## 1. Evaluation protocol and baselines
 
-下表的 MSE 全部指 **归一化 Top20 DE MSE（nMSE，越低越好）**，以五个数据划分的均值 ± 样本标准差表示。No-change 在每个非空评价范围内为 1。原始 Top20 MSE 仅保留在[统一统计表](GEARS/make_fig/unified_results/metrics_summary.csv)的明确命名字段中，不与 nMSE 混列。
+All MSE values below are **normalized Top20 DE MSE (nMSE; lower is better)**, reported as mean ± sample SD across five splits. No-change equals 1 in every nonempty evaluation cohort. Raw Top20 MSE is retained only in explicitly named fields of the [unified statistics](GEARS/make_fig/unified_results/metrics_summary.csv).
 
-仅使用官方测试集中的双基因条件。全部测试双基因数量依次为 71、80、74、74、77；2/2 Seen 为 19、16、19、18、18，来自官方子组文件。严格 Additive 可用测试子集为 15、15、9、12、13，不替代 2/2 Seen。
+Only official held-out double perturbations are evaluated. Test-double counts are 71, 80, 74, 74, 77. Official 2/2 Seen counts are 19, 16, 19, 18, 18. Strict Additive-eligible subset counts are 15, 15, 9, 12, 13; this subset does not replace 2/2 Seen.
 
-每个组合使用同一份 `top_non_dropout_de_20` 的 20 个基因计算原始 MSE。先在同一划分、同一范围内对组合等权平均，再除以该范围 No-change 的平均原始 MSE，最后对划分等权平均并计算标准差。不是逐组合比值的平均，也不是两个跨划分均值之比。
+Raw MSE uses the same 20 genes from `top_non_dropout_de_20` for each pair. Average equally over pairs within each split and scope, divide by the matched No-change mean raw MSE, then average equally across splits and compute sample SD. This is neither the mean of per-pair ratios nor a ratio of cross-split means.
 
-两个报告 Notebook 和本文件共用同一份已保存预测、公共真值和统一统计结果。PCA 的验证选择规则保持原样，所有下表最终评价均为测试 Top20 nMSE，没有重新训练或按测试结果重选配置。
+Both report notebooks and this document share saved predictions, common ground truth, and unified statistics. Original validation-based PCA selection is preserved. All final scores below use test Top20 nMSE, without retraining or test-based configuration selection.
 
-| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE | Additive 可用子集 nMSE |
+| Method | All test doubles nMSE | 2/2 Seen nMSE | Additive-eligible subset nMSE |
 |---|---:|---:|---:|
 | GEARS direct | 0.36606 ± 0.07018 | 0.25466 ± 0.03829 | 0.20814 ± 0.03271 |
 | No-change | 1.00000 ± 0.00000 | 1.00000 ± 0.00000 | 1.00000 ± 0.00000 |
@@ -18,28 +18,28 @@
 | Additive + GEARS | 0.28074 ± 0.07160 | 0.12907 ± 0.03524 | 0.07505 ± 0.00639 |
 | All-GEARS additive | 0.33448 ± 0.06742 | 0.21053 ± 0.03098 | 0.15951 ± 0.03530 |
 
-Additive 只在两个训练单扰动都实测的子集有完整覆盖。其缺失总体值保留为“—”，不以部分样例冒充完整测试范围。
+Observed Additive has complete coverage only where both single perturbations were measured in training. Missing overall scores remain “—”; partial coverage is not reported as a full-cohort result.
 
-## 2. GEARS-only 表达残差
+## 2. GEARS-only expression residuals
 
-冻结 GEARS，在 Additive + GEARS 基础上学习表达修正。
+Freeze GEARS and learn expression corrections to Additive + GEARS predictions.
 
-| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE |
+| Method | All test doubles nMSE | 2/2 Seen nMSE |
 |---|---:|---:|
-| SAB + PMA 残差 | 0.29966 ± 0.08706 | 0.11913 ± 0.04402 |
-| MLP 残差 | 0.27754 ± 0.07685 | 0.11107 ± 0.04014 |
-| Ridge 残差 | 0.27185 ± 0.08025 | 0.10590 ± 0.03888 |
-| Bilinear 残差 | 0.28063 ± 0.07140 | 0.12510 ± 0.03551 |
-| RBF Kernel Ridge 残差 | 0.26780 ± 0.07989 | 0.10240 ± 0.03794 |
+| SAB + PMA residual | 0.29966 ± 0.08706 | 0.11913 ± 0.04402 |
+| MLP residual | 0.27754 ± 0.07685 | 0.11107 ± 0.04014 |
+| Ridge residual | 0.27185 ± 0.08025 | 0.10590 ± 0.03888 |
+| Bilinear residual | 0.28063 ± 0.07140 | 0.12510 ± 0.03551 |
+| RBF Kernel Ridge residual | 0.26780 ± 0.07989 | 0.10240 ± 0.03794 |
 | Mean Residual | 0.27572 ± 0.07373 | 0.12571 ± 0.03021 |
 
-RBF 残差相对公共加性基线的整体 nMSE 降低约 **4.61%**。这里的百分比由归一化均值计算，不沿用原始 MSE 的改善率。
+RBF residual learning reduces overall nMSE relative to the common additive baseline by approximately **4.61%**。Percentages use normalized means rather than improvements in raw MSE.
 
-## 3. 固定 PCA 32 维外部表征
+## 3. External representations with fixed PCA32
 
-保留 GEARS 表征，比较 GenePT、DepMap 和双路特征，各路固定 32 维。
+Retain GEARS representations and compare GenePT, DepMap, and both, using 32 dimensions per external view.
 
-| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE |
+| Method | All test doubles nMSE | 2/2 Seen nMSE |
 |---|---:|---:|
 | GenePT + DepMap / SAB + PMA | 0.28156 ± 0.07857 | 0.12329 ± 0.04089 |
 | GenePT + DepMap / MLP | 0.27960 ± 0.08196 | 0.10963 ± 0.03451 |
@@ -54,11 +54,11 @@ RBF 残差相对公共加性基线的整体 nMSE 降低约 **4.61%**。这里的
 | DepMap / Ridge | 0.27687 ± 0.08656 | 0.10868 ± 0.03509 |
 | DepMap / RBF Kernel Ridge | 0.27939 ± 0.09397 | 0.10651 ± 0.03994 |
 
-## 4. 验证选择 PCA 维度
+## 4. Validation-selected PCA dimensions
 
-两种列名指验证选维度的规则。最终评价统一为测试 Top20 nMSE，并非测试全基因 MSE。跨方法验证选择作为单独方法保留。
+The two column groups denote validation-based dimension selection rules. Final evaluation always uses test Top20 nMSE, not all-gene test MSE. Across-method validation selection is retained as a separate method.
 
-| 方法 | 验证 Top20 选择：全部测试双基因 | 验证 Top20 选择：2/2 Seen | 验证全基因选择：全部测试双基因 | 验证全基因选择：2/2 Seen |
+| Method | Validation Top20 selection: all test doubles | Validation Top20 selection: 2/2 Seen | Validation all-gene selection: all test doubles | Validation all-gene selection: 2/2 Seen |
 |---|---:|---:|---:|---:|
 | GenePT + DepMap / SAB + PMA | 0.27814 ± 0.08310 | 0.10272 ± 0.04108 | 0.28246 ± 0.08346 | 0.10713 ± 0.04524 |
 | GenePT + DepMap / MLP | 0.27256 ± 0.08028 | 0.09853 ± 0.04254 | 0.27325 ± 0.08401 | 0.09913 ± 0.04223 |
@@ -72,15 +72,15 @@ RBF 残差相对公共加性基线的整体 nMSE 降低约 **4.61%**。这里的
 | DepMap / MLP | 0.27455 ± 0.07939 | 0.10398 ± 0.03928 | 0.27466 ± 0.07935 | 0.10410 ± 0.03947 |
 | DepMap / Ridge | 0.27103 ± 0.07980 | 0.10477 ± 0.03640 | 0.27111 ± 0.07976 | 0.10487 ± 0.03656 |
 | DepMap / RBF Kernel Ridge | 0.27180 ± 0.08376 | 0.10162 ± 0.03823 | 0.27163 ± 0.08370 | 0.10207 ± 0.03781 |
-| 跨维度／融合／方法验证选择 | 0.27355 ± 0.07770 | 0.09975 ± 0.04201 | 0.27513 ± 0.08523 | 0.10058 ± 0.03979 |
+| Validation selection across dimensions, fusions, and methods | 0.27355 ± 0.07770 | 0.09975 ± 0.04201 | 0.27513 ± 0.08523 | 0.10058 ± 0.03979 |
 
-验证 Top20 选择维度的双路 Ridge，相对 GEARS-only RBF 的整体 nMSE 均值低约 0.205%。这是已列方法均值的描述，不等同于跨方法自动选择流程，也不作显著性结论。
+Dual-view Ridge with validation-Top20-selected dimensions has a lower overall mean nMSE than GEARS-only RBF by approximately 0.205%。This describes the listed method means, not an across-method automatic selection procedure or a significance claim.
 
-## 5. 不使用 PCA
+## 5. No PCA
 
-GenePT 使用 1536 维，DepMap 使用排除 K562 后的 1360 维，其他评价规则不变。
+GenePT uses 1536 dimensions and DepMap uses 1360 dimensions after excluding K562. Evaluation rules are unchanged.
 
-| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE |
+| Method | All test doubles nMSE | 2/2 Seen nMSE |
 |---|---:|---:|
 | GenePT + DepMap / SAB + PMA | 0.29087 ± 0.09250 | 0.11047 ± 0.04067 |
 | GenePT + DepMap / MLP | 0.28224 ± 0.08643 | 0.11389 ± 0.03818 |
@@ -95,11 +95,11 @@ GenePT 使用 1536 维，DepMap 使用排除 K562 后的 1360 维，其他评价
 | DepMap / Ridge | 0.27810 ± 0.07267 | 0.11591 ± 0.02959 |
 | DepMap / RBF Kernel Ridge | 0.27860 ± 0.08598 | 0.10566 ± 0.04051 |
 
-## 6. Additive State 与迭代残差
+## 6. Additive State and Iterative Residual
 
-比较一步状态模型、共享参数迭代与固定配置，保留原来的验证选择。
+Compare a one-step state model, shared-parameter iteration, and fixed configurations while preserving original validation selection.
 
-| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE |
+| Method | All test doubles nMSE | 2/2 Seen nMSE |
 |---|---:|---:|
 | Joint State MLP [val Top20] | 0.28665 ± 0.07467 | 0.10180 ± 0.03860 |
 | Iterative Residual [val Top20] | 0.28499 ± 0.06626 | 0.10502 ± 0.04051 |
@@ -108,24 +108,24 @@ GenePT 使用 1536 维，DepMap 使用排除 K562 后的 1360 维，其他评价
 | Joint State MLP [fixed] | 0.29832 ± 0.08363 | 0.10394 ± 0.03783 |
 | Iterative Residual [fixed] | 0.28576 ± 0.07442 | 0.10270 ± 0.03690 |
 
-State 与迭代的局部收益和整体结果分别解释。跨阶段训练、输入与选择范围不同，不以这张表单独作组件因果归因。
+Interpret subgroup gains and overall results separately. Training, inputs, and selection differ across stages, so this table alone cannot establish component-level causal effects.
 
-## 7. 冻结 State 后使用 Ridge / RBF
+## 7. Ridge / RBF with frozen State
 
-| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE |
+| Method | All test doubles nMSE | 2/2 Seen nMSE |
 |---|---:|---:|
 | Ridge \| frozen pair | 0.27058 ± 0.07989 | 0.10540 ± 0.03781 |
 | Ridge + State | 0.28210 ± 0.08042 | 0.10332 ± 0.03550 |
 | RBF \| frozen pair | 0.27136 ± 0.08116 | 0.10439 ± 0.03924 |
 | RBF + State | 0.27541 ± 0.08235 | 0.09718 ± 0.03952 |
 
-RBF + State 在严格 Additive 可用子集的 nMSE 为 0.04036 ± 0.00736，对应 Additive 为 0.07505 ± 0.00639。这是子集结果，不与全部测试或整个 2/2 Seen 混用。
+RBF + State on the strict Additive-eligible subset has nMSE 0.04036 ± 0.00736，with corresponding Additive nMSE 0.07505 ± 0.00639。These subset results should not be mixed with all-test or complete 2/2 Seen results.
 
 ## 8. State + GenePT / DepMap
 
-每路外部特征为 32 维，使用同结构的无外部输入对照。RBF 无外部输入配置复用第 7 节同一个已冻结模型，数值共用而非重复训练。
+Each external view has 32 dimensions and is compared with a matched model without external inputs. The RBF state-only configuration reuses the frozen model from Section 7, sharing its scores without retraining.
 
-| 方法 | 全部测试双基因 nMSE | 2/2 Seen nMSE |
+| Method | All test doubles nMSE | 2/2 Seen nMSE |
 |---|---:|---:|
 | RBF + frozen State | 0.27541 ± 0.08235 | 0.09718 ± 0.03952 |
 | MLP + frozen State | 0.28218 ± 0.07664 | 0.10790 ± 0.03229 |
@@ -136,61 +136,63 @@ RBF + State 在严格 Additive 可用子集的 nMSE 为 0.04036 ± 0.00736，对
 | RBF + frozen State + DepMap | 0.28644 ± 0.09251 | 0.10396 ± 0.03937 |
 | MLP + frozen State + DepMap | 0.27864 ± 0.07724 | 0.11464 ± 0.02696 |
 
-双路外部特征相对同结构、无外部输入 State MLP 的整体 nMSE 降低约 **2.23%**。同一统计定义用于上面所有比较，2/2 Seen 的变化单独看对应列。
+Dual external features reduce overall nMSE relative to the matched state-only MLP by approximately **2.23%**。All comparisons use the same statistical definition. See the separate column for changes in 2/2 Seen.
 
-分类别 MSE 也仅从官方测试双基因中筛选。各类别在每个划分内使用自身同一组合集合的 No-change 分母，空类别保留缺失值，不填零。协同／抑制幅度恢复是另一个独立指标，不套用 MSE 归一化。
+Class-specific MSE also uses official test doubles only. Each class uses the matched No-change denominator within each split. Empty classes remain missing rather than zero. Synergy/suppression amplitude recovery is a separate metric without MSE normalization.
 
 
 
-# 现在的数据处理和统计方式
-1. 统计单位与测试范围
-   单位是双基因组合，每个组合使用其预测平均表达与真实平均表达计算指标，组合之间等权。最终性能表不混入训练、验证、单基因扰动或 Control 条件。
-   五次数据划分的范围分别为：
-   范围	seed1	seed2	seed3	seed4	seed5
-   全部测试双基因	71	80	74	74	77
-   官方 2/2 Seen	19	16	19	18	18
-   严格 Additive 可用子集	15	15	9	12	13
-   
-   
-   2/2 Seen 使用官方子组文件。严格 Additive 子集要求两个单扰动均在训练集中实测，单独报告，不替代整个 2/2 Seen。
-2. 共同真值与 Top20 基因
-   所有方法先对齐基因名称、基因顺序和组合名称，A+B 与 B+A 视为同一组合。评分使用同一份公共真实平均表达，避免不同结果文件的浮点精度差异影响比较。
-   每个组合固定使用数据中 top_non_dropout_de_20 指定的 20 个基因。不同方法使用完全相同的基因列表，不使用全基因 MSE，也不让方法自行选择 Top20。
-3. MSE 与归一化顺序
-   对模型 \(m\)、划分 \(s\)、组合 \(p\)，先计算：
-   \[
+# Data processing and statistical definitions
+
+1. **Unit and test scope.** Each unit is a double-gene pair, scored using predicted and observed mean expression. Pairs have equal weight. Final performance excludes training, validation, single perturbations, and Control conditions.
+
+   | Scope | seed1 | seed2 | seed3 | seed4 | seed5 |
+   |---|---:|---:|---:|---:|---:|
+   | All test doubles | 71 | 80 | 74 | 74 | 77 |
+   | Official 2/2 Seen | 19 | 16 | 19 | 18 | 18 |
+   | Strict Additive-eligible subset | 15 | 15 | 9 | 12 | 13 |
+
+   Official 2/2 Seen follows the subgroup files. Strict Additive eligibility additionally requires both singles to be measured in training and is reported separately.
+
+2. **Common truth and Top20 genes.** Align gene names, gene order, and pair identities, treating A+B and B+A as identical. All methods use common observed mean expression to avoid saved-file precision differences. Each pair uses the same 20 genes from `top_non_dropout_de_20`, without method-specific selection or all-gene MSE.
+
+3. **MSE and normalization order.** For model m, split s, and pair p:
+
+\[
    e_{m,s,p}=\frac{1}{20}\sum_{g\in D_p}
    (\hat{x}_{m,s,p,g}-x_{s,p,g})^2
    \]
-   再在该划分的指定组合集合 \(C\) 内计算：
-   \[
+
+Within the specified pair cohort C of the split:
+
+\[
    \mathrm{nMSE}_{m,s,C}
    =
    \frac{\operatorname{mean}_{p\in C}e_{m,s,p}}
    {\operatorname{mean}_{p\in C}e_{\mathrm{No\text{-}change},s,p}}
    \]
-   分子、分母使用同一划分、同一范围、同一批组合。 No-change 统一使用保存的训练 Control 平均表达。因此，每个非空范围内 No-change 的 nMSE 都为 1。
-   最后对各划分的 nMSE 等权平均，误差线及“±”表示划分间样本标准差，ddof=1。这里不是逐组合归一化后求平均，也不是两个跨划分均值之比。
-4. 类别分层与缺失值
-   GI 类别从现有组合注释匹配，两种 Synergy 子类合并为 Synergy，SUPPRESSOR 对应 Suppression。Unannotated 表示缺少该注释，不视为 Additive。
-   每个类别采用上面相同的统计流程，分母为该类别自身相同测试组合的 No-change MSE。因此，类别 nMSE 表示相对该类参照的误差，不能直接将各类 nMSE 平均得到总体值。热图的对数颜色映射只影响显示。
-   空类别保留 NaN，仅汇总有效划分。不完整覆盖的方法不通过缩小组合范围参与比较。例如，实测 Additive 只在严格可用子集报告完整成绩。
-5. 其他指标与模型配置
-   Pearson 和 \(R^2\) 同样使用上述 Top20 基因，基于相对共同 Control 的表达变化逐组合计算，再依次对组合、划分等权平均。它们不除以 No-change MSE，\(R^2\) 也不是 Pearson 的平方。
-   原训练结果与验证选参规则保持不变。名称中的 all_gene 仅表示原来的验证选择规则，其最终测试 MSE 仍统一使用 Top20。复用的同一个模型共用统计结果，已检查预测一致性。
-6. Synergy／Suppression 恢复率
-   该指标仍独立于 MSE：仅评价严格 Additive 可用子集中、具有 Synergy 或 Suppression 注释的测试组合，使用全部 5,045 个表达基因计算：
-   \[
+
+   Numerator and denominator use the same split, scope, and pairs. No-change uses the saved training Control mean; its nMSE equals 1 in each nonempty cohort. Average split nMSE equally across splits; ± is sample SD with ddof=1. This is neither a mean of per-pair ratios nor a ratio of cross-split means.
+
+4. **Class strata and missingness.** Match existing pair annotations, merge both Synergy subtypes, and map SUPPRESSOR to Suppression. Unannotated means no matching annotation, not Additive. Each class uses its own matched No-change denominator, so class nMSE values cannot be averaged directly into the overall score. Log heatmap colors affect display only. Empty classes remain NaN, valid splits are averaged, and incomplete methods do not shrink the shared cohort. Observed Additive is fully reported only on its strict eligible subset.
+
+5. **Other metrics and configurations.** Pearson and R² use the same Top20 genes and changes from common Control, averaged equally over pairs and then splits. Neither is divided by No-change MSE; R² is not squared Pearson. Original training and validation selection are retained. `all_gene` in a configuration name denotes its validation rule; final test MSE still uses Top20. Reused models share verified identical predictions and statistics.
+
+6. **Synergy/Suppression recovery.** Independently of MSE, evaluate annotated Synergy/Suppression pairs from the strict Additive-eligible test subset using all 5,045 expression genes:
+
+\[
    S_{AB}=
    \frac{\|\hat{x}_{AB}-c\|_2}
    {\|x_A+x_B-2c\|_2}
    \]
-   所有方法共用实测训练单扰动及构造加性预测时的 Control \(c\)。Synergy 要求 \(S>1+10^{-6}\)，Suppression 要求 \(S<1-10^{-6}\)。分母不超过 \(10^{-8}\) 的组合排除，先计算划分内成功比例，再对非空划分等权平均。
-   这部分不作 No-change MSE 归一化，也不称为分类 Accuracy。Suppression 只有三个有效划分，样本较少，绘图已显示各划分数量。
-核对后的示例为：
-方法	全部测试双基因 nMSE	2/2 Seen nMSE
-GEARS-only RBF 残差	0.26780 ± 0.07989	0.10240 ± 0.03794
-MLP + State + GenePT + DepMap	0.27589 ± 0.07889	0.11052 ± 0.02841
 
+   All methods share observed training singles and additive-construction Control c. Synergy requires S>1+10^{-6}; Suppression requires S<1-10^{-6}. Exclude additive norms at most 10^{-8}. Calculate within-split success rates, then average equally over nonempty splits. This is not No-change MSE normalization or classification Accuracy. Suppression has only three valid splits; plots report sample counts.
 
-原来的 0.18230 是原始 Top20 MSE，现在对应归一化值 0.26780。数值变化来自统计单位统一，未重新训练或修改模型预测。已核验 78 个独立方法、29,016 条组合预测，两份 notebook 的共用结果均值和标准差完全一致。
+Verified examples:
+
+| Method | All test doubles nMSE | 2/2 Seen nMSE |
+|---|---:|---:|
+| GEARS-only RBF residual | 0.26780 ± 0.07989 | 0.10240 ± 0.03794 |
+| MLP + State + GenePT + DepMap | 0.27589 ± 0.07889 | 0.11052 ± 0.02841 |
+
+The former 0.18230 is raw Top20 MSE and corresponds to normalized 0.26780. This changes the reporting unit, not model training or predictions. Checks cover 78 independent methods and 29,016 pair predictions; shared notebook means and SDs agree exactly.

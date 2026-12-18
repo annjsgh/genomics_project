@@ -27,10 +27,10 @@ from gears.model import GEARS_Model
 from GEARS.interim_try.test_trans.models import build_model
 
 METHODS = {
-    "residual_sum": "保留 GEARS 求和及 pert_fuse；增加单层 SAB 的零初始化残差，单/双基因均启用。",
-    "interaction_only": "同样保留原路径，但 SAB 残差只用于双基因扰动，单基因预测严格不变。",
-    "output_lowrank": "冻结 GEARS；SAB 编码扰动集合，以训练集残差的低秩基底校正最终表达。",
-    "sum_mlp": "无 attention 消融：逐 token MLP 后求和，保留同样的零初始化残差位置和适配训练目标。",
+    "residual_sum": "Retain GEARS summation and pert_fuse; add a zero-initialized single-layer SAB residual for single and double perturbations.",
+    "interaction_only": "Retain the original path but apply SAB residuals only to double perturbations; single-gene predictions remain unchanged.",
+    "output_lowrank": "Freeze GEARS; use SAB to encode perturbation sets and correct expression through a low-rank basis of training residuals.",
+    "sum_mlp": "No-attention ablation: apply an MLP per token then sum, retaining the same zero-initialized residual location and adaptation target.",
 }
 ORIGINAL = BASE / "results/norman/gears_seed1"
 DATA = BASE / "demo/data"
@@ -252,19 +252,19 @@ def fit(method, config, state, data, train_idx, val_idx, baseline_pred, args):
     dump(run_dir / "run_info.json", info)
     (run_dir / "LOG.md").write_text(
         f"# {method}\n\n{METHODS[method]}\n\n"
-        f"- 划分 seed1；适配器初始化 seed0；冻结原 GEARS seed1 checkpoint。\n"
-        f"- 训练条件均值拟合；全基因 MSE + 训练 DE MSE + {args.penalty} × 残差 L2。"
-        "与原 GEARS 单细胞四次误差训练不同，不能单独归因于结构。\n"
-        f"- 可训练参数 {info['trainable_parameters']:,}；最多 {args.epochs} epochs，"
-        f"patience={args.patience}；实际 {epoch} epochs。\n"
-        f"- 初始预测通过与原 GEARS 数值一致性检查；epoch0 也参与选择。\n"
-        f"- 验证 DE MSE：{baseline_val:.8f} → {best_val:.8f}"
-        f"（改善 {improvement:.2f}%），最佳 epoch {best_epoch}。\n"
-        f"- 耗时 {info['elapsed_seconds']:.1f} 秒。\n"
-        "- 未使用测试集选择方法、epoch、权重或超参数。\n", encoding="utf-8")
+        f"- split seed1；adapter initialization seed0；frozen original GEARS seed1 checkpoint。\n"
+        f"- Fit training condition means；All-gene MSE + training DE MSE + {args.penalty} × residual L2。"
+        "This differs from original GEARS single-cell quartic-error training, so effects cannot be attributed to architecture alone.\n"
+        f"- Trainable parameters {info['trainable_parameters']:,}；at most {args.epochs} epochs，"
+        f"patience={args.patience}；actual {epoch} epochs。\n"
+        f"- Initial predictions match original GEARS numerically; epoch0 is also a selection candidate.\n"
+        f"- Validation DE MSE：{baseline_val:.8f} → {best_val:.8f}"
+        f"（improvement {improvement:.2f}%），best epoch {best_epoch}。\n"
+        f"- Elapsed {info['elapsed_seconds']:.1f} seconds。\n"
+        "- No test data select methods, epochs, weights, or hyperparameters.\n", encoding="utf-8")
     with (run_dir / "LOG.md").open("a", encoding="utf-8") as f:
-        f.write("- batch 位置校正：训练以 dummy control 前缀统一后续位置；验证混合首位/后续位；"
-                "测试依据原条件顺序、细胞数及实际 batch_size=32 精确加权残差。\n")
+        f.write("- Batch-position correction: prefix training batches with dummy control to use later positions; mix first/later positions during validation;"
+                "Weight test residuals exactly by original condition order, cell counts, and actual batch_size=32.\n")
     return model.eval(), info, run_dir
 
 
@@ -335,12 +335,12 @@ def main():
         info.update(status="complete", overall_test_metrics=overall)
         dump(run_dir / "run_info.json", info)
         with (run_dir / "LOG.md").open("a", encoding="utf-8") as f:
-            f.write(f"- 测试 DE MSE：{overall['mse_de']:.8f}；"
+            f.write(f"- Test DE MSE：{overall['mse_de']:.8f}；"
                     f"Top20 non-dropout DE MSE：{overall['mse_top20_de_non_dropout']:.8f}。\n")
-            f.write(f"- 测试全基因 MSE：{overall['mse']:.8f}；原 GEARS："
+            f.write(f"- Test all-gene MSE：{overall['mse']:.8f}；Original GEARS："
                     f"{float(paired['mse'].mean()):.8f}；"
-                    f"变化 {(overall['mse'] / float(paired['mse'].mean()) - 1) * 100:+.2f}%"
-                    "（正值为变差）。\n")
+                    f"change {(overall['mse'] / float(paired['mse'].mean()) - 1) * 100:+.2f}%"
+                    "（positive means worse）。\n")
         model.cpu()
     from GEARS.interim_try.test_trans.compare import main as compare
     compare()

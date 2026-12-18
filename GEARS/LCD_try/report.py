@@ -145,48 +145,48 @@ def write_markdown(summary, counts, models, seeds, output):
     def mean(scope, model, metric="mse_top20_de_non_dropout"):
         return float(indexed.loc[(scope, model), metric + "_mean"])
     base, mlp, state, iterative = [mean("all_test_pairs", model) for model in MAIN]
-    overall_finding = ("两种新增结构的整体 Top20 DE MSE 均未优于加性基础预测，也未超过原有 MLP residual。"
+    overall_finding = ("Neither new architecture improves overall Top20 DE MSE over the additive base or the existing MLP residual."
         if min(state, iterative) >= base and min(state, iterative) >= mlp else
-        "新增结构的整体效果需结合下列分组和对照比较，不能只看单个划分或局部子集。")
-    lines = ["# 迭代式潜在交互残差实验", "", "## 结果概览", "",
-        f"{overall_finding} 全部测试双扰动的 Top20 DE MSE：Additive + GEARS 为 {base:.6f}，"
-        f"原有 MLP residual 为 {mlp:.6f}，MLP + additive state 为 {state:.6f}，Iterative residual 为 {iterative:.6f}。",
-        f"全基因 MSE 分别为 {mean('all_test_pairs', 'additive_gears', 'mse'):.6f}、"
+        "Assess overall performance using the subgroup and control comparisons below, not a single split or local subset.")
+    lines = ["# Iterative latent-interaction residual experiments", "", "## Results overview", "",
+        f"{overall_finding} Top20 DE MSE on all test doubles: Additive + GEARS {base:.6f}，"
+        f"existing MLP residual {mlp:.6f}，MLP + additive state {state:.6f}，Iterative residual {iterative:.6f}。",
+        f"All-gene MSE values are respectively {mean('all_test_pairs', 'additive_gears', 'mse'):.6f}、"
         f"{mean('all_test_pairs', 'residual_mlp', 'mse'):.6f}、"
         f"{mean('all_test_pairs', 'mlp_state', 'mse'):.6f}、"
-        f"{mean('all_test_pairs', 'iterative_residual', 'mse'):.6f}；新增结构虽低于加性基础预测，仍未超过原有 MLP。", "",
-        f"改善主要出现在已见基因或单扰动观测齐全的组合：2/2 Seen 的基础预测、原 MLP、state MLP、迭代模型的 Top20 DE MSE "
-        f"分别为 {mean('combo_seen2', 'additive_gears'):.6f}、{mean('combo_seen2', 'residual_mlp'):.6f}、"
+        f"{mean('all_test_pairs', 'iterative_residual', 'mse'):.6f}；The new architectures improve on the additive base but not the existing MLP.", "",
+        f"Gains mainly occur for seen genes or pairs with both singles observed. On 2/2 Seen, Top20 DE MSE for the base, existing MLP, state MLP, and iterative model is "
+        f"respectively {mean('combo_seen2', 'additive_gears'):.6f}、{mean('combo_seen2', 'residual_mlp'):.6f}、"
         f"{mean('combo_seen2', 'mlp_state'):.6f}、{mean('combo_seen2', 'iterative_residual'):.6f}。"
-        f"Additive 可用子集上对应为 {mean('additive_subset', 'additive_gears'):.6f}、"
+        f"On the Additive-eligible subset, corresponding scores are {mean('additive_subset', 'additive_gears'):.6f}、"
         f"{mean('additive_subset', 'residual_mlp'):.6f}、{mean('additive_subset', 'mlp_state'):.6f}、"
         f"{mean('additive_subset', 'iterative_residual'):.6f}。",
-        f"未见基因组合的表现下降：1/2 Seen 中迭代模型为 {mean('combo_seen1', 'iterative_residual'):.6f}，"
-        f"基础预测为 {mean('combo_seen1', 'additive_gears'):.6f}；0/2 Seen 中为 "
-        f"{mean('combo_seen0', 'iterative_residual'):.6f} 对 {mean('combo_seen0', 'additive_gears'):.6f}。"
-        "这些结果体现了已见与未见基因之间的效果差异，局部子集改善没有转化为整体提升。", ""]
+        f"Performance declines for unseen genes: on 1/2 Seen, the iterative model scores {mean('combo_seen1', 'iterative_residual'):.6f}，"
+        f"the base scores {mean('combo_seen1', 'additive_gears'):.6f}；on 0/2 Seen the scores are "
+        f"{mean('combo_seen0', 'iterative_residual'):.6f} vs {mean('combo_seen0', 'additive_gears'):.6f}。"
+        "These results show different behavior for seen and unseen genes; subset gains do not translate into overall improvement.", ""]
     if {"mlp_state_fixed", "iterative_fixed"}.issubset(models):
-        lines += [f"迭代模型的整体 Top20 DE MSE 略低于无迭代 state MLP（{iterative:.6f} 对 {state:.6f}）。"
-            f"预设固定配置中，迭代与无迭代对应 {mean('all_test_pairs', 'iterative_fixed'):.6f} 和 "
+        lines += [f"Overall Top20 DE MSE is slightly lower for the iterative model than the noniterative state MLP（{iterative:.6f} vs {state:.6f}）。"
+            f"Under prespecified fixed configurations, iterative and noniterative scores are {mean('all_test_pairs', 'iterative_fixed'):.6f} and "
             f"{mean('all_test_pairs', 'mlp_state_fixed'):.6f}。"
-            "固定 eta 下由一次更新改为三次更新，也同时改变了有效更新时长，因此这组对照尚不足以单独确认迭代机制的增益。"
-            "以上为已锁定方案的描述性测试比较，没有据此作统计显著性或因果证明。", ""]
-    lines += ["## 实验与评价设置", "",
-        "基础预测为已有 Additive + GEARS，GEARS 参数冻结，不使用 GenePT 或 DepMap。",
-        "Additive + GEARS 与 Existing MLP residual 直接复用已有结果。",
-        "主方法的候选 checkpoint 按验证集全基因残差 MSE 早停，再在各划分内部按验证 Top20 DE MSE 选择配置。",
-        "`val all-gene` 行使用同一候选池按验证全基因 MSE 选配置；`fixed` 行是预先定义的配对消融。",
-        "所有模型和超参数仅依赖本划分训练/验证数据，测试结果只用于最终评价。",
-        "本模型是 LCD 启发的确定性迭代潜在交互网络；不包含扩散加噪、去噪训练或因果识别保证。",
-        f"表中数值是 {len(seeds)} 个划分的均值 ± 样本标准差；每个划分内先对扰动条件等权平均。",
-        "Pearson 和 R² 均基于相对训练 Control 均值的表达变化；DE 与全基因版本全部保存在 CSV。",
-        "归一化 Top20 MSE 为同一划分、同一双扰动范围的模型 MSE / No-change MSE，后者使用训练 Control 平均表达。", ""]
-    table_metrics = [("mse_top20_de_non_dropout", "Top20 DE MSE"), ("mse", "全基因 MSE"),
+            "At fixed eta, changing one update to three also changes effective update duration. This control therefore does not isolate the benefit of iteration itself."
+            "These are descriptive test comparisons of locked configurations, not statistical significance or causal claims.", ""]
+    lines += ["## Experiment and evaluation settings", "",
+        "The base is existing Additive + GEARS with frozen GEARS parameters and no GenePT or DepMap.",
+        "Reuse existing Additive + GEARS and Existing MLP residual results.",
+        "Candidate checkpoints use validation all-gene residual MSE for early stopping. Select main configurations within each split by validation Top20 DE MSE.",
+        "The `val all-gene` rows select from the same pool by validation all-gene MSE; `fixed` rows are prespecified paired ablations.",
+        "Models and hyperparameters use only the split's training/validation data. Test results are for final evaluation only.",
+        "This is an LCD-inspired deterministic iterative latent-interaction network, without diffusion noise, denoising training, or causal-identification guarantees.",
+        f"Table values summarize {len(seeds)} splits, reported as mean ± sample SD after equal averaging over conditions within each split.",
+        "Pearson and R² use changes from training Control means. Both DE and all-gene versions are retained in CSV files.",
+        "Normalized Top20 MSE is model MSE / No-change MSE for the same split and double-perturbation scope, with No-change using training Control mean expression.", ""]
+    table_metrics = [("mse_top20_de_non_dropout", "Top20 DE MSE"), ("mse", "All-gene MSE"),
                      ("pearson_delta_top20_de_non_dropout", "Top20 DE Pearson"),
                      ("r2_delta_top20_de_non_dropout", "Top20 DE R²")]
     for scope, title in SCOPES.items():
         frame = summary.loc[summary.scope.eq(scope)].set_index("model").reindex(models)
-        lines += [f"## {title}", "", "| 方法 | " + " | ".join(label for _, label in table_metrics) + " |",
+        lines += [f"## {title}", "", "| Method | " + " | ".join(label for _, label in table_metrics) + " |",
                   "|---|" + "---:|" * len(table_metrics)]
         for model, row in frame.iterrows():
             values = [f"{row[metric + '_mean']:.5f} ± {row[metric + '_std']:.5f}"
@@ -195,14 +195,14 @@ def write_markdown(summary, counts, models, seeds, output):
         lines.append("")
     overall = summary.loc[summary.scope.eq("all_test_pairs")].set_index("model")
     baseline = overall.loc["additive_gears", "mse_top20_de_non_dropout_mean"]
-    lines += ["## 相对加性基础预测的 Top20 DE 变化", "",
-              "下表描述已锁定模型的测试结果，不据此重新选超参数。改善比例为 1 − 方法均值 / 基础预测均值。", "",
-              "| 方法 | Top20 DE MSE 相对改善 |", "|---|---:|"]
+    lines += ["## Top20 DE changes relative to the additive base", "",
+              "The table describes test results for locked models without reselecting hyperparameters. Relative improvement is 1 − method mean / base mean.", "",
+              "| Method | Relative Top20 DE MSE improvement |", "|---|---:|"]
     for model in models:
         if model != "additive_gears":
             improvement = 100 * (1 - overall.loc[model, "mse_top20_de_non_dropout_mean"] / baseline)
             lines.append(f"| {NAMES.get(model, model)} | {improvement:.2f}% |")
-    lines += ["", "## 划分与测试条件数", "", "| seed | Train pairs | Validation pairs | Test pairs | Additive subset | 2/2 Seen | 1/2 Seen | 0/2 Seen |",
+    lines += ["", "## Split and test-condition counts", "", "| seed | Train pairs | Validation pairs | Test pairs | Additive subset | 2/2 Seen | 1/2 Seen | 0/2 Seen |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
     split = pd.read_csv(LEGACY / "split_counts.csv").set_index("seed")
     for _, row in counts.iterrows():
@@ -211,10 +211,10 @@ def write_markdown(summary, counts, models, seeds, output):
                   *[int(row[s]) for s in SCOPES]]
         # SCOPES order: all pairs, subset, seen2, seen1, seen0.
         lines.append("| " + " | ".join(map(str, values)) + " |")
-    lines += ["", "Seen 分类沿用 GEARS 官方划分；2/2 Seen 不等同于两个训练单扰动观测都齐全。",
-        "在缺少单扰动观测时，残差也可能修正 GEARS 单基因基础预测误差，不能全部解释为真实生物学非加性。",
-        "`comparison_each_seed.csv` 与 `comparison_summary.csv` 保留全基因 MSE/Pearson/R² 及 Top20 DE 指标；`selection_summary.csv` 记录每个划分的验证选择。",
-        "主图只显示四种主方法；全部选择规则与配对固定消融均保留在表格及 CSV 中。"]
+    lines += ["", "Seen groups follow official GEARS splits. 2/2 Seen does not imply both single perturbations were measured in training.",
+        "When singles are missing, residuals may also correct GEARS single-gene prediction errors and cannot all be interpreted as biological non-additivity.",
+        "`comparison_each_seed.csv` and `comparison_summary.csv` retain all-gene MSE/Pearson/R² and Top20 DE metrics; `selection_summary.csv` records validation selection for each split.",
+        "Main plots show four primary methods. Tables and CSV files retain all selection rules and paired fixed ablations."]
     (output / "results_summary_zh.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 

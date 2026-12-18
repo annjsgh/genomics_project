@@ -1,15 +1,15 @@
 # sum_mlp
 
-原求和 + 逐 token MLP 求和残差，冻结 GEARS；不使用 attention。
+Original summation + summed per-token MLP residual, with frozen GEARS and no attention.
 
-- 划分 seed2；适配器初始化 seed0；冻结对应 seed 的 GEARS checkpoint。
-- 训练条件均值拟合；全基因 MSE + 训练 DE MSE + 1.0 × 残差 L2。与原 GEARS 单细胞四次误差训练不同，不能单独归因于结构。
-- 可训练参数 12,608；最多 80 epochs，patience=15；实际 19 epochs。
-- 初始预测通过与原 GEARS 数值一致性检查；epoch0 也参与选择。
-- 验证 DE MSE：0.10221672 → 0.09314039（改善 8.88%），最佳 epoch 4。
-- 耗时 7.1 秒。
-- 未使用测试集选择方法、epoch、权重或超参数。
-- batch 位置校正：训练以 dummy control 前缀统一后续位置；验证混合首位/后续位；测试依据原条件顺序、细胞数及实际 GEARS batch_size 精确加权残差。
+- split seed2；adapter initialization seed0；frozen GEARS checkpoint from the corresponding seed。
+- Fit training condition means；All-gene MSE + training DE MSE + 1.0 × residual L2。This differs from original GEARS single-cell quartic-error training, so effects cannot be attributed to architecture alone.
+- Trainable parameters 12,608；at most 80 epochs，patience=15；actual 19 epochs。
+- Initial predictions match original GEARS numerically; epoch0 is also a selection candidate.
+- Validation DE MSE：0.10221672 → 0.09314039（improvement 8.88%），best epoch 4。
+- Elapsed 7.1 seconds。
+- No test data select methods, epochs, weights, or hyperparameters.
+- Batch-position correction: prefix training batches with dummy control to use later positions; mix first/later positions during validation;Weight test residuals exactly by original condition order, cell counts, and actual GEARS batch_size.
 - test mse: 0.00605994; GEARS: 0.00472301
 - test mse_de: 0.22217604; GEARS: 0.25458861
 - test pearson: 0.98336770; GEARS: 0.98661323
