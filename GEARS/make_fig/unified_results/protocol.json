@@ -1,0 +1,2144 @@
+{
+  "version": "unified-top20-test-doubles-v1",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "input_signature": [
+    {
+      "path": "additive_residual\\results\\bilinear\\seed1\\condition_means.npz",
+      "size": 9777383,
+      "mtime_ns": 1797039453848787200
+    },
+    {
+      "path": "additive_residual\\results\\bilinear\\seed2\\condition_means.npz",
+      "size": 11069936,
+      "mtime_ns": 1797039457425323900
+    },
+    {
+      "path": "additive_residual\\results\\bilinear\\seed3\\condition_means.npz",
+      "size": 10257302,
+      "mtime_ns": 1797039460728950000
+    },
+    {
+      "path": "additive_residual\\results\\bilinear\\seed4\\condition_means.npz",
+      "size": 10215884,
+      "mtime_ns": 1797039464140682800
+    },
+    {
+      "path": "additive_residual\\results\\bilinear\\seed5\\condition_means.npz",
+      "size": 10622492,
+      "mtime_ns": 1797039467662666200
+    },
+    {
+      "path": "additive_residual\\results\\kernel_ridge\\seed1\\condition_means.npz",
+      "size": 10996673,
+      "mtime_ns": 1797039454313788500
+    },
+    {
+      "path": "additive_residual\\results\\kernel_ridge\\seed2\\condition_means.npz",
+      "size": 12427287,
+      "mtime_ns": 1797039457926142100
+    },
+    {
+      "path": "additive_residual\\results\\kernel_ridge\\seed3\\condition_means.npz",
+      "size": 11503745,
+      "mtime_ns": 1797039461196636200
+    },
+    {
+      "path": "additive_residual\\results\\kernel_ridge\\seed4\\condition_means.npz",
+      "size": 11469297,
+      "mtime_ns": 1797039464620165500
+    },
+    {
+      "path": "additive_residual\\results\\kernel_ridge\\seed5\\condition_means.npz",
+      "size": 11889434,
+      "mtime_ns": 1797039468147666100
+    },
+    {
+      "path": "additive_residual\\results\\mean_residual\\seed1\\condition_means.npz",
+      "size": 10985192,
+      "mtime_ns": 1797039454757435200
+    },
+    {
+      "path": "additive_residual\\results\\mean_residual\\seed2\\condition_means.npz",
+      "size": 9235785,
+      "mtime_ns": 1797039458378067800
+    },
+    {
+      "path": "additive_residual\\results\\mean_residual\\seed3\\condition_means.npz",
+      "size": 11481220,
+      "mtime_ns": 1797039461660684400
+    },
+    {
+      "path": "additive_residual\\results\\mean_residual\\seed4\\condition_means.npz",
+      "size": 11485498,
+      "mtime_ns": 1797039465084529900
+    },
+    {
+      "path": "additive_residual\\results\\mean_residual\\seed5\\condition_means.npz",
+      "size": 8894826,
+      "mtime_ns": 1797039468565502200
+    },
+    {
+      "path": "additive_residual\\results\\mlp\\seed1\\condition_means.npz",
+      "size": 9791303,
+      "mtime_ns": 1797039452663177900
+    },
+    {
+      "path": "additive_residual\\results\\mlp\\seed2\\condition_means.npz",
+      "size": 11056059,
+      "mtime_ns": 1797039456122002800
+    },
+    {
+      "path": "additive_residual\\results\\mlp\\seed3\\condition_means.npz",
+      "size": 10236205,
+      "mtime_ns": 1797039459511017900
+    },
+    {
+      "path": "additive_residual\\results\\mlp\\seed4\\condition_means.npz",
+      "size": 10222785,
+      "mtime_ns": 1797039462938181100
+    },
+    {
+      "path": "additive_residual\\results\\mlp\\seed5\\condition_means.npz",
+      "size": 10627996,
+      "mtime_ns": 1797039466414931400
+    },
+    {
+      "path": "additive_residual\\results\\ridge\\seed1\\condition_means.npz",
+      "size": 9810047,
+      "mtime_ns": 1797039453271870900
+    },
+    {
+      "path": "additive_residual\\results\\ridge\\seed2\\condition_means.npz",
+      "size": 11072097,
+      "mtime_ns": 1797039456775544700
+    },
+    {
+      "path": "additive_residual\\results\\ridge\\seed3\\condition_means.npz",
+      "size": 10261010,
+      "mtime_ns": 1797039460120947900
+    },
+    {
+      "path": "additive_residual\\results\\ridge\\seed4\\condition_means.npz",
+      "size": 10246829,
+      "mtime_ns": 1797039463541917300
+    },
+    {
+      "path": "additive_residual\\results\\ridge\\seed5\\condition_means.npz",
+      "size": 10628356,
+      "mtime_ns": 1797039467038642600
+    },
+    {
+      "path": "additive_residual\\results\\set_transformer\\seed1\\condition_means.npz",
+      "size": 8168827,
+      "mtime_ns": 1797039452070741000
+    },
+    {
+      "path": "additive_residual\\results\\set_transformer\\seed2\\condition_means.npz",
+      "size": 11052476,
+      "mtime_ns": 1797039455470517900
+    },
+    {
+      "path": "additive_residual\\results\\set_transformer\\seed3\\condition_means.npz",
+      "size": 8595128,
+      "mtime_ns": 1797039458901067500
+    },
+    {
+      "path": "additive_residual\\results\\set_transformer\\seed4\\condition_means.npz",
+      "size": 10223984,
+      "mtime_ns": 1797039462321470100
+    },
+    {
+      "path": "additive_residual\\results\\set_transformer\\seed5\\condition_means.npz",
+      "size": 10612948,
+      "mtime_ns": 1797039465784147300
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed1\\condition_means.npz",
+      "size": 4538375,
+      "mtime_ns": 1797033414477948700
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed1\\coverage.csv",
+      "size": 9394,
+      "mtime_ns": 1797033414208663600
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed1\\training_single_means.npz",
+      "size": 550011,
+      "mtime_ns": 1797033414509742400
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed2\\condition_means.npz",
+      "size": 4996902,
+      "mtime_ns": 1797033416533654900
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed2\\coverage.csv",
+      "size": 10266,
+      "mtime_ns": 1797033416240024500
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed2\\training_single_means.npz",
+      "size": 610216,
+      "mtime_ns": 1797033416569492900
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed3\\condition_means.npz",
+      "size": 4646073,
+      "mtime_ns": 1797033417910674000
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed3\\coverage.csv",
+      "size": 9356,
+      "mtime_ns": 1797033417632877100
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed3\\training_single_means.npz",
+      "size": 496814,
+      "mtime_ns": 1797033417929593800
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed4\\condition_means.npz",
+      "size": 4698227,
+      "mtime_ns": 1797033419333814300
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed4\\coverage.csv",
+      "size": 9675,
+      "mtime_ns": 1797033419058711900
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed4\\training_single_means.npz",
+      "size": 588907,
+      "mtime_ns": 1797033419371653000
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed5\\condition_means.npz",
+      "size": 4952788,
+      "mtime_ns": 1797033420778396000
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed5\\coverage.csv",
+      "size": 10218,
+      "mtime_ns": 1797033420484554800
+    },
+    {
+      "path": "additive_withgreas_baseline\\results\\additive_gears_seed5\\training_single_means.npz",
+      "size": 617742,
+      "mtime_ns": 1797033420813113900
+    },
+    {
+      "path": "allgears_additive_baseline\\results\\allgears_additive_seed1\\condition_means.npz",
+      "size": 4575007,
+      "mtime_ns": 1797034536417554400
+    },
+    {
+      "path": "allgears_additive_baseline\\results\\allgears_additive_seed2\\condition_means.npz",
+      "size": 5033618,
+      "mtime_ns": 1797034538059636300
+    },
+    {
+      "path": "allgears_additive_baseline\\results\\allgears_additive_seed3\\condition_means.npz",
+      "size": 4650284,
+      "mtime_ns": 1797034539713926700
+    },
+    {
+      "path": "allgears_additive_baseline\\results\\allgears_additive_seed4\\condition_means.npz",
+      "size": 4723570,
+      "mtime_ns": 1797034541330263900
+    },
+    {
+      "path": "allgears_additive_baseline\\results\\allgears_additive_seed5\\condition_means.npz",
+      "size": 4978606,
+      "mtime_ns": 1797034543018182000
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__depmap\\seed1\\condition_means.npz",
+      "size": 8543018,
+      "mtime_ns": 1797346570680216500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__depmap\\seed2\\condition_means.npz",
+      "size": 9653631,
+      "mtime_ns": 1797346575067671400
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__depmap\\seed3\\condition_means.npz",
+      "size": 8907833,
+      "mtime_ns": 1797346579009291800
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__depmap\\seed4\\condition_means.npz",
+      "size": 8910281,
+      "mtime_ns": 1797346583210554500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__depmap\\seed5\\condition_means.npz",
+      "size": 9182139,
+      "mtime_ns": 1797346587617400600
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept\\seed1\\condition_means.npz",
+      "size": 8529971,
+      "mtime_ns": 1797346569761456400
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept\\seed2\\condition_means.npz",
+      "size": 9654272,
+      "mtime_ns": 1797346574001018700
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept\\seed3\\condition_means.npz",
+      "size": 8907378,
+      "mtime_ns": 1797346578030216400
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept\\seed4\\condition_means.npz",
+      "size": 8911047,
+      "mtime_ns": 1797346582150093600
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept\\seed5\\condition_means.npz",
+      "size": 9202085,
+      "mtime_ns": 1797346586549049500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept_depmap\\seed1\\condition_means.npz",
+      "size": 8536327,
+      "mtime_ns": 1797346568782392000
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept_depmap\\seed2\\condition_means.npz",
+      "size": 9652053,
+      "mtime_ns": 1797346572930164600
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept_depmap\\seed3\\condition_means.npz",
+      "size": 8907471,
+      "mtime_ns": 1797346577042712300
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept_depmap\\seed4\\condition_means.npz",
+      "size": 8911945,
+      "mtime_ns": 1797346581167666900
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__genept_depmap\\seed5\\condition_means.npz",
+      "size": 9192511,
+      "mtime_ns": 1797346585563576400
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__state_only\\seed1\\condition_means.npz",
+      "size": 8542981,
+      "mtime_ns": 1797346567813559700
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__state_only\\seed2\\condition_means.npz",
+      "size": 9655188,
+      "mtime_ns": 1797346571867696500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__state_only\\seed3\\condition_means.npz",
+      "size": 8915909,
+      "mtime_ns": 1797346576042669600
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__state_only\\seed4\\condition_means.npz",
+      "size": 8908401,
+      "mtime_ns": 1797346580184307600
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\kernel_ridge__state_only\\seed5\\condition_means.npz",
+      "size": 9215628,
+      "mtime_ns": 1797346584511280900
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__depmap\\seed1\\condition_means.npz",
+      "size": 7344884,
+      "mtime_ns": 1797346571234354500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__depmap\\seed2\\condition_means.npz",
+      "size": 6462467,
+      "mtime_ns": 1797346575454139100
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__depmap\\seed3\\condition_means.npz",
+      "size": 7661362,
+      "mtime_ns": 1797346579580202000
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__depmap\\seed4\\condition_means.npz",
+      "size": 7660927,
+      "mtime_ns": 1797346583824035900
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__depmap\\seed5\\condition_means.npz",
+      "size": 7948798,
+      "mtime_ns": 1797346588249180100
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept\\seed1\\condition_means.npz",
+      "size": 7341290,
+      "mtime_ns": 1797346570300081400
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept\\seed2\\condition_means.npz",
+      "size": 8280551,
+      "mtime_ns": 1797346574629200000
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept\\seed3\\condition_means.npz",
+      "size": 7657728,
+      "mtime_ns": 1797346578601025500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept\\seed4\\condition_means.npz",
+      "size": 7658071,
+      "mtime_ns": 1797346582758143500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept\\seed5\\condition_means.npz",
+      "size": 7949693,
+      "mtime_ns": 1797346587146839900
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept_depmap\\seed1\\condition_means.npz",
+      "size": 7340587,
+      "mtime_ns": 1797346569352741400
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept_depmap\\seed2\\condition_means.npz",
+      "size": 8271181,
+      "mtime_ns": 1797346573562543100
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept_depmap\\seed3\\condition_means.npz",
+      "size": 7666694,
+      "mtime_ns": 1797346577613521500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept_depmap\\seed4\\condition_means.npz",
+      "size": 7658444,
+      "mtime_ns": 1797346581738485200
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__genept_depmap\\seed5\\condition_means.npz",
+      "size": 7949070,
+      "mtime_ns": 1797346586134307000
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__state_only\\seed1\\condition_means.npz",
+      "size": 7340794,
+      "mtime_ns": 1797346568382397600
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__state_only\\seed2\\condition_means.npz",
+      "size": 8275961,
+      "mtime_ns": 1797346572492719000
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__state_only\\seed3\\condition_means.npz",
+      "size": 7649537,
+      "mtime_ns": 1797346576632326800
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__state_only\\seed4\\condition_means.npz",
+      "size": 7663770,
+      "mtime_ns": 1797346580761593500
+    },
+    {
+      "path": "combine_all\\experiments\\pca_g32_d32\\results\\mlp__state_only\\seed5\\condition_means.npz",
+      "size": 7951987,
+      "mtime_ns": 1797346585127049100
+    },
+    {
+      "path": "demo\\data\\norman\\perturb_processed.h5ad",
+      "size": 2228610012,
+      "mtime_ns": 1794151121590905400
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_1_0.75.pkl",
+      "size": 3815,
+      "mtime_ns": 1794152137360912300
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_1_0.75_subgroup.pkl",
+      "size": 3007,
+      "mtime_ns": 1794152137334748900
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_2_0.75.pkl",
+      "size": 3815,
+      "mtime_ns": 1794471735106293200
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_2_0.75_subgroup.pkl",
+      "size": 2509,
+      "mtime_ns": 1794471735084294100
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_3_0.75.pkl",
+      "size": 3815,
+      "mtime_ns": 1794474768659172900
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_3_0.75_subgroup.pkl",
+      "size": 3444,
+      "mtime_ns": 1794474768639976500
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_4_0.75.pkl",
+      "size": 3815,
+      "mtime_ns": 1794507691383890000
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_4_0.75_subgroup.pkl",
+      "size": 2763,
+      "mtime_ns": 1794507691362641400
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_5_0.75.pkl",
+      "size": 3815,
+      "mtime_ns": 1794510786722866400
+    },
+    {
+      "path": "demo\\data\\norman\\splits\\norman_simulation_5_0.75_subgroup.pkl",
+      "size": 3271,
+      "mtime_ns": 1794510786703811500
+    },
+    {
+      "path": "eda\\gi_data\\pair_gi_annotations.csv",
+      "size": 2402,
+      "mtime_ns": 1797471154702865900
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_pair\\seed1\\condition_means.npz",
+      "size": 8542269,
+      "mtime_ns": 1797313899382138500
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_pair\\seed2\\condition_means.npz",
+      "size": 9654777,
+      "mtime_ns": 1797313901073433600
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_pair\\seed3\\condition_means.npz",
+      "size": 8906973,
+      "mtime_ns": 1797313902677588200
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_pair\\seed4\\condition_means.npz",
+      "size": 8895569,
+      "mtime_ns": 1797313904271247500
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_pair\\seed5\\condition_means.npz",
+      "size": 9210413,
+      "mtime_ns": 1797313905877518800
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_state\\seed1\\condition_means.npz",
+      "size": 8542981,
+      "mtime_ns": 1797313899024518100
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_state\\seed2\\condition_means.npz",
+      "size": 9655188,
+      "mtime_ns": 1797313900701321700
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_state\\seed3\\condition_means.npz",
+      "size": 8915909,
+      "mtime_ns": 1797313902300477800
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_state\\seed4\\condition_means.npz",
+      "size": 8908401,
+      "mtime_ns": 1797313903890043900
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\kernel_ridge_state\\seed5\\condition_means.npz",
+      "size": 9215628,
+      "mtime_ns": 1797313905506677000
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_pair\\seed1\\condition_means.npz",
+      "size": 8537804,
+      "mtime_ns": 1797313898673399700
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_pair\\seed2\\condition_means.npz",
+      "size": 9641082,
+      "mtime_ns": 1797313900319237100
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_pair\\seed3\\condition_means.npz",
+      "size": 8902285,
+      "mtime_ns": 1797313901944234700
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_pair\\seed4\\condition_means.npz",
+      "size": 8919208,
+      "mtime_ns": 1797313903540017600
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_pair\\seed5\\condition_means.npz",
+      "size": 9200617,
+      "mtime_ns": 1797313905144204100
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_state\\seed1\\condition_means.npz",
+      "size": 8538014,
+      "mtime_ns": 1797313898327656900
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_state\\seed2\\condition_means.npz",
+      "size": 9640100,
+      "mtime_ns": 1797313899939024300
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_state\\seed3\\condition_means.npz",
+      "size": 8901834,
+      "mtime_ns": 1797313901583749400
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_state\\seed4\\condition_means.npz",
+      "size": 8919626,
+      "mtime_ns": 1797313903185872700
+    },
+    {
+      "path": "LCD_try\\RBF_and_ridge\\results\\ridge_state\\seed5\\condition_means.npz",
+      "size": 9200693,
+      "mtime_ns": 1797313904779570700
+    },
+    {
+      "path": "LCD_try\\results\\iterative_allgene\\seed1\\condition_means.npz",
+      "size": 7340423,
+      "mtime_ns": 1797308889772948500
+    },
+    {
+      "path": "LCD_try\\results\\iterative_allgene\\seed2\\condition_means.npz",
+      "size": 8287167,
+      "mtime_ns": 1797308892889168300
+    },
+    {
+      "path": "LCD_try\\results\\iterative_allgene\\seed3\\condition_means.npz",
+      "size": 7655615,
+      "mtime_ns": 1797308896170140700
+    },
+    {
+      "path": "LCD_try\\results\\iterative_allgene\\seed4\\condition_means.npz",
+      "size": 7666653,
+      "mtime_ns": 1797308899300097000
+    },
+    {
+      "path": "LCD_try\\results\\iterative_allgene\\seed5\\condition_means.npz",
+      "size": 7962404,
+      "mtime_ns": 1797308902459420200
+    },
+    {
+      "path": "LCD_try\\results\\iterative_fixed\\seed1\\condition_means.npz",
+      "size": 7339981,
+      "mtime_ns": 1797308890260119100
+    },
+    {
+      "path": "LCD_try\\results\\iterative_fixed\\seed2\\condition_means.npz",
+      "size": 8282531,
+      "mtime_ns": 1797308893438973400
+    },
+    {
+      "path": "LCD_try\\results\\iterative_fixed\\seed3\\condition_means.npz",
+      "size": 7664913,
+      "mtime_ns": 1797308896678075000
+    },
+    {
+      "path": "LCD_try\\results\\iterative_fixed\\seed4\\condition_means.npz",
+      "size": 7669298,
+      "mtime_ns": 1797308899814769100
+    },
+    {
+      "path": "LCD_try\\results\\iterative_fixed\\seed5\\condition_means.npz",
+      "size": 7965789,
+      "mtime_ns": 1797308902988844600
+    },
+    {
+      "path": "LCD_try\\results\\iterative_residual\\seed1\\condition_means.npz",
+      "size": 7351829,
+      "mtime_ns": 1797308889272865300
+    },
+    {
+      "path": "LCD_try\\results\\iterative_residual\\seed2\\condition_means.npz",
+      "size": 8282594,
+      "mtime_ns": 1797308892339362100
+    },
+    {
+      "path": "LCD_try\\results\\iterative_residual\\seed3\\condition_means.npz",
+      "size": 7676087,
+      "mtime_ns": 1797308895659927300
+    },
+    {
+      "path": "LCD_try\\results\\iterative_residual\\seed4\\condition_means.npz",
+      "size": 7683261,
+      "mtime_ns": 1797308898788806500
+    },
+    {
+      "path": "LCD_try\\results\\iterative_residual\\seed5\\condition_means.npz",
+      "size": 7947058,
+      "mtime_ns": 1797308901926154700
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state\\seed1\\condition_means.npz",
+      "size": 7365167,
+      "mtime_ns": 1797308890751816400
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state\\seed2\\condition_means.npz",
+      "size": 8286790,
+      "mtime_ns": 1797308893989097500
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state\\seed3\\condition_means.npz",
+      "size": 7680261,
+      "mtime_ns": 1797308897188735000
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state\\seed4\\condition_means.npz",
+      "size": 7677257,
+      "mtime_ns": 1797308900326213200
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state\\seed5\\condition_means.npz",
+      "size": 7969169,
+      "mtime_ns": 1797308903517726100
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_allgene\\seed1\\condition_means.npz",
+      "size": 7350111,
+      "mtime_ns": 1797308891243773000
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_allgene\\seed2\\condition_means.npz",
+      "size": 8287491,
+      "mtime_ns": 1797308894538895600
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_allgene\\seed3\\condition_means.npz",
+      "size": 7669689,
+      "mtime_ns": 1797308897713890900
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_allgene\\seed4\\condition_means.npz",
+      "size": 7677257,
+      "mtime_ns": 1797308900826216100
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_allgene\\seed5\\condition_means.npz",
+      "size": 7955515,
+      "mtime_ns": 1797308904046812000
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_fixed\\seed1\\condition_means.npz",
+      "size": 7350168,
+      "mtime_ns": 1797308891731564100
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_fixed\\seed2\\condition_means.npz",
+      "size": 8291988,
+      "mtime_ns": 1797308895089036300
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_fixed\\seed3\\condition_means.npz",
+      "size": 7658277,
+      "mtime_ns": 1797308898226382100
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_fixed\\seed4\\condition_means.npz",
+      "size": 7682102,
+      "mtime_ns": 1797308901338812500
+    },
+    {
+      "path": "LCD_try\\results\\mlp_state_fixed\\seed5\\condition_means.npz",
+      "size": 7969818,
+      "mtime_ns": 1797308904580167600
+    },
+    {
+      "path": "make_fig\\unified_reporting.py",
+      "size": 36580,
+      "mtime_ns": 1797555598355635100
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8543665,
+      "mtime_ns": 1797297501972129000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9651320,
+      "mtime_ns": 1797297507403462100
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8917000,
+      "mtime_ns": 1797297512984863400
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8904421,
+      "mtime_ns": 1797297518579365000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9213829,
+      "mtime_ns": 1797297524259706700
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\mlp\\seed1\\condition_means.npz",
+      "size": 7345261,
+      "mtime_ns": 1797297501629304500
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\mlp\\seed2\\condition_means.npz",
+      "size": 8285310,
+      "mtime_ns": 1797297507018017700
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\mlp\\seed3\\condition_means.npz",
+      "size": 7668161,
+      "mtime_ns": 1797297512605526600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\mlp\\seed4\\condition_means.npz",
+      "size": 7662167,
+      "mtime_ns": 1797297518195342800
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\mlp\\seed5\\condition_means.npz",
+      "size": 7949494,
+      "mtime_ns": 1797297523868505100
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\ridge\\seed1\\condition_means.npz",
+      "size": 8537765,
+      "mtime_ns": 1797297502321987600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\ridge\\seed2\\condition_means.npz",
+      "size": 9640560,
+      "mtime_ns": 1797297507797158700
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\ridge\\seed3\\condition_means.npz",
+      "size": 8902639,
+      "mtime_ns": 1797297513364659700
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\ridge\\seed4\\condition_means.npz",
+      "size": 8918501,
+      "mtime_ns": 1797297518955576500
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\ridge\\seed5\\condition_means.npz",
+      "size": 9200334,
+      "mtime_ns": 1797297524648241400
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\set_transformer\\seed1\\condition_means.npz",
+      "size": 5715152,
+      "mtime_ns": 1797297501144982200
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\set_transformer\\seed2\\condition_means.npz",
+      "size": 6462467,
+      "mtime_ns": 1797297506472185000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\set_transformer\\seed3\\condition_means.npz",
+      "size": 7651529,
+      "mtime_ns": 1797297512030738000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\set_transformer\\seed4\\condition_means.npz",
+      "size": 7656484,
+      "mtime_ns": 1797297517626343800
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_depmap\\set_transformer\\seed5\\condition_means.npz",
+      "size": 7934137,
+      "mtime_ns": 1797297523335133800
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8543423,
+      "mtime_ns": 1797297500488917900
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9652108,
+      "mtime_ns": 1797297505742986700
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8914768,
+      "mtime_ns": 1797297510822251600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8927657,
+      "mtime_ns": 1797297516696024200
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9214461,
+      "mtime_ns": 1797297522401397600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\mlp\\seed1\\condition_means.npz",
+      "size": 7340580,
+      "mtime_ns": 1797297500126447600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\mlp\\seed2\\condition_means.npz",
+      "size": 8282730,
+      "mtime_ns": 1797297505351285800
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\mlp\\seed3\\condition_means.npz",
+      "size": 7640991,
+      "mtime_ns": 1797297510451337200
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\mlp\\seed4\\condition_means.npz",
+      "size": 7658808,
+      "mtime_ns": 1797297516305553500
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\mlp\\seed5\\condition_means.npz",
+      "size": 7951022,
+      "mtime_ns": 1797297521997263400
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\ridge\\seed1\\condition_means.npz",
+      "size": 8538174,
+      "mtime_ns": 1797297500839095300
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\ridge\\seed2\\condition_means.npz",
+      "size": 9640174,
+      "mtime_ns": 1797297506134878000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\ridge\\seed3\\condition_means.npz",
+      "size": 8902337,
+      "mtime_ns": 1797297511329431000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\ridge\\seed4\\condition_means.npz",
+      "size": 8918908,
+      "mtime_ns": 1797297517087758600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\ridge\\seed5\\condition_means.npz",
+      "size": 9199832,
+      "mtime_ns": 1797297522793045500
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\set_transformer\\seed1\\condition_means.npz",
+      "size": 7331181,
+      "mtime_ns": 1797297499645605300
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\set_transformer\\seed2\\condition_means.npz",
+      "size": 8265989,
+      "mtime_ns": 1797297504793020600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\set_transformer\\seed3\\condition_means.npz",
+      "size": 7651277,
+      "mtime_ns": 1797297509938875000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\set_transformer\\seed4\\condition_means.npz",
+      "size": 7649515,
+      "mtime_ns": 1797297515768287400
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept\\set_transformer\\seed5\\condition_means.npz",
+      "size": 7935288,
+      "mtime_ns": 1797297521459706200
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8543694,
+      "mtime_ns": 1797297498811664000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9650104,
+      "mtime_ns": 1797297503851480500
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8915003,
+      "mtime_ns": 1797297509030658400
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8908462,
+      "mtime_ns": 1797297514864299600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9184935,
+      "mtime_ns": 1797297520521364400
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\mlp\\seed1\\condition_means.npz",
+      "size": 7341927,
+      "mtime_ns": 1797297498463974100
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\mlp\\seed2\\condition_means.npz",
+      "size": 8281973,
+      "mtime_ns": 1797297503468022800
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\mlp\\seed3\\condition_means.npz",
+      "size": 7638445,
+      "mtime_ns": 1797297508671202600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\mlp\\seed4\\condition_means.npz",
+      "size": 7656954,
+      "mtime_ns": 1797297514467983100
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\mlp\\seed5\\condition_means.npz",
+      "size": 7949815,
+      "mtime_ns": 1797297520113707900
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\ridge\\seed1\\condition_means.npz",
+      "size": 8538346,
+      "mtime_ns": 1797297499159659500
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\ridge\\seed2\\condition_means.npz",
+      "size": 9640906,
+      "mtime_ns": 1797297504248189100
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\ridge\\seed3\\condition_means.npz",
+      "size": 8902985,
+      "mtime_ns": 1797297509418192900
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\ridge\\seed4\\condition_means.npz",
+      "size": 8918547,
+      "mtime_ns": 1797297515246137200
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\ridge\\seed5\\condition_means.npz",
+      "size": 9200086,
+      "mtime_ns": 1797297520918333600
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\set_transformer\\seed1\\condition_means.npz",
+      "size": 5715152,
+      "mtime_ns": 1797297497983868700
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\set_transformer\\seed2\\condition_means.npz",
+      "size": 8262032,
+      "mtime_ns": 1797297502926336000
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\set_transformer\\seed3\\condition_means.npz",
+      "size": 6007613,
+      "mtime_ns": 1797297508172340500
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\set_transformer\\seed4\\condition_means.npz",
+      "size": 7652019,
+      "mtime_ns": 1797297513946176900
+    },
+    {
+      "path": "new_embeddings\\experiments\\pca_32\\results\\gears_genept_depmap\\set_transformer\\seed5\\condition_means.npz",
+      "size": 7929059,
+      "mtime_ns": 1797297519568024500
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8546321,
+      "mtime_ns": 1797306948803984700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9635929,
+      "mtime_ns": 1797306955120297800
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8909212,
+      "mtime_ns": 1797306960582920900
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8905915,
+      "mtime_ns": 1797306966765092300
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9179633,
+      "mtime_ns": 1797306973374787700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\mlp\\seed1\\condition_means.npz",
+      "size": 7324745,
+      "mtime_ns": 1797306948375901800
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\mlp\\seed2\\condition_means.npz",
+      "size": 6462467,
+      "mtime_ns": 1797306954653649700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\mlp\\seed3\\condition_means.npz",
+      "size": 7650511,
+      "mtime_ns": 1797306960159285700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\mlp\\seed4\\condition_means.npz",
+      "size": 7657091,
+      "mtime_ns": 1797306966320302600
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\mlp\\seed5\\condition_means.npz",
+      "size": 7933987,
+      "mtime_ns": 1797306972924463000
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\ridge\\seed1\\condition_means.npz",
+      "size": 8539041,
+      "mtime_ns": 1797306949203595600
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\ridge\\seed2\\condition_means.npz",
+      "size": 6462467,
+      "mtime_ns": 1797306955491113400
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\ridge\\seed3\\condition_means.npz",
+      "size": 6007613,
+      "mtime_ns": 1797306960924462500
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\ridge\\seed4\\condition_means.npz",
+      "size": 8920477,
+      "mtime_ns": 1797306967177707300
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\ridge\\seed5\\condition_means.npz",
+      "size": 9201079,
+      "mtime_ns": 1797306973811915700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\set_transformer\\seed1\\condition_means.npz",
+      "size": 7324533,
+      "mtime_ns": 1797306947799447600
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\set_transformer\\seed2\\condition_means.npz",
+      "size": 8279350,
+      "mtime_ns": 1797306954258803800
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\set_transformer\\seed3\\condition_means.npz",
+      "size": 6007613,
+      "mtime_ns": 1797306959536954200
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\set_transformer\\seed4\\condition_means.npz",
+      "size": 7652432,
+      "mtime_ns": 1797306965716106900
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_depmap\\set_transformer\\seed5\\condition_means.npz",
+      "size": 7932348,
+      "mtime_ns": 1797306972295304900
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8536983,
+      "mtime_ns": 1797306946820461400
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9633901,
+      "mtime_ns": 1797306953057994400
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8914943,
+      "mtime_ns": 1797306958724596100
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8914017,
+      "mtime_ns": 1797306964699468100
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9197027,
+      "mtime_ns": 1797306971248008000
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\mlp\\seed1\\condition_means.npz",
+      "size": 7331857,
+      "mtime_ns": 1797306946403477800
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\mlp\\seed2\\condition_means.npz",
+      "size": 8276647,
+      "mtime_ns": 1797306952591294100
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\mlp\\seed3\\condition_means.npz",
+      "size": 7651649,
+      "mtime_ns": 1797306958286934000
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\mlp\\seed4\\condition_means.npz",
+      "size": 7651763,
+      "mtime_ns": 1797306964261949600
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\mlp\\seed5\\condition_means.npz",
+      "size": 7944439,
+      "mtime_ns": 1797306970783183500
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\ridge\\seed1\\condition_means.npz",
+      "size": 8538755,
+      "mtime_ns": 1797306947227473200
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\ridge\\seed2\\condition_means.npz",
+      "size": 9642092,
+      "mtime_ns": 1797306953528617900
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\ridge\\seed3\\condition_means.npz",
+      "size": 8904114,
+      "mtime_ns": 1797306959166094100
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\ridge\\seed4\\condition_means.npz",
+      "size": 8920208,
+      "mtime_ns": 1797306965114128700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\ridge\\seed5\\condition_means.npz",
+      "size": 9200920,
+      "mtime_ns": 1797306971695271100
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\set_transformer\\seed1\\condition_means.npz",
+      "size": 7328884,
+      "mtime_ns": 1797306945820236200
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\set_transformer\\seed2\\condition_means.npz",
+      "size": 8269896,
+      "mtime_ns": 1797306951970263400
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\set_transformer\\seed3\\condition_means.npz",
+      "size": 6007613,
+      "mtime_ns": 1797306957686942400
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\set_transformer\\seed4\\condition_means.npz",
+      "size": 7655248,
+      "mtime_ns": 1797306963648480600
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept\\set_transformer\\seed5\\condition_means.npz",
+      "size": 7937841,
+      "mtime_ns": 1797306970181984700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8545076,
+      "mtime_ns": 1797306944847314300
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9636281,
+      "mtime_ns": 1797306951015522200
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8916426,
+      "mtime_ns": 1797306956980961000
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8913876,
+      "mtime_ns": 1797306962611951300
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9192372,
+      "mtime_ns": 1797306969082639600
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\mlp\\seed1\\condition_means.npz",
+      "size": 7328762,
+      "mtime_ns": 1797306944420320700
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\mlp\\seed2\\condition_means.npz",
+      "size": 8276490,
+      "mtime_ns": 1797306950524435600
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\mlp\\seed3\\condition_means.npz",
+      "size": 7647533,
+      "mtime_ns": 1797306956549420200
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\mlp\\seed4\\condition_means.npz",
+      "size": 7648083,
+      "mtime_ns": 1797306962166113900
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\mlp\\seed5\\condition_means.npz",
+      "size": 7925143,
+      "mtime_ns": 1797306968581212500
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\ridge\\seed1\\condition_means.npz",
+      "size": 8538938,
+      "mtime_ns": 1797306945258080900
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\ridge\\seed2\\condition_means.npz",
+      "size": 6462467,
+      "mtime_ns": 1797306951370285800
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\ridge\\seed3\\condition_means.npz",
+      "size": 6007613,
+      "mtime_ns": 1797306957316088200
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\ridge\\seed4\\condition_means.npz",
+      "size": 8920608,
+      "mtime_ns": 1797306963047499400
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\ridge\\seed5\\condition_means.npz",
+      "size": 9201201,
+      "mtime_ns": 1797306969528553300
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\set_transformer\\seed1\\condition_means.npz",
+      "size": 7332025,
+      "mtime_ns": 1797306943798293800
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\set_transformer\\seed2\\condition_means.npz",
+      "size": 8284402,
+      "mtime_ns": 1797306949883182500
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\set_transformer\\seed3\\condition_means.npz",
+      "size": 6007613,
+      "mtime_ns": 1797306955932950500
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\set_transformer\\seed4\\condition_means.npz",
+      "size": 7651850,
+      "mtime_ns": 1797306961591125000
+    },
+    {
+      "path": "new_embeddings\\no_pca\\experiment\\results\\gears_genept_depmap\\set_transformer\\seed5\\condition_means.npz",
+      "size": 7930597,
+      "mtime_ns": 1797306967915769200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8542716,
+      "mtime_ns": 1797298865149426600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9650313,
+      "mtime_ns": 1797298876061698000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8917146,
+      "mtime_ns": 1797298888323865400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8907577,
+      "mtime_ns": 1797298899783577800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9186164,
+      "mtime_ns": 1797298911269887900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__mlp\\seed1\\condition_means.npz",
+      "size": 7344181,
+      "mtime_ns": 1797298865636201700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__mlp\\seed2\\condition_means.npz",
+      "size": 8285308,
+      "mtime_ns": 1797298876608698700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__mlp\\seed3\\condition_means.npz",
+      "size": 7668161,
+      "mtime_ns": 1797298888829865700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__mlp\\seed4\\condition_means.npz",
+      "size": 7659513,
+      "mtime_ns": 1797298900282270400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__mlp\\seed5\\condition_means.npz",
+      "size": 7953724,
+      "mtime_ns": 1797298911785708200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__ridge\\seed1\\condition_means.npz",
+      "size": 8538058,
+      "mtime_ns": 1797298865980411100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__ridge\\seed2\\condition_means.npz",
+      "size": 9640940,
+      "mtime_ns": 1797298876992514800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__ridge\\seed3\\condition_means.npz",
+      "size": 8902770,
+      "mtime_ns": 1797298889198719600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__ridge\\seed4\\condition_means.npz",
+      "size": 8918727,
+      "mtime_ns": 1797298900651055300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__ridge\\seed5\\condition_means.npz",
+      "size": 9200083,
+      "mtime_ns": 1797298912165690300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__set_transformer\\seed1\\condition_means.npz",
+      "size": 7317888,
+      "mtime_ns": 1797298866460099600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__set_transformer\\seed2\\condition_means.npz",
+      "size": 8281317,
+      "mtime_ns": 1797298877533447500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__set_transformer\\seed3\\condition_means.npz",
+      "size": 7651972,
+      "mtime_ns": 1797298889699720600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__set_transformer\\seed4\\condition_means.npz",
+      "size": 7652790,
+      "mtime_ns": 1797298901154054700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_depmap__set_transformer\\seed5\\condition_means.npz",
+      "size": 7934137,
+      "mtime_ns": 1797298912679381400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8542662,
+      "mtime_ns": 1797298866810789400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9653051,
+      "mtime_ns": 1797298877917873600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8914689,
+      "mtime_ns": 1797298890062719400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8927224,
+      "mtime_ns": 1797298901509807200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9215473,
+      "mtime_ns": 1797298913047879200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__mlp\\seed1\\condition_means.npz",
+      "size": 7346020,
+      "mtime_ns": 1797298867292692000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__mlp\\seed2\\condition_means.npz",
+      "size": 8280401,
+      "mtime_ns": 1797298878460230000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__mlp\\seed3\\condition_means.npz",
+      "size": 7670252,
+      "mtime_ns": 1797298890561424500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__mlp\\seed4\\condition_means.npz",
+      "size": 7658808,
+      "mtime_ns": 1797298902012457900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__mlp\\seed5\\condition_means.npz",
+      "size": 7953085,
+      "mtime_ns": 1797298913561622400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__ridge\\seed1\\condition_means.npz",
+      "size": 8538241,
+      "mtime_ns": 1797298867637399100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__ridge\\seed2\\condition_means.npz",
+      "size": 9639838,
+      "mtime_ns": 1797298878844253400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__ridge\\seed3\\condition_means.npz",
+      "size": 8902125,
+      "mtime_ns": 1797298890925215700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__ridge\\seed4\\condition_means.npz",
+      "size": 8919334,
+      "mtime_ns": 1797298902377459200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__ridge\\seed5\\condition_means.npz",
+      "size": 9199428,
+      "mtime_ns": 1797298913940416300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__set_transformer\\seed1\\condition_means.npz",
+      "size": 7342874,
+      "mtime_ns": 1797298868124064100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__set_transformer\\seed2\\condition_means.npz",
+      "size": 8283617,
+      "mtime_ns": 1797298879385254000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__set_transformer\\seed3\\condition_means.npz",
+      "size": 7653149,
+      "mtime_ns": 1797298891425216000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__set_transformer\\seed4\\condition_means.npz",
+      "size": 7655740,
+      "mtime_ns": 1797298902887175500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept__set_transformer\\seed5\\condition_means.npz",
+      "size": 7935288,
+      "mtime_ns": 1797298914472408000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8542909,
+      "mtime_ns": 1797298868470779000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9651236,
+      "mtime_ns": 1797298879773105700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8916417,
+      "mtime_ns": 1797298891782866900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8909221,
+      "mtime_ns": 1797298903258176100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9190182,
+      "mtime_ns": 1797298914856139200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__mlp\\seed1\\condition_means.npz",
+      "size": 7341429,
+      "mtime_ns": 1797298868949207700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__mlp\\seed2\\condition_means.npz",
+      "size": 8286777,
+      "mtime_ns": 1797298880314907200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__mlp\\seed3\\condition_means.npz",
+      "size": 7672324,
+      "mtime_ns": 1797298892300908400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__mlp\\seed4\\condition_means.npz",
+      "size": 7662688,
+      "mtime_ns": 1797298903763176200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__mlp\\seed5\\condition_means.npz",
+      "size": 7949231,
+      "mtime_ns": 1797298915372986200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__ridge\\seed1\\condition_means.npz",
+      "size": 8538072,
+      "mtime_ns": 1797298869294004000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__ridge\\seed2\\condition_means.npz",
+      "size": 9641026,
+      "mtime_ns": 1797298880699906900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__ridge\\seed3\\condition_means.npz",
+      "size": 8902522,
+      "mtime_ns": 1797298892691908500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__ridge\\seed4\\condition_means.npz",
+      "size": 8919163,
+      "mtime_ns": 1797298904135169100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__ridge\\seed5\\condition_means.npz",
+      "size": 9199786,
+      "mtime_ns": 1797298915760995300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__set_transformer\\seed1\\condition_means.npz",
+      "size": 7336663,
+      "mtime_ns": 1797298869776004000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__set_transformer\\seed2\\condition_means.npz",
+      "size": 8283542,
+      "mtime_ns": 1797298881238820200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__set_transformer\\seed3\\condition_means.npz",
+      "size": 7652325,
+      "mtime_ns": 1797298893220433000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__set_transformer\\seed4\\condition_means.npz",
+      "size": 7656408,
+      "mtime_ns": 1797298904638671800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__gears_genept_depmap__set_transformer\\seed5\\condition_means.npz",
+      "size": 7934444,
+      "mtime_ns": 1797298916278730000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__validation_best\\seed1\\condition_means.npz",
+      "size": 7341429,
+      "mtime_ns": 1797298870240092600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__validation_best\\seed2\\condition_means.npz",
+      "size": 8283542,
+      "mtime_ns": 1797298881759819900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__validation_best\\seed3\\condition_means.npz",
+      "size": 7672324,
+      "mtime_ns": 1797298893706489900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__validation_best\\seed4\\condition_means.npz",
+      "size": 7662688,
+      "mtime_ns": 1797298905129680800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\all_gene__validation_best\\seed5\\condition_means.npz",
+      "size": 7949231,
+      "mtime_ns": 1797298916780730900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8542706,
+      "mtime_ns": 1797298870587655600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9652263,
+      "mtime_ns": 1797298882143821400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8915370,
+      "mtime_ns": 1797298894067486000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8907577,
+      "mtime_ns": 1797298905487672000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9186164,
+      "mtime_ns": 1797298917158729500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__mlp\\seed1\\condition_means.npz",
+      "size": 7340928,
+      "mtime_ns": 1797298871070653900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__mlp\\seed2\\condition_means.npz",
+      "size": 8285308,
+      "mtime_ns": 1797298882682554600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__mlp\\seed3\\condition_means.npz",
+      "size": 7668161,
+      "mtime_ns": 1797298894553376700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__mlp\\seed4\\condition_means.npz",
+      "size": 7659513,
+      "mtime_ns": 1797298905975671100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__mlp\\seed5\\condition_means.npz",
+      "size": 7953724,
+      "mtime_ns": 1797298917658730200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__ridge\\seed1\\condition_means.npz",
+      "size": 8537910,
+      "mtime_ns": 1797298871420725100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__ridge\\seed2\\condition_means.npz",
+      "size": 9640940,
+      "mtime_ns": 1797298883099554900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__ridge\\seed3\\condition_means.npz",
+      "size": 8902770,
+      "mtime_ns": 1797298894902061500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__ridge\\seed4\\condition_means.npz",
+      "size": 8918727,
+      "mtime_ns": 1797298906327817700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__ridge\\seed5\\condition_means.npz",
+      "size": 9200083,
+      "mtime_ns": 1797298918021310100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__set_transformer\\seed1\\condition_means.npz",
+      "size": 7318985,
+      "mtime_ns": 1797298871922493900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__set_transformer\\seed2\\condition_means.npz",
+      "size": 8284429,
+      "mtime_ns": 1797298883654555400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__set_transformer\\seed3\\condition_means.npz",
+      "size": 7651972,
+      "mtime_ns": 1797298895384000000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__set_transformer\\seed4\\condition_means.npz",
+      "size": 7652790,
+      "mtime_ns": 1797298906814663800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_depmap__set_transformer\\seed5\\condition_means.npz",
+      "size": 7928677,
+      "mtime_ns": 1797298918541165200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8542857,
+      "mtime_ns": 1797298872292491700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9653051,
+      "mtime_ns": 1797298884034555700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8915451,
+      "mtime_ns": 1797298895745001200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8900953,
+      "mtime_ns": 1797298907187040300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9215473,
+      "mtime_ns": 1797298918900885900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__mlp\\seed1\\condition_means.npz",
+      "size": 7340580,
+      "mtime_ns": 1797298872778492300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__mlp\\seed2\\condition_means.npz",
+      "size": 8281516,
+      "mtime_ns": 1797298884584555900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__mlp\\seed3\\condition_means.npz",
+      "size": 7670252,
+      "mtime_ns": 1797298896229712500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__mlp\\seed4\\condition_means.npz",
+      "size": 7658435,
+      "mtime_ns": 1797298907690135800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__mlp\\seed5\\condition_means.npz",
+      "size": 7953914,
+      "mtime_ns": 1797298919417737500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__ridge\\seed1\\condition_means.npz",
+      "size": 8537886,
+      "mtime_ns": 1797298873121494100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__ridge\\seed2\\condition_means.npz",
+      "size": 9639838,
+      "mtime_ns": 1797298884968556400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__ridge\\seed3\\condition_means.npz",
+      "size": 8902490,
+      "mtime_ns": 1797298896601713000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__ridge\\seed4\\condition_means.npz",
+      "size": 8918447,
+      "mtime_ns": 1797298908057135600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__ridge\\seed5\\condition_means.npz",
+      "size": 9199428,
+      "mtime_ns": 1797298919781737300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__set_transformer\\seed1\\condition_means.npz",
+      "size": 7331910,
+      "mtime_ns": 1797298873606409100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__set_transformer\\seed2\\condition_means.npz",
+      "size": 8283617,
+      "mtime_ns": 1797298885500557800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__set_transformer\\seed3\\condition_means.npz",
+      "size": 7651780,
+      "mtime_ns": 1797298897105597300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__set_transformer\\seed4\\condition_means.npz",
+      "size": 7655015,
+      "mtime_ns": 1797298908565574400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept__set_transformer\\seed5\\condition_means.npz",
+      "size": 7947009,
+      "mtime_ns": 1797298920304017800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__kernel_ridge\\seed1\\condition_means.npz",
+      "size": 8542654,
+      "mtime_ns": 1797298873961200700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__kernel_ridge\\seed2\\condition_means.npz",
+      "size": 9651236,
+      "mtime_ns": 1797298885897554700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__kernel_ridge\\seed3\\condition_means.npz",
+      "size": 8915126,
+      "mtime_ns": 1797298897480810700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__kernel_ridge\\seed4\\condition_means.npz",
+      "size": 8905565,
+      "mtime_ns": 1797298908940574200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__kernel_ridge\\seed5\\condition_means.npz",
+      "size": 9183626,
+      "mtime_ns": 1797298920693017100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__mlp\\seed1\\condition_means.npz",
+      "size": 7346171,
+      "mtime_ns": 1797298874447876600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__mlp\\seed2\\condition_means.npz",
+      "size": 8286777,
+      "mtime_ns": 1797298886442554900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__mlp\\seed3\\condition_means.npz",
+      "size": 7671819,
+      "mtime_ns": 1797298897986768900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__mlp\\seed4\\condition_means.npz",
+      "size": 7661230,
+      "mtime_ns": 1797298909442574600
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__mlp\\seed5\\condition_means.npz",
+      "size": 7951432,
+      "mtime_ns": 1797298921211886800
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__ridge\\seed1\\condition_means.npz",
+      "size": 8537979,
+      "mtime_ns": 1797298874793742200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__ridge\\seed2\\condition_means.npz",
+      "size": 9641026,
+      "mtime_ns": 1797298886822557500
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__ridge\\seed3\\condition_means.npz",
+      "size": 8902735,
+      "mtime_ns": 1797298898358770300
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__ridge\\seed4\\condition_means.npz",
+      "size": 8918311,
+      "mtime_ns": 1797298909813574900
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__ridge\\seed5\\condition_means.npz",
+      "size": 9199758,
+      "mtime_ns": 1797298921591170100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__set_transformer\\seed1\\condition_means.npz",
+      "size": 7330185,
+      "mtime_ns": 1797298875273734400
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__set_transformer\\seed2\\condition_means.npz",
+      "size": 8283542,
+      "mtime_ns": 1797298887379555200
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__set_transformer\\seed3\\condition_means.npz",
+      "size": 7656938,
+      "mtime_ns": 1797298898861555700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__set_transformer\\seed4\\condition_means.npz",
+      "size": 7656581,
+      "mtime_ns": 1797298910325253000
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__gears_genept_depmap__set_transformer\\seed5\\condition_means.npz",
+      "size": 7942463,
+      "mtime_ns": 1797298922110847700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__validation_best\\seed1\\condition_means.npz",
+      "size": 8531517,
+      "mtime_ns": 1797298875606525700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__validation_best\\seed2\\condition_means.npz",
+      "size": 8283542,
+      "mtime_ns": 1797298887902637100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__validation_best\\seed3\\condition_means.npz",
+      "size": 7671819,
+      "mtime_ns": 1797298899351767100
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__validation_best\\seed4\\condition_means.npz",
+      "size": 7661230,
+      "mtime_ns": 1797298910812128700
+    },
+    {
+      "path": "new_embeddings\\test_different_PACd\\grid_search\\selected_results\\top20_de__validation_best\\seed5\\condition_means.npz",
+      "size": 9199758,
+      "mtime_ns": 1797298922473848600
+    },
+    {
+      "path": "no_chang\\results\\no_change_seed1\\condition_means.npz",
+      "size": 3089352,
+      "mtime_ns": 1797030957873826000
+    },
+    {
+      "path": "no_chang\\results\\no_change_seed2\\condition_means.npz",
+      "size": 3391546,
+      "mtime_ns": 1797030958481363000
+    },
+    {
+      "path": "no_chang\\results\\no_change_seed3\\condition_means.npz",
+      "size": 3151896,
+      "mtime_ns": 1797030959065490800
+    },
+    {
+      "path": "no_chang\\results\\no_change_seed4\\condition_means.npz",
+      "size": 3196185,
+      "mtime_ns": 1797030959644665900
+    },
+    {
+      "path": "no_chang\\results\\no_change_seed5\\condition_means.npz",
+      "size": 3383728,
+      "mtime_ns": 1797030960239910100
+    },
+    {
+      "path": "results\\norman\\additive_seed1\\condition_means.npz",
+      "size": 717067,
+      "mtime_ns": 1794543244832119800
+    },
+    {
+      "path": "results\\norman\\additive_seed2\\condition_means.npz",
+      "size": 720980,
+      "mtime_ns": 1794543245720292700
+    },
+    {
+      "path": "results\\norman\\additive_seed3\\condition_means.npz",
+      "size": 456978,
+      "mtime_ns": 1794543246001300000
+    },
+    {
+      "path": "results\\norman\\additive_seed4\\condition_means.npz",
+      "size": 576959,
+      "mtime_ns": 1794543246391978000
+    },
+    {
+      "path": "results\\norman\\additive_seed5\\condition_means.npz",
+      "size": 635355,
+      "mtime_ns": 1794543246724602500
+    },
+    {
+      "path": "results\\norman\\gears_seed1\\condition_means.npz",
+      "size": 3025652,
+      "mtime_ns": 1794471493237455200
+    },
+    {
+      "path": "results\\norman\\gears_seed2\\condition_means.npz",
+      "size": 3330193,
+      "mtime_ns": 1794474529349834200
+    },
+    {
+      "path": "results\\norman\\gears_seed3\\condition_means.npz",
+      "size": 3091024,
+      "mtime_ns": 1794477468688278900
+    },
+    {
+      "path": "results\\norman\\gears_seed4\\condition_means.npz",
+      "size": 3140121,
+      "mtime_ns": 1794510552174149700
+    },
+    {
+      "path": "results\\norman\\gears_seed5\\condition_means.npz",
+      "size": 3319834,
+      "mtime_ns": 1794513460328595700
+    }
+  ],
+  "top20": "uns/top_non_dropout_de_20 -> var/gene_id -> common gene_names axis; exactly 20 genes",
+  "test_scope": "official held-out double conditions only; A+B and B+A canonicalized",
+  "seen_scope": "official _subgroup.pkl; never inferred from observed-single availability",
+  "raw_mse": "mean squared expression error on the condition-specific 20 genes",
+  "normalization": "within each split and exact (scope, GI) cohort: mean model raw MSE / mean No-change raw MSE",
+  "aggregation": "equal conditions within a split, then equal valid splits; sample SD ddof=1",
+  "truth": "common hybrid reference truth_mean; saved model truth used only for tolerance check",
+  "no_change": "saved training metric-Control mean; original predictions are not overwritten",
+  "biological_score": "separate all-expression-gene amplitude ratio on strict training-observed-single test subset; no MSE normalization",
+  "amplitude_control": "common hybrid construction Control, preserving original amplitude definition",
+  "selection": "original locked configurations retained; no retraining or test-based selection",
+  "missing": "empty groups NaN; incomplete model cohorts NaN, never silently intersect methods",
+  "aliases": {
+    "state_fusion__kernel_ridge__state_only": "frozen__kernel_ridge_state",
+    "fixed32__gears_genept_depmap__set_transformer": "gears_genept_depmap__set_transformer",
+    "fixed32__gears_genept_depmap__mlp": "gears_genept_depmap__mlp",
+    "fixed32__gears_genept_depmap__ridge": "gears_genept_depmap__ridge",
+    "fixed32__gears_genept_depmap__kernel_ridge": "gears_genept_depmap__kernel_ridge",
+    "fixed32__gears_genept__set_transformer": "gears_genept__set_transformer",
+    "fixed32__gears_genept__mlp": "gears_genept__mlp",
+    "fixed32__gears_genept__ridge": "gears_genept__ridge",
+    "fixed32__gears_genept__kernel_ridge": "gears_genept__kernel_ridge",
+    "fixed32__gears_depmap__set_transformer": "gears_depmap__set_transformer",
+    "fixed32__gears_depmap__mlp": "gears_depmap__mlp",
+    "fixed32__gears_depmap__ridge": "gears_depmap__ridge",
+    "fixed32__gears_depmap__kernel_ridge": "gears_depmap__kernel_ridge",
+    "gears_only__set_transformer": "residual_set_transformer",
+    "gears_only__mlp": "residual_mlp",
+    "gears_only__ridge": "residual_ridge",
+    "gears_only__kernel_ridge": "residual_kernel_ridge"
+  },
+  "output_hashes": {
+    "per_condition_metrics.csv": "7c199ebe6b56476f94c3bf461f843e91da9101cfe5b2eaafa6595b49776e08d6",
+    "metrics_each_seed.csv": "c3f1676469e1d21b12945a3038288faa0183bfd3bd0efbb8d2884c356e19ee11",
+    "metrics_summary.csv": "5bc90d1eaabcec27902b62d1fc9c26307dfc348fef5eed2b508e561a5ce1fd73",
+    "recovery_each_seed.csv": "7b98dbf70eb36c81c9b193bd4f09b53ca43d07d2d74d6d85f38bcebce28e76cb",
+    "recovery_summary.csv": "8ed90d844695ad9e0cbf12b32f36cb78a76774124624608310e14ed6bfaae88b",
+    "scope_counts.csv": "4df3ea279ff53e80389f5ec32a18b3862447bdeb0a7d03146dfc7aa7e3398f3a",
+    "source_audit.csv": "39752d937cfb4a1a5c8f3dff8fd98cdc7af854e54c462b24be86d0dbc2edb37f",
+    "alias_audit.csv": "314cb8f417d39b2f77d9195623ddc6ab079fcf60b69886fd25c1dbebd55ca969",
+    "methods.csv": "7b7a83d72feda974073c928d70d4dea29507c6082c986b1504c8a116cd6db93b"
+  }
+}

@@ -1,0 +1,4 @@
+Method,Normalized Top20 DE MSE,Top20 DE Pearson r,Top20 DE R²
+Additive + GEARS,0.28074 ± 0.07160,0.85441 ± 0.01666,0.59337 ± 0.09378
+Mean residual,0.27572 ± 0.07373,0.85650 ± 0.01656,0.60179 ± 0.09544
+Val top-20 DE best model,0.27355 ± 0.07770,0.85519 ± 0.02052,0.61405 ± 0.09121
